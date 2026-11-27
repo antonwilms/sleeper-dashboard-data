@@ -2,6 +2,8 @@
 
 **Status:** plan, Rev 1.2 (Session 1, data repo, 2026-11-26). **Approved by Anton 2026-11-26 (Rev 1.2).** Slice 2 of 2 of LP-2b-2 (2a §3.2, §16). Two full reviews; Rev 1.2 applies round 2's four flags without a third review (Anton, 2026-11-26) (§15).
 
+Size waiver: Anton 2026-11-27 — over 40,000 bytes only through the post-approval §14 rulings and Fix pass 1; the plan was 39,782 bytes at approval.
+
 **Review depth: full** — it unlocks the held season, writes and pushes the one-shot start marker, and prints the confirmation labels the pre-registered bar (LP-1a §8) has been waiting for.
 
 **Session 2:** **sonnet**, effort **high**, inside `sleeper-dashboard-data/`; read its CLAUDE.md first. Python only. Paths are relative to `research/learned-projection/` unless they start with a repo folder. Session 2 implements, runs the suite (which includes the synthetic dry run, T-C-3) and the real `--ridge-check` once, commits, and **stops before the marker** (§13). The real 2025 run is a separate step on Anton's explicit go-ahead (§13.4).
@@ -273,3 +275,19 @@ Each asserts its stop message.
 ## 15. Review disposition
 
 Rev 1 (opus, high): 14 flags, fixed in Rev 1.1. Rev 1.1: 4 flags (1 blocking: refusal order; T-C-8 loader identity; rebase abort/`status`; T-C-1 parser lines), fixed in Rev 1.2 on Anton's ruling. Log: `.claude/reviews/learned-projection-2b2b-confirm-2025.plan-reviewer.md`.
+
+## Fix pass 1
+
+From the full implementation review of `e0b3461..6bfbc82` (2026-11-27; 0 blocking, 3 should-fix, 5 notes; log `.claude/reviews/learned-projection-2b2b-confirm-2025.implementation-reviewer.md`). Every file below is hashed by the marker, so this must land before it. Applier: fix-applier. **Scope:** `lp/report_s2b2b.py`, `run_confirm.py` (only `_confirm`), `tests/test_confirm25.py`, `CLAUDE.md`. Nothing frozen (§1); no real `--confirm`, no `--ridge-check` re-run. Stop and report if an item needs more.
+
+1. **Superseded limits** (flag 1; amends §10.2). `lp/report_s2b2b.py`: `SUPERSEDED = (report_s2b.LIMITS[0], report_s2b.LIMITS[10])` ("2025 is held, so no label is final…"; "The tables (…) come in LP-2b-1c."); `stated_limits(base)` asserts each is in `base` (drift is loud) and drops both. `report_s2b.py` is registered and stays untouched. T-C-13 `test_every_limit`: expected count − 2, `assertNotIn` each superseded text in the verdict and the artifact. **Red:** drop the filter.
+2. **Pre-marker errors return 2** (flag 5). In `_confirm`, the `_preflight` call and step 9 sit in one `try … except Exception as e: return _stop("before the marker: %s: %s" % (type(e).__name__, e))`; step 10 onward unchanged. **Test:** a corrupt line appended to the fixture run-log → rc 2, no marker file, no remote commit, `load_cache` never called. **Red:** remove the wrapper (a traceback escapes).
+3. **Step-10 failure paths** (flag 6), new cases in T-C-6's class or their own: (i) `confirm25.Git.show` patched to return `b"x"` → rc 4, `load_cache` never called, no `confirm-2025` entry; a second run → 2 "working tree"; (ii) `confirm25.Git.commit_one` patched to raise `GitError` → rc 4, no push (remote unchanged), no load, marker file present; a second run → 2 "working tree". **Red:** delete the `if not confirm25.verify(…)` branch — (i) goes red. **Fact:** the patched `show` bytes differ from the written marker's.
+4. **Hash re-check fires** (flag 7): `confirm.run_held` wrapped so that after the real call it rewrites `work/research/learned-projection/lp/dummy.py` → rc 3, `discrepancies == ["hash recheck research/learned-projection/lp/dummy.py"]`, artifact and verdict written. **Red:** delete the first `disc += ["hash recheck …"]` line. **Fact:** the rewritten file's SHA differs from the marker's `hashes` entry.
+5. **Interrupt and size** (flag 8): (i) `run_held` raising `KeyboardInterrupt` → `assertRaises(KeyboardInterrupt)`, stop record written, run-log holds `confirm-2025-stop`; **red:** drop the re-raise. (ii) In `_confirm`'s over-1 MB branch append to `agg["discrepancies"]` (not the local `disc`, which only happens to be the same list); `rc.ARTIFACT_LIMIT` patched to 1 → rc 3, artifact written holding "artifact over 1 MB (written anyway)"; **red:** pass `"discrepancies": list(disc)` in `header`.
+6. **`CLAUDE.md`** (flag 2): in the LP row append "; `run_confirm.py --confirm` also runs git fetch/push for its start marker"; stay under 25,000 bytes (`test/claudeMdSize.test.mjs`).
+7. Each new or changed test shown red with its named step, then restored. `python3 -m unittest tests.test_confirm tests.test_confirm25` (from `research/learned-projection`) and the full Python suite green; `npm test`, `npm run smoke` green (exit codes captured). One commit `LP-2b-2b: fix pass 1 (superseded limits, pre-marker errors, failure-path tests)`, staged by name; do not stage this task file. No push.
+
+**Accepted, no change:** flag 4 (hand-back deviations 3–6: anchor constants and imports, `--no-renames -z`, run-log entries regardless of `Deps.runlog`, verdict warning and Provenance, `RealStore`). Flag 3 (task file over 40,000 bytes after the post-approval rulings and this fix pass) is Anton's: a `Size waiver` line or not.
+
+**Then (not the applier):** implementation-reviewer once at light depth on the fix diff; then the verification record and the sign-off request.
