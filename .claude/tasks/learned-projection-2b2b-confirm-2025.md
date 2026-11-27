@@ -291,3 +291,19 @@ From the full implementation review of `e0b3461..6bfbc82` (2026-11-27; 0 blockin
 **Accepted, no change:** flag 4 (hand-back deviations 3–6: anchor constants and imports, `--no-renames -z`, run-log entries regardless of `Deps.runlog`, verdict warning and Provenance, `RealStore`). Flag 3 (task file over 40,000 bytes after the post-approval rulings and this fix pass) is Anton's: a `Size waiver` line or not.
 
 **Then (not the applier):** implementation-reviewer once at light depth on the fix diff; then the verification record and the sign-off request.
+
+## Verification
+
+Session 1, 2026-11-27. Reviewed the diffs, not the hand-backs alone.
+
+- **Rebase:** onto `origin/main` `e0b3461` (2026-11-27T00:29Z; 3 capture commits: rosterweekly, snapshot, playerids), then onto `9478a73` (2026-11-27T10:29Z; 1 snapshot commit). None touches `research/`. Ids below are after the second rebase.
+- **Commits** (main, unpushed): `98e222e` Commit A (code, tests, task file Rev 1.2 + the two §14 rulings); `cae3b22` Commit B (real `--ridge-check` artifact, docs); `1441a64` Fix pass 1; `5a704da` (size waiver, Fix pass 1 text); `LP-2b-2b: verification` (this record).
+- **Session 2 stops:** two §12 stops, both test-fixture questions, ruled by Session 1 in §14 (larger isolated panel `_C25`; T-C-9's set check on a hand-built dict). No product or scope change.
+- **Reviews:** plan — full ×2 (14 flags, then 4), Rev 1.2 approved by Anton. Implementation — full (opus, high) on `e0b3461..6bfbc82`: 0 blocking, 3 should-fix, 5 notes → Fix pass 1 (Anton, "Yes, both"). Light re-review of the fix diff: 0 blocking, 1 should-fix (no red shown for `test_commit_fails`), 2 notes (duplicate limit; size). Session 1 showed that red in a throwaway worktree: `commit_marker` made to swallow the `GitError` → `test_commit_fails` FAIL (the run then stops at verify on origin, not at the commit); worktree removed, real tree unchanged.
+- **Frozen parts:** `lp/confirm.py` SHA `467092553b…e733`; `run_confirm.py` vs `461797d` only additions plus line `:140`; `tests/test_confirm.py`, `tests/e2e_c.py` unchanged (full review).
+- **One-shot state:** no `confirm-2025-marker.json` in the tree or any history; 0 `confirm-2025` run-log entries; no products files; nothing pushed.
+- **Real `--ridge-check`** (2026-11-27, once): all eight values equal s2a `dByFold["2024"]` and s1a `maeByFold["2024"]` exactly (`backtests/2026-11-27-learned-s2b2b-ridge-check.json`).
+- **Checks** (Session 1, post-rebase unless stated): full Python suite 314 OK, exit 0, 1729 s (on the pre-rebase Fix pass 1 tree; the rebase changed nothing under `research/`); `npm test` 2150 pass / 0 fail / 1 skipped; `npm run smoke` exit 0; `CLAUDE.md` 24,686 bytes.
+- **Deviations accepted:** the two §14 rulings; Session 2's anchor constants and imports, `--no-renames -z`, run-log entries regardless of `Deps.runlog`, the verdict's discrepancy warning and Provenance section, `RealStore` commit/push blocking; red steps run in throwaway clones.
+- **Open for Anton before the marker:** "Positions are a static 2026 capture." is printed twice in the verdict's limits (`report_s2b.LIMITS[7]` and `NEW_LIMITS`) — cosmetic; `report_s2b2b.py` is hashed, so a change must come before the marker.
+- **Size:** 40,000-byte waiver recorded (Anton 2026-11-27).
