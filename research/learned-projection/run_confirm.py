@@ -537,18 +537,21 @@ def _confirm(args, deps):
     # (1) the arguments, before any other call
     if not args.write or args.again is not None or args.resamples != deps.confirm_resamples:
         return _stop("--confirm needs --write, takes no --again and runs with %d resamples" % deps.confirm_resamples)
-    pre = _preflight(args, deps)                                                # (2)-(7)
-    if isinstance(pre, int):
-        return pre
-    g = pre.g
-    # (9) every path the marker hashes is tracked and identical to HEAD
     try:
-        paths = deps.hashed_paths(deps.repo_dir)
-        bad = confirm25.check_paths(g, paths)
-    except confirm25.GitError as e:
-        return _stop("step 9: %s" % e)
-    if bad:
-        return _stop("step 9: hashed path %s is not tracked and identical to HEAD" % bad)
+        pre = _preflight(args, deps)                                            # (2)-(7)
+        if isinstance(pre, int):
+            return pre
+        g = pre.g
+        # (9) every path the marker hashes is tracked and identical to HEAD
+        try:
+            paths = deps.hashed_paths(deps.repo_dir)
+            bad = confirm25.check_paths(g, paths)
+        except confirm25.GitError as e:
+            return _stop("step 9: %s" % e)
+        if bad:
+            return _stop("step 9: hashed path %s is not tracked and identical to HEAD" % bad)
+    except Exception as e:
+        return _stop("before the marker: %s: %s" % (type(e).__name__, e))
     # (10) the start marker: written, committed, pushed and verified on origin BEFORE any row of the held season is read
     try:
         body = _marker_body(deps, pre, g, paths)
@@ -631,7 +634,7 @@ def _after_marker(args, deps, pre, marker, hashes, t_all):
         agg = report_s2b2b.assemble(header, dev_s, dev_w, res.season, res.weekly, ridge, identity, spread, ready)
         body = _dump(agg)
         if len(body.encode("utf-8")) > ARTIFACT_LIMIT:
-            disc.append("artifact over 1 MB (written anyway)")
+            agg["discrepancies"].append("artifact over 1 MB (written anyway)")
             body = _dump(agg)
         os.makedirs(deps.out_dir, exist_ok=True)
         art = os.path.join(deps.out_dir, "%s-learned-s2b2b-confirm.json" % args.date)

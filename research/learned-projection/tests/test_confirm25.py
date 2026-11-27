@@ -493,6 +493,21 @@ class TestPreMarkerRefusals(e25.Sentinels):
             self.assertNotIn("PYTHONHASHSEED", os.environ)                                                                         # Fact
             self._refused(d, "pins are not in force")
 
+    def test_unexpected_error_before_the_marker(self):
+        """Flag 5: a non-GitError raised by a pre-marker step is a refusal (2), not a traceback. Fails if `_confirm` lets it escape."""
+        d = _counted(e25.confirm_deps())
+        with open(d.env_w.runlog, "a") as f:
+            f.write("{not json\n")
+        with self.assertRaises(ValueError):
+            registry.runlog_entries(d.env_w)                                                                                       # Fact: the corrupt line raises
+        remote = e25.remote_log(d)
+        r, out, err = _run(ARGV, d)
+        self.assertEqual(r, 2, err[-800:])
+        self.assertIn("before the marker: ", err)
+        self.assertFalse(os.path.exists(_marker_path(d)))
+        self.assertEqual(e25.remote_log(d), remote)
+        self.assertEqual(d.load_cache.n, 0)
+
 
 # ── T-C-7 ───────────────────────────────────────────────────────────────────────────────────────────────────
 class TestPushRetry(e25.Sentinels):
@@ -727,6 +742,85 @@ class TestFailureAfterThePush(e25.Sentinels):
         self.assertEqual(on_remote, [1])
 
 
+    def test_interrupt_is_recorded_and_reraised(self):
+        """Flag 8(i). Fails if a KeyboardInterrupt after the push is swallowed into a return code."""
+        d = e25.confirm_deps()
+
+        def interrupt(*a, **k):
+            raise KeyboardInterrupt()
+        with self.assertRaises(KeyboardInterrupt):
+            _run(ARGV, d, (mock.patch.object(confirm, "run_held", interrupt),))
+        rec = json.loads(_read(_stop_path(d)))
+        self.assertEqual((rec["stage"], rec["type"]), ("run_held", "KeyboardInterrupt"))
+        self.assertEqual(_modes(d), ["confirm-2025", "confirm-2025-stop"])
+
+    def test_oversize_artifact_is_a_discrepancy(self):
+        """Flag 8(ii). Fails if the over-1 MB note is lost from the artifact or does not make the run a stop (3)."""
+        d = e25.confirm_deps()
+        r, out, err = _run(ARGV, d, (mock.patch.object(rc, "ARTIFACT_LIMIT", 1),))
+        self.assertEqual(r, 3, err[-800:])
+        self.assertIn("artifact over 1 MB (written anyway)", _artifact(d)["discrepancies"])
+        self.assertTrue(os.path.exists(_verdict_path(d)))
+
+    def test_hash_recheck_fires(self):
+        """Flag 7. Fails if a hashed file changed during the run is not reported."""
+        d = e25.confirm_deps()
+        orig = confirm.run_held
+        dummy = os.path.join(d.work, e25.DUMMY)
+
+        def touching(*a, **k):
+            res = orig(*a, **k)
+            e25.write(dummy, "X = 99\n")
+            return res
+        r, out, err = _run(ARGV, d, (mock.patch.object(confirm, "run_held", touching),))
+        marker = json.loads(_read(_marker_path(d)))
+        self.assertNotEqual(registry.sha_file(dummy), marker["hashes"][e25.DUMMY])                                                # Fact
+        self.assertEqual(r, 3, err[-800:])
+        self.assertEqual(_artifact(d)["discrepancies"], ["hash recheck " + e25.DUMMY])
+        self.assertTrue(os.path.exists(_verdict_path(d)))
+
+
+class TestStartMarkerFailures(e25.Sentinels):
+    """Flag 6: step-10 failure paths. Fails if an unverified or uncommitted marker lets the held season be read."""
+
+    def _assert_stopped_at_the_marker(self, d, r, err):
+        self.assertEqual(r, 4, err[-800:])
+        self.assertEqual(d.load_cache.n, 0)
+        self.assertNotIn("confirm-2025", _modes(d))
+        self.assertTrue(os.path.exists(_marker_path(d)))
+
+    def _second_run_refused(self, d):
+        r, out, err = _run(ARGV, d)
+        self.assertEqual(r, 2, err[-800:])
+        self.assertIn("working tree", err)
+        self.assertEqual(d.load_cache.n, 0)
+
+    def test_unverified_marker(self):
+        d = _counted(e25.confirm_deps())
+        real = confirm25.Git.show
+
+        def show(g, ref, path):
+            return b"x" if path == d.marker_rel else real(g, ref, path)
+        r, out, err = _run(ARGV, d, (mock.patch.object(confirm25.Git, "show", show),))
+        with open(_marker_path(d), "rb") as f:
+            self.assertNotEqual(f.read(), b"x")                                                                                    # Fact: the patched bytes differ
+        self._assert_stopped_at_the_marker(d, r, err)
+        self.assertIn("not verified on origin", err)
+        self._second_run_refused(d)
+
+    def test_commit_fails(self):
+        d = _counted(e25.confirm_deps())
+        remote = e25.remote_log(d)
+
+        def boom(g, path, msg):
+            raise confirm25.GitError("commit refused by the test")
+        r, out, err = _run(ARGV, d, (mock.patch.object(confirm25.Git, "commit_one", boom),))
+        self._assert_stopped_at_the_marker(d, r, err)
+        self.assertIn("commit refused by the test", err)
+        self.assertEqual(e25.remote_log(d), remote)
+        self._second_run_refused(d)
+
+
 # ── T-C-12 ──────────────────────────────────────────────────────────────────────────────────────────────────
 class TestReadinessUnit(unittest.TestCase):
     """T-C-12 (readiness). Fails if readiness adds a threshold or drops a benchmark."""
@@ -884,10 +978,15 @@ class TestVerdict(e25.Sentinels):
 
     def test_every_limit(self):
         limits = report_s2b2b.stated_limits(rc.STATED_LIMITS[:-1])
-        self.assertEqual(len(limits), len(rc.STATED_LIMITS) - 1 + 6)
+        gone = (report_s2b.LIMITS[0], report_s2b.LIMITS[10])
+        self.assertTrue(all(t in rc.STATED_LIMITS[:-1] for t in gone))                                             # Fact: both are in the earlier slices' limits
+        self.assertEqual(len(limits), len(rc.STATED_LIMITS) - 1 - 2 + 6)
         self.assertEqual(self.art["statedLimits"], limits)
         for t in limits:
             self.assertIn("- " + t, self.text)
+        for t in gone:                                                                                             # superseded: false on a run that has read 2025
+            self.assertNotIn(t, self.text)
+            self.assertNotIn(t, json.dumps(self.art["statedLimits"]))
         self.assertNotIn(rc.STATED_LIMITS[-1], self.text)
         for needle in ("0.05 / 0.95", "week-1 depth charts", "outcome-conditioned", "static 2026 capture", "RIDGE is report-only", "single 2025 draw", "16.6%"):
             self.assertIn(needle, self._section(self.text, "Stated limits"), needle)

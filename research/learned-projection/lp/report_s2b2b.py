@@ -25,9 +25,14 @@ NEW_LIMITS = [
 ]
 
 
+SUPERSEDED = (report_s2b.LIMITS[0], report_s2b.LIMITS[10])        # "2025 is held, so no label is final…"; "The tables (…) come in LP-2b-1c."
+
+
 def stated_limits(base):
-    """§10.2: the earlier slices' limits (`base`), then this slice's."""
-    return list(base) + NEW_LIMITS
+    """§10.2: the earlier slices' limits (`base`) less the two this run supersedes (2025 is no longer held; the tables are not this slice's), then this slice's."""
+    for t in SUPERSEDED:
+        assert t in base, "a superseded limit is not in the earlier slices' limits: %s" % t
+    return [t for t in base if t not in SUPERSEDED] + NEW_LIMITS
 
 
 # ── §10.1 the artifact ──────────────────────────────────────────────────────────────────────────────────────
