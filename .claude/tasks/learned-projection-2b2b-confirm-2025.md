@@ -309,3 +309,20 @@ Session 1, 2026-11-27. Reviewed the diffs, not the hand-backs alone.
 - **Size:** 40,000-byte waiver recorded (Anton 2026-11-27).
 
 Signed off by Anton 2026-11-28 — accepts the duplicate "Positions are a static 2026 capture." limit as is; the real 2025 `--confirm` run awaits a separate go-ahead.
+
+### Addendum — the 2025 run (Session 1, 2026-11-28)
+
+Read-only checks after the one-shot `--confirm`; nothing re-run, no code changed. The sign-off line above covers the pre-run work only (it says the real run awaited a separate go-ahead).
+
+- **Rebase:** onto `origin/main` `66237a8` (2026-11-28T21:48:42Z; 2 capture commits since the marker: playerstats, playerstate).
+- **Commit C:** `99e2729` (id after the rebase): `grading/2026-11-28-learned-s2b2b-confirm-verdict.md`, `backtests/2026-11-28-learned-s2b2b-confirm.json`.
+- **Run:** `exit=0`, 2026-11-28T17:09:28Z to 17:28:58Z; marker `99cffdbb49db18f6ba588ccaa24d79f82283dbc3` is on `origin/main`; artifact `discrepancies` and `readinessFlags` empty; log reports the rescore equal and RIDGE identity pass at all four positions; run-log has one line matching `confirm-2025`.
+- **§13.4 check:** `git diff --name-only <markerCommit> HEAD -- <the marker's 49 hashed paths>` is empty; all 49 working-tree SHA-256 values equal the marker's; marker file SHA-256 and both products SHA-256 equal the verdict's / log's.
+- **Verdict omission (not edited: nothing changes after the marker).** The plain-language RB line says of G only "G's earlier win over the two-year average did not hold up". G also had a 2019–2024 `beats` against B1c which is `confirmed`: d 2025 −0.45 [−11.04, 10.02], n 90, G spread ±5.52, `signStable: false`. The season table, the artifact (`season.RB.g.bench.B1c`, `season.RB.g.gSpread.B1c`) and readiness (RB not ready, B2 not confirmed) are correct. Cite the table, not that line.
+- **"Mean of empty slice" warnings** (`lp/metrics.py:29`, `spearman_pooled`; 4 lines before the products, 4 after the rescore). Line 29 is the season layer only (`spearman_weekly` returns elsewhere). With one held fold it warns when that fold's value is NaN: for the point estimate, or for a bootstrap replicate whose resampled group has < 8 rows (`lp/bootstrap.py` `group_spearman`) or zero rank variance.
+  - Method: row counts and unique values from `confirm-2025-season.jsonl` (SHA verified), and a binomial estimate P(resampled rows < 8) × 2000. Inferred from group sizes; the evaluation was not re-run, so the emitting calls were not observed.
+  - Every position × set × benchmark group has ≥ 17 original rows and more than one distinct value in each benchmark and `actual`, so no point estimate is undefined.
+  - Source: **TE, `deep` set (non-headline), B1 and B1c comparisons, 17 rows of 127** — about 6.8 expected NaN replicates of 2000 each. The next largest are TE N/B1, N/B1c, deep and deep/RIDGE (23 rows, 0.06) and QB deep B1/B1c (23 rows, 0.03); every other group is below 0.001. `evaluate.compare` calls line 29 for both H and G there (the count of 4 printed lines is consistent with this but not proof: repeats depend on Python's warning registry).
+  - Effect: report-only. Those replicates drop out of `reportOnly.deep.{B1,B1c}.dSpearman.ci` (`nanpercentile`). `reportOnly` outside `headline`/`RIDGE`, and `sets`, are not copied into the artifact or verdict (`report_s2b2b.assemble`), and are not compared by the rescore. Headline rows (the gate, readiness, RIDGE and G spread; 47–175 rows) have expected count < 0.001.
+- **Run log preserved:** `../analysis/2026-11-28-lp2b2b-confirm-run.log` (parent folder, outside both repos, unversioned), byte-identical to the scratchpad source, SHA-256 `277c330f5b0ba38bef8b4761eeb7ef6fda572b9995ab34f7daf8f5a19830e188`.
+- **Checks:** `npm test` 2150 pass / 0 fail / 1 skipped, exit 0 (on `99e2729`). Python suite and smoke not re-run: no code differs from the verified tree.
