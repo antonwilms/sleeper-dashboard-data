@@ -326,3 +326,5 @@ Read-only checks after the one-shot `--confirm`; nothing re-run, no code changed
   - Effect: report-only. Those replicates drop out of `reportOnly.deep.{B1,B1c}.dSpearman.ci` (`nanpercentile`). `reportOnly` outside `headline`/`RIDGE`, and `sets`, are not copied into the artifact or verdict (`report_s2b2b.assemble`), and are not compared by the rescore. Headline rows (the gate, readiness, RIDGE and G spread; 47–175 rows) have expected count < 0.001.
 - **Run log preserved:** `../analysis/2026-11-28-lp2b2b-confirm-run.log` (parent folder, outside both repos, unversioned), byte-identical to the scratchpad source, SHA-256 `277c330f5b0ba38bef8b4761eeb7ef6fda572b9995ab34f7daf8f5a19830e188`.
 - **Checks:** `npm test` 2150 pass / 0 fail / 1 skipped, exit 0 (on `99e2729`). Python suite and smoke not re-run: no code differs from the verified tree.
+
+Signed off by Anton 2026-11-28 — the 2025 run: Commit C and the verification addendum.
