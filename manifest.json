@@ -1801,9 +1801,9 @@
     },
     "nflverse/rosterweekly/2026.json": {
       "schemaVersion": 1,
-      "recordCount": 29272,
+      "recordCount": 29274,
       "inProgress": false,
-      "lastModified": "2026-11-27T16:50:37.064Z"
+      "lastModified": "2026-11-28T15:41:58.834Z"
     },
     "snapshots/2026-10-06.json": {
       "schemaVersion": 3,
@@ -2205,5 +2205,5 @@
   "schemaVersion": 1,
   "repo": "sleeper-dashboard-data",
   "description": "Longitudinal data store for Sleeper Dashboard",
-  "generatedAt": "2026-11-28T00:13:14.781Z"
+  "generatedAt": "2026-11-28T15:41:58.834Z"
 }
