@@ -1,0 +1,146 @@
+{
+ "at": "2026-11-28T17:10:06Z",
+ "caches": {
+  "s1a dev panel": "f7d434d1bdb59fe2198506ad0b1e427dcf1166ca978fca58497ff44da3ef7ae6",
+  "s2a dev panel": "b41169fbeefa2fab2d8a8d6f500590fb65f7b2465353ce67193941322e9995d7",
+  "s2b1b dev panel": "3a0dcb5148f8720d1ec77c714ed02d3f2f729830645e190c550c1f3f078c6386",
+  "s2b2a rehearsal": "ed52f99c5d52812a85deb8d25e2a5476eb9406586f80ad4a7b452c5fcc81b962",
+  "season-preds.jsonl": "b2fafc889c05b27d2b89c7eea2b710739db5c2ee36f12d924fab1d20768a46a2",
+  "season-prior.jsonl": "55c55e200ce18d549d522ee007e284bbe180ff98209378c4c355a47a9643c56a",
+  "weekly-fits.pkl": "4c6738bbb28502f3c4436f8715c89d95378662739403bda89a12bafe06d9f9b3",
+  "weekly-inputs.pkl": "2431b3978d5a078fb2256e3553ca513f17c62160ec56ac72fb657486f43a1fb2",
+  "weekly-preds.jsonl": "44d7132a8418b892c150eb70b7b93394de6c5c2fb01f5b6dbcee9f99196aab29"
+ },
+ "codeHead": "9d6cf9f006b64425c6d8d7d7eac2bc745a58dd2f",
+ "confirmSha256": "467092553b3cbe478a254125a1f34da013b4b221a4aa4e45e012332c1655e733",
+ "data": {
+  "benchwMetaSha256": "1294c2fbbea7d710c954ee174089a1c39735d2b25a1e0e21262fde484c8256ae",
+  "benchwSha256": "4ec9ba99d7bc4de7220f776d10fd12c0c448134f1be1513c7922c3a037c175b7",
+  "gamelogs": {
+   "2012": "fa91db0c9cd4fd2e1159ab11a202076ef9698d055e6e8fd1710f716ac794ec1d",
+   "2013": "077e4fa5f659f477503e94c08bf5c3ee1621a75c53d8cf1aa49e50cf5edf9741",
+   "2014": "c634f208b702274d77cf49297a7bf1da00517871ff8176d6c8219075e5520d43",
+   "2015": "d3c9356097ce870b92a5e7b40447b9c152f074153db8d42c060e286186f60a47",
+   "2016": "19244a519ce60ecbf8bf761bc207ac49e64a56f889275f5d71be8ddbc4322058",
+   "2017": "c41821466bded91acef9306f0b656785774e69de9b2afbde6881cecaa26a643e",
+   "2018": "c1fb1fcbb94a5a336f90e4431f564f49df0343d8f3ee9b7ccc1b088e45425972",
+   "2019": "da163b588f6768d5bcd74058e8278d87a82765d48aeb3886304e3e43699abb25",
+   "2020": "d26627f6d0a0cc55754fea3d054f0ed14fc6eb3b481eaaa709367fccf23a5d1a",
+   "2021": "c349edd512c4b4c9d98bf4831636338837699a49ab15500c190d3a1df14a0a83",
+   "2022": "154c0795995b1a220ca99a86c83d23b5bc67c3cd9ba9937af7d2ad76235cb2bd",
+   "2023": "da4c9d9c6c3f41a3c8970327bd47a553bd0686e0c48498f2e5b02ca36b1e2bba",
+   "2024": "a51c4d073d29a10ad5d8a75598adb7faeb29bb344fe3ae8156acfc7911e915c4",
+   "2025": "7279a5b7d7ba22ad07b1076625ce00a102b4bef47e92290246de5dad52ad53b1"
+  },
+  "panelDataRev": "3e7d69337a6d5406ef9bd752305dfbd543496ad0",
+  "panelGeneratedAt": "2026-11-12T23:44:16.940Z",
+  "seasonPriorSha256": "55c55e200ce18d549d522ee007e284bbe180ff98209378c4c355a47a9643c56a",
+  "weeklyInputsSha256": "2431b3978d5a078fb2256e3553ca513f17c62160ec56ac72fb657486f43a1fb2"
+ },
+ "hashes": {
+  ".claude/tasks/learned-projection-1a-harness.md": "4e1c06b86a0bc4d97521df68b00c88d9a9fc806f4d3ad175eed85de0c8eea0dc",
+  "research/learned-projection/candidates/G.json": "c99becf031906b9f2fb6ff3521d6ee82d319ec21fd6cbb84df76f1484ed8cc9f",
+  "research/learned-projection/candidates/H.json": "9a870f27552128e15b99157e956e27ffe59b770200651ffb7da944dc11c98121",
+  "research/learned-projection/fetch_sleeper_projections.py": "d776d04b869b2ab83bbc2735959a5d76ea6f5ab615be6471beb0f466067efc95",
+  "research/learned-projection/lp/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research/learned-projection/lp/analysis_w.py": "2747391e308f3805094bb1071a4939258b181e169109de6207e44e93c0d3660c",
+  "research/learned-projection/lp/asof.py": "c579c663be9dad84fef5019ce5b547cd9923494d3233696e5534597ce73ca075",
+  "research/learned-projection/lp/baselines.py": "60f73670dfe123b51f577c592d77feb6af70d9aa60719de4f4e6d8373414ac93",
+  "research/learned-projection/lp/bootstrap.py": "41f9904c139ba31db3c6f5d3538a3aa2863a427943658f246d3ba01064a05600",
+  "research/learned-projection/lp/chain.py": "1e63e8ffe65cd8d5d979191e507c5720f6740971e3bdd4f9a3443a8f94dc1a9f",
+  "research/learned-projection/lp/confirm.py": "467092553b3cbe478a254125a1f34da013b4b221a4aa4e45e012332c1655e733",
+  "research/learned-projection/lp/confirm25.py": "b311ce15358cc5ca7a40f38ab10bd118445682bc3313bca436c2716a65f4c85b",
+  "research/learned-projection/lp/era.py": "8612c00445433bf5c348284c0e47c2fb09ce9b911e8e5bff72b32f79a8514d9f",
+  "research/learned-projection/lp/era_w.py": "57c5c0c2117c34ccba715b171cc5d35573654263d597c613ce7e74285a425ea8",
+  "research/learned-projection/lp/evaluate.py": "9bfc44391162c716877abe3f058aca043439cc3f6ae9b476dfbe8bcc43858990",
+  "research/learned-projection/lp/evaluate_w.py": "d06cacbb4d5ffbec0498ccc9a151e17eb6e0118c30a2e6d2d085dc017067ffd3",
+  "research/learned-projection/lp/extra.py": "65cb7d3988db1f000793472c7100846f8616455899d9041454e44dc91ca04391",
+  "research/learned-projection/lp/features.py": "b3dc89559833c25afc856ca96015f63b1eecf2dd7a6e12fb5ac15fa2c5e61bc5",
+  "research/learned-projection/lp/io.py": "520ab3a71af177f6c142a1a621411eadbf07ac7a6e615381020330bc15231d01",
+  "research/learned-projection/lp/metrics.py": "92f1af56b9b7a11310ff572aac3b48b0c31b611de427cf497895b817acb84cba",
+  "research/learned-projection/lp/model_g.py": "06d10e97ddd7995dacf7a77008b33d08fae99f6a15846390446452ff65d2da0b",
+  "research/learned-projection/lp/model_h.py": "009eebadbc32db4c58c2bdb6a607bac2073997295cc2601d7d0b038c0dbc0e4e",
+  "research/learned-projection/lp/pplays.py": "d2763d0741dab39c68ab281ae404c2322fd4c985a8a410a8729769691b54f0b2",
+  "research/learned-projection/lp/registry.py": "9855b216863b6ae876aa648e5d5da1173c7563157412c4eb3628645afdbdc354",
+  "research/learned-projection/lp/registry_w.py": "c81cdbadc248154f58433f017f2097e3d70cd74ae9db2bd84008fb9bce0eef31",
+  "research/learned-projection/lp/report.py": "ecd130fcfb9dc2917b89d406bd778aecf4e46928e4d387bca5c5ff2d1b10cf4a",
+  "research/learned-projection/lp/report_s2a.py": "72e4b0f274ab1dc8b1ded6f1ca29183d7a8c64295217bd2288563d62b965439a",
+  "research/learned-projection/lp/report_s2b.py": "b255850a1a486a4aa69e0d6a8e52fe8e362a67d90f39813389b2ed63ac03babd",
+  "research/learned-projection/lp/report_s2b1c.py": "5be37c33888775854985404fdf8d7d6c4b22f0b6ec15245f6c58dbc17f12467f",
+  "research/learned-projection/lp/report_s2b2b.py": "c4f71dd1a139b3c533da14517edc352e697939ac3d53f85db21e43b43d0fadab",
+  "research/learned-projection/lp/score.py": "462029883d7d307f5000113d5af108296f912afde80a42e1dc07465c5f4e3951",
+  "research/learned-projection/lp/season_models.py": "9d76ad2df34217d8088d90fd96941505ce2f8ce6e72f3975c79b43766c48c031",
+  "research/learned-projection/lp/season_prior.py": "ff17ed775c94729cf93e91c8becd0e486ae0eff47db33f554921dfb9a840e2d0",
+  "research/learned-projection/lp/sleeper.py": "6f247d8bd2083565d8d108c29248e3a47e746448575705fd112d1c9a27ade407",
+  "research/learned-projection/lp/spec.py": "0df97574ba4cd8bbbcb082aa0b668f578a0b4dd03993fd9e072008fb3df575cb",
+  "research/learned-projection/lp/spec_w.py": "6302bd34e67d028305f96cdb55d4397a0c6db6b3b3e06d590cb3f8ddca9f703e",
+  "research/learned-projection/lp/spec_wm.py": "f5c28ca77c61b3a6f5d4d909fce6585edb306fdc468ef60dfc271e1cbcbe196a",
+  "research/learned-projection/lp/splits.py": "a59feb8e8661276c1160dd6b952b1b2160b7a254953ebe0ed7f6a697248faeea",
+  "research/learned-projection/lp/weekly_data.py": "08278a9eefaff0c5c78821f83aac8f492bc9418df67b511ddf9929c2aa423019",
+  "research/learned-projection/lp/weekly_g.py": "5cb818576c0789da1b0961e2b8f536d582e63196a9f5dca528903c0aaab1751a",
+  "research/learned-projection/lp/weekly_h.py": "59fdd7a5eca1c84f0789ff22ed86de7c0d6a78480271bd0365d2ad6e8913e9ca",
+  "research/learned-projection/lp/weekly_models.py": "e3a3f32db0de02d19bd74c23cb255eb99247fc95dcf5248b5f1e0f42cf3ba206",
+  "research/learned-projection/requirements.txt": "2124f6c6a3ad6a216e61e384ec6b90bb4c53f2a9bd3a3cb8802cf083079d9f1b",
+  "research/learned-projection/run_benchmarks.py": "beb7c786bcf1861fcdcc52a09c28db4a76de0b0797f3c26b274377613f96c7ba",
+  "research/learned-projection/run_confirm.py": "8da3ed23d5c857169a49f9548c26ced29e98a511a7f791aaf8ffef57838f4c4f",
+  "research/learned-projection/run_season_models.py": "c6a414899327524c2ebff204604ce1cf67d56c2695c30c299bd1a491db9447f1",
+  "research/learned-projection/run_weekly_analysis.py": "aa50f22de663933d24b4e3e532cf7aca6b252cac10db788672e98ed4c03cb979",
+  "research/learned-projection/run_weekly_inputs.py": "9543804dff360053e5efb9b98f58586c813bcb1d56003a9ce06b1ec696607dd6",
+  "research/learned-projection/run_weekly_models.py": "1de530244369e7e0f803f54aa6f14b02c85b183d844d4f47488265446c993746"
+ },
+ "held": 2025,
+ "preregHash": "7ff9087fc4848b0df90383fc5e4397d3d4b085466c228b430211a63ad6e24e5a",
+ "registration": {
+  "G": {
+   "season": {
+    "codeSha256": "6ffd30e09d6a7f76c6344a3f708f2196aca66391f044a487493ff110d0e6173d",
+    "dataSha256": "dc29fbce0f7fb41e46057aeb4fa94c43bbd40bd95ed7ca201ea79f878d8ac6d1",
+    "harnessSha256": "8d2ca8077842c9218219bcf94d07d25608b728dcc6f0f62cec970affe28d5d4f",
+    "registeredAt": "2026-11-16",
+    "specSha256": "0ea188b42fab42690d803c4f8d600674a8f63ae567ce5edd7d80f55731a2726f"
+   },
+   "weekly": {
+    "codeSha256": "bca7f867d13ba37a50888dc13be8664c2a7c8648324ea57b7c111bfb9792a672",
+    "dataSha256": "c15dcdc20a093f22b26905af67048f7e9522b3cba7398c91d3f9c349abe11de4",
+    "harnessSha256": "b04249a0a9b546ab36c3d51f9645bf58cfac388acd27c6b04224fe5ba45632ae",
+    "registeredAt": "2026-11-18",
+    "specSha256": "9ddedf67a929c6b704cdcb1ab48048de390bc53ba5b4328a8dbde2ad0797fba1"
+   }
+  },
+  "H": {
+   "season": {
+    "codeSha256": "ca41ac63d426eb92c2cb2cca7a072bb097c3b9200e73ab152864cd9fa3afc5bc",
+    "dataSha256": "dc29fbce0f7fb41e46057aeb4fa94c43bbd40bd95ed7ca201ea79f878d8ac6d1",
+    "harnessSha256": "8d2ca8077842c9218219bcf94d07d25608b728dcc6f0f62cec970affe28d5d4f",
+    "registeredAt": "2026-11-16",
+    "specSha256": "8eaef3a01328803c3824d0e505776d1f7e5bff34652978247e593366775cdead"
+   },
+   "weekly": {
+    "codeSha256": "83505f6abd1ce6fe57dbcfdb93f63cf37db924ef8ef574163ed9039e4a758d7e",
+    "dataSha256": "c15dcdc20a093f22b26905af67048f7e9522b3cba7398c91d3f9c349abe11de4",
+    "harnessSha256": "b04249a0a9b546ab36c3d51f9645bf58cfac388acd27c6b04224fe5ba45632ae",
+    "registeredAt": "2026-11-18",
+    "specSha256": "6e712646cb905ea6b5b60af90f62330d976ab61b4015a1931b7b1515b556ffda"
+   }
+  }
+ },
+ "rule": "Anton 2026-11-19: pushed before the first 2025 fit; no code change after it; a defect is a stop, never a rerun",
+ "slice": "LP-2b-2b",
+ "threads": {
+  "MKL_NUM_THREADS": "1",
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "PYTHONHASHSEED": "0",
+  "VECLIB_MAXIMUM_THREADS": "1",
+  "cpuCount": 8,
+  "numpyPreloaded": false,
+  "setBeforeSklearnImport": true
+ },
+ "versions": {
+  "numpy": "1.26.4",
+  "pandas": "1.5.3",
+  "python": "3.9.6",
+  "scikit-learn": "1.6.1",
+  "scipy": "1.13.1"
+ }
+}
