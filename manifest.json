@@ -2200,10 +2200,16 @@
       "recordCount": 752,
       "inProgress": false,
       "lastModified": "2026-11-28T00:13:14.781Z"
+    },
+    "nfl/players-state/2026-11-28.json": {
+      "schemaVersion": 1,
+      "recordCount": 880,
+      "inProgress": false,
+      "lastModified": "2026-11-28T21:42:22.314Z"
     }
   },
   "schemaVersion": 1,
   "repo": "sleeper-dashboard-data",
   "description": "Longitudinal data store for Sleeper Dashboard",
-  "generatedAt": "2026-11-28T21:21:36.185Z"
+  "generatedAt": "2026-11-28T21:42:22.314Z"
 }
