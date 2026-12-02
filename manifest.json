@@ -1543,9 +1543,9 @@
     },
     "nfl/season-totals/2026.json": {
       "schemaVersion": 4,
-      "recordCount": 2760,
+      "recordCount": 2761,
       "inProgress": true,
-      "lastModified": "2026-11-30T18:59:51.192Z"
+      "lastModified": "2026-12-02T02:06:48.777Z"
     },
     "snapshots/2026-09-15.json": {
       "schemaVersion": 3,
@@ -2229,5 +2229,5 @@
   "schemaVersion": 1,
   "repo": "sleeper-dashboard-data",
   "description": "Longitudinal data store for Sleeper Dashboard",
-  "generatedAt": "2026-12-01T07:12:33.518Z"
+  "generatedAt": "2026-12-02T02:06:48.777Z"
 }
