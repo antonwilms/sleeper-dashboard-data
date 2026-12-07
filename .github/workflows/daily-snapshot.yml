@@ -49,6 +49,13 @@ jobs:
           repository: antonwilms/sleeper-dashboard
           ref: ${{ inputs.app_ref }}
           path: app
+          # The default GITHUB_TOKEN can only read this repo, so once the app repo is private a
+          # fine-grained read-only token (Contents: read on sleeper-dashboard only) must be in secret
+          # APP_REPO_TOKEN; the github.token fallback keeps captures working while the secret is unset
+          # and the app repo is still public. persist-credentials: false keeps the token out of
+          # app/.git/config during the npm build.
+          token: ${{ secrets.APP_REPO_TOKEN || github.token }}
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
