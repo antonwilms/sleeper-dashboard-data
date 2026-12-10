@@ -427,9 +427,9 @@
     },
     "nflverse/playerids.json": {
       "schemaVersion": 2,
-      "recordCount": 6226,
+      "recordCount": 6280,
       "inProgress": false,
-      "lastModified": "2026-12-03T15:57:18.023Z"
+      "lastModified": "2026-12-10T04:19:48.734Z"
     },
     "nflverse/advstats/2012.json": {
       "schemaVersion": 1,
@@ -2283,5 +2283,5 @@
   "schemaVersion": 1,
   "repo": "sleeper-dashboard-data",
   "description": "Longitudinal data store for Sleeper Dashboard",
-  "generatedAt": "2026-12-09T21:25:27.069Z"
+  "generatedAt": "2026-12-10T04:19:48.734Z"
 }
