@@ -1063,9 +1063,9 @@
     },
     "nflverse/oline/2026.json": {
       "schemaVersion": 1,
-      "recordCount": 17339,
+      "recordCount": 17800,
       "inProgress": false,
-      "lastModified": "2026-12-05T21:58:43.475Z"
+      "lastModified": "2026-12-13T05:42:23.351Z"
     },
     "nfl/players-state/2026-07-25.json": {
       "schemaVersion": 1,
@@ -2307,5 +2307,5 @@
   "schemaVersion": 1,
   "repo": "sleeper-dashboard-data",
   "description": "Longitudinal data store for Sleeper Dashboard",
-  "generatedAt": "2026-12-13T05:35:37.992Z"
+  "generatedAt": "2026-12-13T05:42:23.351Z"
 }
