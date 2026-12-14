@@ -2308,10 +2308,16 @@
       "recordCount": 763,
       "inProgress": false,
       "lastModified": "2026-12-13T06:36:11.218Z"
+    },
+    "snapshots/2026-12-14.json": {
+      "schemaVersion": 3,
+      "recordCount": 761,
+      "inProgress": false,
+      "lastModified": "2026-12-14T06:41:24.519Z"
     }
   },
   "schemaVersion": 1,
   "repo": "sleeper-dashboard-data",
   "description": "Longitudinal data store for Sleeper Dashboard",
-  "generatedAt": "2026-12-14T04:40:13.294Z"
+  "generatedAt": "2026-12-14T06:41:24.519Z"
 }
