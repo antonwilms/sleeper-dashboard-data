@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "season": 2026,
-  "generatedAt": "2026-12-13T05:22:56.187Z",
-  "rowCount": 516,
+  "generatedAt": "2026-12-16T04:52:04.552Z",
+  "rowCount": 520,
   "unmapped": 8,
   "players": {
     "1339": {
@@ -10,16 +10,16 @@
       "name": "Zach Ertz",
       "position": "TE",
       "team": "PHI",
-      "targetShare": 0.068,
-      "airYardsShare": 0.055,
-      "wopr": 0.141,
-      "racr": 0.361,
+      "targetShare": 0.098,
+      "airYardsShare": 0.066,
+      "wopr": 0.193,
+      "racr": 0.619,
       "components": {
-        "targets": 8,
-        "airYards": 61,
-        "recYards": 22,
-        "receptions": 3,
-        "weeks": 4
+        "targets": 14,
+        "airYards": 84,
+        "recYards": 52,
+        "receptions": 8,
+        "weeks": 5
       }
     },
     "1466": {
@@ -27,16 +27,16 @@
       "name": "Travis Kelce",
       "position": "TE",
       "team": "KC",
-      "targetShare": 0.184,
-      "airYardsShare": 0.216,
-      "wopr": 0.427,
-      "racr": 1.22,
+      "targetShare": 0.195,
+      "airYardsShare": 0.212,
+      "wopr": 0.441,
+      "racr": 1.274,
       "components": {
-        "targets": 71,
-        "airYards": 550,
-        "recYards": 671,
-        "receptions": 48,
-        "weeks": 12
+        "targets": 81,
+        "airYards": 605,
+        "recYards": 771,
+        "receptions": 55,
+        "weeks": 13
       }
     },
     "1479": {
@@ -44,16 +44,16 @@
       "name": "Keenan Allen",
       "position": "WR",
       "team": "IND",
-      "targetShare": 0.211,
-      "airYardsShare": 0.237,
-      "wopr": 0.482,
-      "racr": 0.845,
+      "targetShare": 0.206,
+      "airYardsShare": 0.232,
+      "wopr": 0.471,
+      "racr": 0.862,
       "components": {
-        "targets": 79,
-        "airYards": 665,
-        "recYards": 562,
-        "receptions": 57,
-        "weeks": 12
+        "targets": 82,
+        "airYards": 686,
+        "recYards": 591,
+        "receptions": 60,
+        "weeks": 13
       },
       "traded": true,
       "teams": [
@@ -117,16 +117,16 @@
       "name": "Mike Evans",
       "position": "WR",
       "team": "SF",
-      "targetShare": 0.231,
-      "airYardsShare": 0.427,
-      "wopr": 0.645,
-      "racr": 0.739,
+      "targetShare": 0.22,
+      "airYardsShare": 0.41,
+      "wopr": 0.617,
+      "racr": 0.734,
       "components": {
-        "targets": 60,
-        "airYards": 842,
-        "recYards": 622,
-        "receptions": 39,
-        "weeks": 9
+        "targets": 63,
+        "airYards": 872,
+        "recYards": 640,
+        "receptions": 40,
+        "weeks": 10
       }
     },
     "2359": {
@@ -134,16 +134,16 @@
       "name": "Ameer Abdullah",
       "position": "RB",
       "team": "JAX",
-      "targetShare": 0.021,
-      "airYardsShare": -0.008,
-      "wopr": 0.026,
+      "targetShare": 0.019,
+      "airYardsShare": -0.007,
+      "wopr": 0.024,
       "racr": null,
       "components": {
         "targets": 7,
         "airYards": -22,
         "recYards": 42,
         "receptions": 6,
-        "weeks": 11
+        "weeks": 12
       }
     },
     "2449": {
@@ -151,16 +151,16 @@
       "name": "Stefon Diggs",
       "position": "WR",
       "team": "WAS",
-      "targetShare": 0.222,
-      "airYardsShare": 0.204,
-      "wopr": 0.476,
-      "racr": 0.854,
+      "targetShare": 0.225,
+      "airYardsShare": 0.209,
+      "wopr": 0.484,
+      "racr": 0.882,
       "components": {
-        "targets": 77,
-        "airYards": 617,
-        "recYards": 527,
-        "receptions": 50,
-        "weeks": 11
+        "targets": 82,
+        "airYards": 652,
+        "recYards": 575,
+        "receptions": 54,
+        "weeks": 12
       }
     },
     "2505": {
@@ -219,16 +219,16 @@
       "name": "Laquon Treadwell",
       "position": "WR",
       "team": "IND",
-      "targetShare": 0.1,
-      "airYardsShare": 0.156,
-      "wopr": 0.259,
-      "racr": 0.582,
+      "targetShare": 0.111,
+      "airYardsShare": 0.169,
+      "wopr": 0.285,
+      "racr": 0.595,
       "components": {
-        "targets": 36,
-        "airYards": 431,
-        "recYards": 251,
-        "receptions": 20,
-        "weeks": 12
+        "targets": 43,
+        "airYards": 516,
+        "recYards": 307,
+        "receptions": 25,
+        "weeks": 13
       }
     },
     "3198": {
@@ -236,16 +236,16 @@
       "name": "Derrick Henry",
       "position": "RB",
       "team": "BAL",
-      "targetShare": 0.078,
-      "airYardsShare": -0.027,
-      "wopr": 0.098,
+      "targetShare": 0.075,
+      "airYardsShare": -0.025,
+      "wopr": 0.095,
       "racr": null,
       "components": {
-        "targets": 27,
-        "airYards": -66,
+        "targets": 28,
+        "airYards": -68,
         "recYards": 105,
         "receptions": 22,
-        "weeks": 12
+        "weeks": 13
       }
     },
     "3200": {
@@ -271,15 +271,15 @@
       "position": "TE",
       "team": "ATL",
       "targetShare": 0.053,
-      "airYardsShare": 0.025,
-      "wopr": 0.097,
-      "racr": 1.837,
+      "airYardsShare": 0.03,
+      "wopr": 0.101,
+      "racr": 1.324,
       "components": {
-        "targets": 13,
-        "airYards": 49,
+        "targets": 15,
+        "airYards": 68,
         "recYards": 90,
         "receptions": 11,
-        "weeks": 8
+        "weeks": 9
       }
     },
     "3214": {
@@ -321,16 +321,16 @@
       "name": "Tyler Higbee",
       "position": "TE",
       "team": "LA",
-      "targetShare": 0.131,
+      "targetShare": 0.142,
       "airYardsShare": 0.153,
-      "wopr": 0.304,
+      "wopr": 0.32,
       "racr": 0.838,
       "components": {
-        "targets": 49,
-        "airYards": 419,
-        "recYards": 351,
-        "receptions": 34,
-        "weeks": 11
+        "targets": 58,
+        "airYards": 463,
+        "recYards": 388,
+        "receptions": 37,
+        "weeks": 12
       }
     },
     "3286": {
@@ -338,16 +338,16 @@
       "name": "Demarcus Robinson",
       "position": "WR",
       "team": "SF",
-      "targetShare": 0.128,
-      "airYardsShare": 0.187,
-      "wopr": 0.323,
-      "racr": 0.991,
+      "targetShare": 0.105,
+      "airYardsShare": 0.169,
+      "wopr": 0.276,
+      "racr": 1,
       "components": {
-        "targets": 10,
-        "airYards": 107,
-        "recYards": 106,
-        "receptions": 8,
-        "weeks": 3
+        "targets": 11,
+        "airYards": 122,
+        "recYards": 122,
+        "receptions": 9,
+        "weeks": 4
       }
     },
     "3634": {
@@ -355,16 +355,16 @@
       "name": "Kalif Raymond",
       "position": "WR",
       "team": "CHI",
-      "targetShare": 0.14,
-      "airYardsShare": 0.119,
-      "wopr": 0.293,
-      "racr": 0.89,
+      "targetShare": 0.149,
+      "airYardsShare": 0.13,
+      "wopr": 0.315,
+      "racr": 0.906,
       "components": {
-        "targets": 54,
-        "airYards": 373,
-        "recYards": 332,
-        "receptions": 38,
-        "weeks": 12
+        "targets": 61,
+        "airYards": 427,
+        "recYards": 387,
+        "receptions": 42,
+        "weeks": 13
       }
     },
     "4033": {
@@ -372,16 +372,16 @@
       "name": "David Njoku",
       "position": "TE",
       "team": "LAC",
-      "targetShare": 0.145,
-      "airYardsShare": 0.063,
-      "wopr": 0.262,
-      "racr": 1.75,
+      "targetShare": 0.141,
+      "airYardsShare": 0.071,
+      "wopr": 0.261,
+      "racr": 1.442,
       "components": {
-        "targets": 19,
-        "airYards": 72,
-        "recYards": 126,
-        "receptions": 13,
-        "weeks": 5
+        "targets": 22,
+        "airYards": 104,
+        "recYards": 150,
+        "receptions": 15,
+        "weeks": 6
       }
     },
     "4034": {
@@ -389,16 +389,16 @@
       "name": "Christian McCaffrey",
       "position": "RB",
       "team": "SF",
-      "targetShare": 0.189,
-      "airYardsShare": 0.066,
-      "wopr": 0.33,
-      "racr": 2.85,
+      "targetShare": 0.186,
+      "airYardsShare": 0.068,
+      "wopr": 0.327,
+      "racr": 2.806,
       "components": {
-        "targets": 66,
-        "airYards": 180,
-        "recYards": 513,
-        "receptions": 52,
-        "weeks": 12
+        "targets": 70,
+        "airYards": 196,
+        "recYards": 550,
+        "receptions": 55,
+        "weeks": 13
       }
     },
     "4035": {
@@ -406,16 +406,16 @@
       "name": "Alvin Kamara",
       "position": "RB",
       "team": "NO",
-      "targetShare": 0.107,
+      "targetShare": 0.1,
       "airYardsShare": 0.011,
-      "wopr": 0.168,
-      "racr": 5.688,
+      "wopr": 0.158,
+      "racr": 5.343,
       "components": {
-        "targets": 40,
-        "airYards": 32,
-        "recYards": 182,
-        "receptions": 31,
-        "weeks": 11
+        "targets": 41,
+        "airYards": 35,
+        "recYards": 187,
+        "receptions": 32,
+        "weeks": 12
       }
     },
     "4037": {
@@ -440,16 +440,16 @@
       "name": "Cooper Kupp",
       "position": "WR",
       "team": "SEA",
-      "targetShare": 0.124,
-      "airYardsShare": 0.14,
-      "wopr": 0.284,
-      "racr": 0.958,
+      "targetShare": 0.12,
+      "airYardsShare": 0.132,
+      "wopr": 0.272,
+      "racr": 0.959,
       "components": {
-        "targets": 41,
-        "airYards": 336,
-        "recYards": 322,
-        "receptions": 28,
-        "weeks": 12
+        "targets": 42,
+        "airYards": 338,
+        "recYards": 324,
+        "receptions": 29,
+        "weeks": 13
       }
     },
     "4054": {
@@ -474,16 +474,16 @@
       "name": "Evan Engram",
       "position": "TE",
       "team": "DEN",
-      "targetShare": 0.112,
-      "airYardsShare": 0.1,
-      "wopr": 0.238,
-      "racr": 1.043,
+      "targetShare": 0.107,
+      "airYardsShare": 0.099,
+      "wopr": 0.23,
+      "racr": 1.059,
       "components": {
-        "targets": 40,
-        "airYards": 233,
-        "recYards": 243,
-        "receptions": 23,
-        "weeks": 12
+        "targets": 42,
+        "airYards": 255,
+        "recYards": 270,
+        "receptions": 24,
+        "weeks": 13
       }
     },
     "4080": {
@@ -508,16 +508,16 @@
       "name": "Jonnu Smith",
       "position": "TE",
       "team": "GB",
-      "targetShare": 0.049,
-      "airYardsShare": 0.04,
-      "wopr": 0.102,
-      "racr": 1.516,
+      "targetShare": 0.045,
+      "airYardsShare": 0.042,
+      "wopr": 0.097,
+      "racr": 1.253,
       "components": {
-        "targets": 8,
-        "airYards": 62,
+        "targets": 9,
+        "airYards": 75,
         "recYards": 94,
         "receptions": 6,
-        "weeks": 4
+        "weeks": 5
       }
     },
     "4147": {
@@ -525,16 +525,16 @@
       "name": "Samaje Perine",
       "position": "RB",
       "team": "CIN",
-      "targetShare": 0.044,
-      "airYardsShare": 0.007,
-      "wopr": 0.071,
-      "racr": 7.217,
+      "targetShare": 0.043,
+      "airYardsShare": 0.006,
+      "wopr": 0.069,
+      "racr": 8.65,
       "components": {
-        "targets": 19,
-        "airYards": 23,
-        "recYards": 166,
-        "receptions": 16,
-        "weeks": 12
+        "targets": 20,
+        "airYards": 20,
+        "recYards": 173,
+        "receptions": 17,
+        "weeks": 13
       }
     },
     "4177": {
@@ -559,16 +559,16 @@
       "name": "Eric Saubert",
       "position": "TE",
       "team": "SEA",
-      "targetShare": 0.022,
-      "airYardsShare": 0.004,
-      "wopr": 0.036,
-      "racr": 2.857,
+      "targetShare": 0.024,
+      "airYardsShare": 0.007,
+      "wopr": 0.041,
+      "racr": 2,
       "components": {
-        "targets": 6,
-        "airYards": 7,
-        "recYards": 20,
-        "receptions": 3,
-        "weeks": 9
+        "targets": 7,
+        "airYards": 15,
+        "recYards": 30,
+        "receptions": 4,
+        "weeks": 10
       }
     },
     "4199": {
@@ -593,16 +593,16 @@
       "name": "George Kittle",
       "position": "TE",
       "team": "SF",
-      "targetShare": 0.223,
-      "airYardsShare": 0.233,
-      "wopr": 0.498,
-      "racr": 1.103,
+      "targetShare": 0.218,
+      "airYardsShare": 0.227,
+      "wopr": 0.486,
+      "racr": 1.104,
       "components": {
-        "targets": 78,
-        "airYards": 638,
-        "recYards": 704,
-        "receptions": 52,
-        "weeks": 12
+        "targets": 82,
+        "airYards": 656,
+        "recYards": 724,
+        "receptions": 55,
+        "weeks": 13
       }
     },
     "4219": {
@@ -644,16 +644,16 @@
       "name": "Johnny Mundt",
       "position": "TE",
       "team": "PHI",
-      "targetShare": 0.036,
-      "airYardsShare": 0.005,
-      "wopr": 0.057,
-      "racr": 2.667,
+      "targetShare": 0.042,
+      "airYardsShare": 0.009,
+      "wopr": 0.069,
+      "racr": 2.077,
       "components": {
-        "targets": 6,
-        "airYards": 6,
-        "recYards": 16,
-        "receptions": 4,
-        "weeks": 5
+        "targets": 8,
+        "airYards": 13,
+        "recYards": 27,
+        "receptions": 6,
+        "weeks": 6
       }
     },
     "4351": {
@@ -678,16 +678,16 @@
       "name": "Patrick Ricard",
       "position": "RB",
       "team": "NYG",
-      "targetShare": 0.044,
-      "airYardsShare": -0.004,
-      "wopr": 0.063,
+      "targetShare": 0.035,
+      "airYardsShare": -0.003,
+      "wopr": 0.05,
       "racr": null,
       "components": {
         "targets": 5,
         "airYards": -5,
         "recYards": 11,
         "receptions": 3,
-        "weeks": 4
+        "weeks": 5
       }
     },
     "4443": {
@@ -695,16 +695,16 @@
       "name": "Pharaoh Brown",
       "position": "TE",
       "team": "IND",
-      "targetShare": 0.026,
-      "airYardsShare": -0.003,
-      "wopr": 0.037,
+      "targetShare": 0.015,
+      "airYardsShare": -0.001,
+      "wopr": 0.022,
       "racr": null,
       "components": {
         "targets": 1,
         "airYards": -1,
         "recYards": 7,
         "receptions": 1,
-        "weeks": 1
+        "weeks": 2
       }
     },
     "4454": {
@@ -746,16 +746,16 @@
       "name": "Austin Ekeler",
       "position": "RB",
       "team": "WAS",
-      "targetShare": 0.079,
-      "airYardsShare": 0.001,
-      "wopr": 0.119,
-      "racr": 37.667,
+      "targetShare": 0.078,
+      "airYardsShare": null,
+      "wopr": null,
+      "racr": null,
       "components": {
-        "targets": 22,
-        "airYards": 3,
-        "recYards": 113,
-        "receptions": 16,
-        "weeks": 9
+        "targets": 23,
+        "airYards": 0,
+        "recYards": 115,
+        "receptions": 17,
+        "weeks": 10
       }
     },
     "4718": {
@@ -780,16 +780,16 @@
       "name": "Saquon Barkley",
       "position": "RB",
       "team": "PHI",
-      "targetShare": 0.043,
-      "airYardsShare": 0.009,
-      "wopr": 0.071,
-      "racr": 2.13,
+      "targetShare": 0.042,
+      "airYardsShare": 0.01,
+      "wopr": 0.07,
+      "racr": 2.192,
       "components": {
-        "targets": 12,
-        "airYards": 23,
-        "recYards": 49,
-        "receptions": 8,
-        "weeks": 10
+        "targets": 13,
+        "airYards": 26,
+        "recYards": 57,
+        "receptions": 9,
+        "weeks": 11
       }
     },
     "4981": {
@@ -797,16 +797,16 @@
       "name": "Calvin Ridley",
       "position": "WR",
       "team": "TEN",
-      "targetShare": 0.084,
-      "airYardsShare": 0.115,
-      "wopr": 0.207,
-      "racr": 0.875,
+      "targetShare": 0.076,
+      "airYardsShare": 0.103,
+      "wopr": 0.186,
+      "racr": 0.836,
       "components": {
-        "targets": 20,
-        "airYards": 192,
+        "targets": 21,
+        "airYards": 201,
         "recYards": 168,
         "receptions": 12,
-        "weeks": 8
+        "weeks": 9
       }
     },
     "4983": {
@@ -814,16 +814,16 @@
       "name": "DJ Moore",
       "position": "WR",
       "team": "BUF",
-      "targetShare": 0.203,
-      "airYardsShare": 0.303,
-      "wopr": 0.517,
-      "racr": 0.629,
+      "targetShare": 0.207,
+      "airYardsShare": 0.294,
+      "wopr": 0.516,
+      "racr": 0.705,
       "components": {
-        "targets": 59,
-        "airYards": 820,
-        "recYards": 516,
-        "receptions": 37,
-        "weeks": 10
+        "targets": 67,
+        "airYards": 871,
+        "recYards": 614,
+        "receptions": 44,
+        "weeks": 11
       }
     },
     "4993": {
@@ -831,16 +831,16 @@
       "name": "Mike Gesicki",
       "position": "TE",
       "team": "CIN",
-      "targetShare": 0.092,
-      "airYardsShare": 0.12,
-      "wopr": 0.222,
-      "racr": 0.93,
+      "targetShare": 0.095,
+      "airYardsShare": 0.125,
+      "wopr": 0.23,
+      "racr": 0.957,
       "components": {
-        "targets": 37,
-        "airYards": 388,
-        "recYards": 361,
-        "receptions": 27,
-        "weeks": 11
+        "targets": 41,
+        "airYards": 418,
+        "recYards": 400,
+        "receptions": 29,
+        "weeks": 12
       }
     },
     "4995": {
@@ -848,16 +848,16 @@
       "name": "Ian Thomas",
       "position": "TE",
       "team": "LV",
-      "targetShare": 0.032,
-      "airYardsShare": 0.025,
-      "wopr": 0.066,
-      "racr": 2.091,
+      "targetShare": 0.038,
+      "airYardsShare": 0.022,
+      "wopr": 0.072,
+      "racr": 2.188,
       "components": {
-        "targets": 7,
-        "airYards": 44,
-        "recYards": 92,
-        "receptions": 7,
-        "weeks": 6
+        "targets": 10,
+        "airYards": 48,
+        "recYards": 105,
+        "receptions": 9,
+        "weeks": 7
       }
     },
     "5001": {
@@ -865,16 +865,16 @@
       "name": "Dalton Schultz",
       "position": "TE",
       "team": "HOU",
-      "targetShare": 0.14,
-      "airYardsShare": 0.102,
-      "wopr": 0.281,
-      "racr": 1.112,
+      "targetShare": 0.141,
+      "airYardsShare": 0.108,
+      "wopr": 0.287,
+      "racr": 1.032,
       "components": {
-        "targets": 57,
-        "airYards": 375,
-        "recYards": 417,
-        "receptions": 41,
-        "weeks": 12
+        "targets": 64,
+        "airYards": 434,
+        "recYards": 448,
+        "receptions": 44,
+        "weeks": 13
       }
     },
     "5008": {
@@ -899,16 +899,16 @@
       "name": "Mark Andrews",
       "position": "TE",
       "team": "BAL",
-      "targetShare": 0.166,
-      "airYardsShare": 0.15,
-      "wopr": 0.354,
-      "racr": 0.949,
+      "targetShare": 0.158,
+      "airYardsShare": 0.139,
+      "wopr": 0.334,
+      "racr": 0.969,
       "components": {
-        "targets": 57,
-        "airYards": 372,
-        "recYards": 353,
-        "receptions": 43,
-        "weeks": 12
+        "targets": 59,
+        "airYards": 384,
+        "recYards": 372,
+        "receptions": 45,
+        "weeks": 13
       }
     },
     "5022": {
@@ -933,16 +933,16 @@
       "name": "Courtland Sutton",
       "position": "WR",
       "team": "DEN",
-      "targetShare": 0.169,
-      "airYardsShare": 0.299,
-      "wopr": 0.463,
-      "racr": 0.42,
+      "targetShare": 0.17,
+      "airYardsShare": 0.292,
+      "wopr": 0.459,
+      "racr": 0.407,
       "components": {
-        "targets": 56,
-        "airYards": 643,
-        "recYards": 270,
-        "receptions": 26,
-        "weeks": 11
+        "targets": 62,
+        "airYards": 700,
+        "recYards": 285,
+        "receptions": 28,
+        "weeks": 12
       }
     },
     "5086": {
@@ -1086,16 +1086,16 @@
       "name": "DK Metcalf",
       "position": "WR",
       "team": "PIT",
-      "targetShare": 0.223,
-      "airYardsShare": 0.395,
-      "wopr": 0.611,
-      "racr": 0.469,
+      "targetShare": 0.224,
+      "airYardsShare": 0.405,
+      "wopr": 0.619,
+      "racr": 0.504,
       "components": {
-        "targets": 85,
-        "airYards": 1128,
-        "recYards": 529,
-        "receptions": 43,
-        "weeks": 12
+        "targets": 91,
+        "airYards": 1229,
+        "recYards": 620,
+        "receptions": 46,
+        "weeks": 13
       }
     },
     "5848": {
@@ -1120,16 +1120,16 @@
       "name": "Josh Jacobs",
       "position": "RB",
       "team": "GB",
-      "targetShare": 0.124,
-      "airYardsShare": 0.023,
-      "wopr": 0.202,
-      "racr": 2.054,
+      "targetShare": 0.116,
+      "airYardsShare": 0.017,
+      "wopr": 0.186,
+      "racr": 2.935,
       "components": {
-        "targets": 17,
-        "airYards": 37,
-        "recYards": 76,
-        "receptions": 14,
-        "weeks": 4
+        "targets": 20,
+        "airYards": 31,
+        "recYards": 91,
+        "receptions": 17,
+        "weeks": 5
       }
     },
     "5857": {
@@ -1137,16 +1137,16 @@
       "name": "Noah Fant",
       "position": "TE",
       "team": "NO",
-      "targetShare": 0.084,
-      "airYardsShare": 0.056,
-      "wopr": 0.165,
+      "targetShare": 0.077,
+      "airYardsShare": 0.051,
+      "wopr": 0.151,
       "racr": 0.867,
       "components": {
         "targets": 32,
         "airYards": 166,
         "recYards": 144,
         "receptions": 18,
-        "weeks": 11
+        "weeks": 12
       }
     },
     "5859": {
@@ -1171,16 +1171,16 @@
       "name": "Deebo Samuel Sr.",
       "position": "WR",
       "team": "SF",
-      "targetShare": 0.155,
-      "airYardsShare": 0.032,
-      "wopr": 0.255,
-      "racr": 6.255,
+      "targetShare": 0.17,
+      "airYardsShare": 0.05,
+      "wopr": 0.29,
+      "racr": 4.559,
       "components": {
-        "targets": 35,
-        "airYards": 55,
-        "recYards": 344,
-        "receptions": 28,
-        "weeks": 8
+        "targets": 43,
+        "airYards": 93,
+        "recYards": 424,
+        "receptions": 34,
+        "weeks": 9
       }
     },
     "5892": {
@@ -1205,16 +1205,16 @@
       "name": "Dawson Knox",
       "position": "TE",
       "team": "BUF",
-      "targetShare": 0.08,
-      "airYardsShare": 0.049,
-      "wopr": 0.154,
-      "racr": 0.926,
+      "targetShare": 0.078,
+      "airYardsShare": 0.045,
+      "wopr": 0.149,
+      "racr": 0.966,
       "components": {
-        "targets": 27,
+        "targets": 29,
         "airYards": 148,
-        "recYards": 137,
-        "receptions": 17,
-        "weeks": 12
+        "recYards": 143,
+        "receptions": 19,
+        "weeks": 13
       }
     },
     "5927": {
@@ -1256,16 +1256,16 @@
       "name": "Jakobi Meyers",
       "position": "WR",
       "team": "JAX",
-      "targetShare": 0.207,
-      "airYardsShare": 0.248,
-      "wopr": 0.484,
-      "racr": 0.792,
+      "targetShare": 0.223,
+      "airYardsShare": 0.254,
+      "wopr": 0.512,
+      "racr": 0.816,
       "components": {
-        "targets": 76,
-        "airYards": 803,
-        "recYards": 636,
-        "receptions": 48,
-        "weeks": 12
+        "targets": 88,
+        "airYards": 887,
+        "recYards": 724,
+        "receptions": 57,
+        "weeks": 13
       }
     },
     "5967": {
@@ -1273,16 +1273,16 @@
       "name": "Tony Pollard",
       "position": "RB",
       "team": "TEN",
-      "targetShare": 0.106,
-      "airYardsShare": 0.008,
-      "wopr": 0.165,
-      "racr": 8.158,
+      "targetShare": 0.108,
+      "airYardsShare": 0.003,
+      "wopr": 0.164,
+      "racr": 19,
       "components": {
-        "targets": 38,
-        "airYards": 19,
-        "recYards": 155,
-        "receptions": 28,
-        "weeks": 12
+        "targets": 43,
+        "airYards": 9,
+        "recYards": 171,
+        "receptions": 33,
+        "weeks": 13
       }
     },
     "5970": {
@@ -1291,15 +1291,15 @@
       "position": "WR",
       "team": "BUF",
       "targetShare": 0.003,
-      "airYardsShare": 0.015,
-      "wopr": 0.015,
+      "airYardsShare": 0.014,
+      "wopr": 0.014,
       "racr": 0,
       "components": {
         "targets": 1,
         "airYards": 45,
         "recYards": 0,
         "receptions": 0,
-        "weeks": 12
+        "weeks": 13
       }
     },
     "5973": {
@@ -1341,16 +1341,16 @@
       "name": "Justice Hill",
       "position": "RB",
       "team": "BAL",
-      "targetShare": 0.125,
-      "airYardsShare": -0.029,
-      "wopr": 0.167,
+      "targetShare": 0.123,
+      "airYardsShare": -0.03,
+      "wopr": 0.164,
       "racr": null,
       "components": {
-        "targets": 43,
-        "airYards": -72,
-        "recYards": 196,
-        "receptions": 31,
-        "weeks": 12
+        "targets": 46,
+        "airYards": -83,
+        "recYards": 211,
+        "receptions": 34,
+        "weeks": 13
       }
     },
     "6001": {
@@ -1392,16 +1392,16 @@
       "name": "Ty Johnson",
       "position": "RB",
       "team": "BUF",
-      "targetShare": 0.106,
-      "airYardsShare": 0.008,
-      "wopr": 0.165,
-      "racr": 15.368,
+      "targetShare": 0.098,
+      "airYardsShare": 0.005,
+      "wopr": 0.151,
+      "racr": 20.857,
       "components": {
-        "targets": 30,
-        "airYards": 19,
+        "targets": 31,
+        "airYards": 14,
         "recYards": 292,
-        "receptions": 28,
-        "weeks": 10
+        "receptions": 29,
+        "weeks": 11
       }
     },
     "6130": {
@@ -1409,16 +1409,16 @@
       "name": "Devin Singletary",
       "position": "RB",
       "team": "NYG",
-      "targetShare": 0.056,
-      "airYardsShare": -0.014,
-      "wopr": 0.074,
+      "targetShare": 0.051,
+      "airYardsShare": -0.013,
+      "wopr": 0.067,
       "racr": null,
       "components": {
         "targets": 16,
         "airYards": -41,
         "recYards": 79,
         "receptions": 13,
-        "weeks": 9
+        "weeks": 10
       }
     },
     "6154": {
@@ -1477,16 +1477,16 @@
       "name": "Ashton Dulin",
       "position": "WR",
       "team": "IND",
-      "targetShare": 0.075,
-      "airYardsShare": 0.121,
-      "wopr": 0.197,
+      "targetShare": 0.074,
+      "airYardsShare": 0.106,
+      "wopr": 0.185,
       "racr": 0.814,
       "components": {
-        "targets": 16,
-        "airYards": 177,
-        "recYards": 144,
-        "receptions": 7,
-        "weeks": 8
+        "targets": 18,
+        "airYards": 188,
+        "recYards": 153,
+        "receptions": 8,
+        "weeks": 9
       }
     },
     "6451": {
@@ -1494,16 +1494,16 @@
       "name": "Stephen Carlson",
       "position": "TE",
       "team": "CHI",
-      "targetShare": 0.074,
-      "airYardsShare": 0.031,
-      "wopr": 0.133,
-      "racr": 1.25,
+      "targetShare": 0.069,
+      "airYardsShare": 0.03,
+      "wopr": 0.125,
+      "racr": 1.111,
       "components": {
-        "targets": 8,
-        "airYards": 32,
+        "targets": 9,
+        "airYards": 36,
         "recYards": 40,
         "receptions": 4,
-        "weeks": 3
+        "weeks": 4
       }
     },
     "6588": {
@@ -1545,16 +1545,16 @@
       "name": "Jerry Jeudy",
       "position": "WR",
       "team": "CLE",
-      "targetShare": 0.122,
-      "airYardsShare": 0.207,
-      "wopr": 0.328,
-      "racr": 0.697,
+      "targetShare": 0.123,
+      "airYardsShare": 0.206,
+      "wopr": 0.329,
+      "racr": 0.693,
       "components": {
-        "targets": 42,
-        "airYards": 522,
-        "recYards": 364,
-        "receptions": 27,
-        "weeks": 11
+        "targets": 46,
+        "airYards": 547,
+        "recYards": 379,
+        "receptions": 31,
+        "weeks": 12
       }
     },
     "6786": {
@@ -1613,16 +1613,16 @@
       "name": "Jalen Reagor",
       "position": "WR",
       "team": "MIA",
-      "targetShare": 0.018,
-      "airYardsShare": 0.008,
-      "wopr": 0.033,
-      "racr": 0,
+      "targetShare": 0.032,
+      "airYardsShare": 0.01,
+      "wopr": 0.055,
+      "racr": 0.667,
       "components": {
-        "targets": 1,
-        "airYards": 4,
-        "recYards": 0,
-        "receptions": 0,
-        "weeks": 2
+        "targets": 3,
+        "airYards": 9,
+        "recYards": 6,
+        "receptions": 1,
+        "weeks": 3
       }
     },
     "6801": {
@@ -1630,16 +1630,16 @@
       "name": "Tee Higgins",
       "position": "WR",
       "team": "CIN",
-      "targetShare": 0.205,
-      "airYardsShare": 0.359,
-      "wopr": 0.559,
-      "racr": 0.892,
+      "targetShare": 0.206,
+      "airYardsShare": 0.366,
+      "wopr": 0.565,
+      "racr": 0.879,
       "components": {
-        "targets": 76,
-        "airYards": 972,
-        "recYards": 867,
-        "receptions": 55,
-        "weeks": 10
+        "targets": 82,
+        "airYards": 1039,
+        "recYards": 913,
+        "receptions": 58,
+        "weeks": 11
       }
     },
     "6806": {
@@ -1656,24 +1656,29 @@
         "airYards": -7,
         "recYards": 31,
         "receptions": 9,
-        "weeks": 10
-      }
+        "weeks": 11
+      },
+      "traded": true,
+      "teams": [
+        "DEN",
+        "JAX"
+      ]
     },
     "6813": {
       "gsisId": "00-0036223",
       "name": "Jonathan Taylor",
       "position": "RB",
       "team": "IND",
-      "targetShare": 0.136,
+      "targetShare": 0.137,
       "airYardsShare": -0.02,
-      "wopr": 0.19,
+      "wopr": 0.192,
       "racr": null,
       "components": {
-        "targets": 49,
-        "airYards": -54,
-        "recYards": 292,
-        "receptions": 35,
-        "weeks": 12
+        "targets": 53,
+        "airYards": -61,
+        "recYards": 320,
+        "receptions": 39,
+        "weeks": 13
       }
     },
     "6819": {
@@ -1681,16 +1686,16 @@
       "name": "Michael Pittman",
       "position": "WR",
       "team": "PIT",
-      "targetShare": 0.108,
-      "airYardsShare": 0.116,
-      "wopr": 0.243,
-      "racr": 0.74,
+      "targetShare": 0.098,
+      "airYardsShare": 0.107,
+      "wopr": 0.222,
+      "racr": 0.75,
       "components": {
-        "targets": 16,
-        "airYards": 169,
-        "recYards": 125,
-        "receptions": 10,
-        "weeks": 5
+        "targets": 17,
+        "airYards": 176,
+        "recYards": 132,
+        "receptions": 11,
+        "weeks": 6
       }
     },
     "6826": {
@@ -1754,16 +1759,16 @@
       "name": "Van Jefferson",
       "position": "WR",
       "team": "WAS",
-      "targetShare": 0.108,
-      "airYardsShare": 0.167,
-      "wopr": 0.279,
-      "racr": 0.452,
+      "targetShare": 0.102,
+      "airYardsShare": 0.157,
+      "wopr": 0.263,
+      "racr": 0.464,
       "components": {
-        "targets": 13,
-        "airYards": 188,
-        "recYards": 85,
-        "receptions": 6,
-        "weeks": 4
+        "targets": 14,
+        "airYards": 192,
+        "recYards": 89,
+        "receptions": 7,
+        "weeks": 5
       }
     },
     "6865": {
@@ -1771,16 +1776,16 @@
       "name": "Colby Parkinson",
       "position": "TE",
       "team": "LA",
-      "targetShare": 0.094,
-      "airYardsShare": 0.02,
-      "wopr": 0.155,
-      "racr": 3.039,
+      "targetShare": 0.102,
+      "airYardsShare": 0.027,
+      "wopr": 0.172,
+      "racr": 2.64,
       "components": {
-        "targets": 31,
-        "airYards": 51,
-        "recYards": 155,
-        "receptions": 26,
-        "weeks": 10
+        "targets": 37,
+        "airYards": 75,
+        "recYards": 198,
+        "receptions": 30,
+        "weeks": 11
       }
     },
     "6869": {
@@ -1788,16 +1793,16 @@
       "name": "Adam Trautman",
       "position": "TE",
       "team": "DEN",
-      "targetShare": 0.056,
-      "airYardsShare": 0.029,
-      "wopr": 0.104,
-      "racr": 1.521,
+      "targetShare": 0.06,
+      "airYardsShare": 0.034,
+      "wopr": 0.114,
+      "racr": 1.545,
       "components": {
-        "targets": 14,
-        "airYards": 48,
-        "recYards": 73,
-        "receptions": 9,
-        "weeks": 8
+        "targets": 17,
+        "airYards": 66,
+        "recYards": 102,
+        "receptions": 12,
+        "weeks": 9
       }
     },
     "6918": {
@@ -1805,16 +1810,16 @@
       "name": "Salvon Ahmed",
       "position": "RB",
       "team": "CHI",
-      "targetShare": 0.02,
-      "airYardsShare": 0.012,
-      "wopr": 0.038,
-      "racr": 1.417,
+      "targetShare": 0.024,
+      "airYardsShare": 0.007,
+      "wopr": 0.041,
+      "racr": 2.75,
       "components": {
-        "targets": 2,
-        "airYards": 12,
-        "recYards": 17,
-        "receptions": 2,
-        "weeks": 3
+        "targets": 3,
+        "airYards": 8,
+        "recYards": 22,
+        "receptions": 3,
+        "weeks": 4
       }
     },
     "6927": {
@@ -1822,16 +1827,16 @@
       "name": "Quez Watkins",
       "position": "WR",
       "team": "IND",
-      "targetShare": 0.078,
-      "airYardsShare": 0.219,
-      "wopr": 0.27,
-      "racr": 0.217,
+      "targetShare": 0.075,
+      "airYardsShare": 0.243,
+      "wopr": 0.283,
+      "racr": 0.324,
       "components": {
-        "targets": 4,
-        "airYards": 120,
-        "recYards": 26,
-        "receptions": 1,
-        "weeks": 2
+        "targets": 6,
+        "airYards": 207,
+        "recYards": 67,
+        "receptions": 2,
+        "weeks": 3
       }
     },
     "6931": {
@@ -1856,16 +1861,16 @@
       "name": "Juwan Johnson",
       "position": "TE",
       "team": "NO",
-      "targetShare": 0.116,
-      "airYardsShare": 0.084,
-      "wopr": 0.233,
-      "racr": 1.26,
+      "targetShare": 0.126,
+      "airYardsShare": 0.09,
+      "wopr": 0.252,
+      "racr": 1.313,
       "components": {
-        "targets": 45,
-        "airYards": 254,
-        "recYards": 320,
-        "receptions": 31,
-        "weeks": 11
+        "targets": 53,
+        "airYards": 297,
+        "recYards": 390,
+        "receptions": 37,
+        "weeks": 12
       }
     },
     "7021": {
@@ -1873,16 +1878,16 @@
       "name": "Rico Dowdle",
       "position": "RB",
       "team": "PIT",
-      "targetShare": 0.093,
-      "airYardsShare": -0.022,
+      "targetShare": 0.094,
+      "airYardsShare": -0.024,
       "wopr": 0.124,
       "racr": null,
       "components": {
-        "targets": 26,
-        "airYards": -43,
-        "recYards": 105,
-        "receptions": 21,
-        "weeks": 9
+        "targets": 29,
+        "airYards": -51,
+        "recYards": 112,
+        "receptions": 24,
+        "weeks": 10
       }
     },
     "7039": {
@@ -1938,7 +1943,7 @@
         "airYards": 0,
         "recYards": 0,
         "receptions": 0,
-        "weeks": 1
+        "weeks": 2
       }
     },
     "7075": {
@@ -1946,16 +1951,16 @@
       "name": "Charlie Woerner",
       "position": "TE",
       "team": "ATL",
-      "targetShare": 0.037,
-      "airYardsShare": 0.019,
-      "wopr": 0.069,
-      "racr": 0.846,
+      "targetShare": 0.036,
+      "airYardsShare": 0.023,
+      "wopr": 0.07,
+      "racr": 0.906,
       "components": {
-        "targets": 10,
-        "airYards": 39,
-        "recYards": 33,
-        "receptions": 5,
-        "weeks": 9
+        "targets": 11,
+        "airYards": 53,
+        "recYards": 48,
+        "receptions": 6,
+        "weeks": 10
       }
     },
     "7090": {
@@ -1963,16 +1968,16 @@
       "name": "Darnell Mooney",
       "position": "WR",
       "team": "NYG",
-      "targetShare": 0.108,
-      "airYardsShare": 0.182,
-      "wopr": 0.289,
-      "racr": 0.39,
+      "targetShare": 0.103,
+      "airYardsShare": 0.177,
+      "wopr": 0.278,
+      "racr": 0.372,
       "components": {
-        "targets": 42,
-        "airYards": 715,
+        "targets": 43,
+        "airYards": 749,
         "recYards": 279,
         "receptions": 18,
-        "weeks": 12
+        "weeks": 13
       }
     },
     "7204": {
@@ -2031,16 +2036,16 @@
       "name": "DeVonta Smith",
       "position": "WR",
       "team": "PHI",
-      "targetShare": 0.371,
-      "airYardsShare": 0.485,
-      "wopr": 0.896,
-      "racr": 0.638,
+      "targetShare": 0.346,
+      "airYardsShare": 0.466,
+      "wopr": 0.845,
+      "racr": 0.617,
       "components": {
-        "targets": 75,
-        "airYards": 957,
+        "targets": 79,
+        "airYards": 991,
         "recYards": 611,
         "receptions": 46,
-        "weeks": 7
+        "weeks": 8
       }
     },
     "7526": {
@@ -2048,16 +2053,16 @@
       "name": "Jaylen Waddle",
       "position": "WR",
       "team": "DEN",
-      "targetShare": 0.198,
-      "airYardsShare": 0.316,
-      "wopr": 0.518,
-      "racr": 0.674,
+      "targetShare": 0.192,
+      "airYardsShare": 0.298,
+      "wopr": 0.497,
+      "racr": 0.719,
       "components": {
-        "targets": 71,
-        "airYards": 734,
-        "recYards": 495,
-        "receptions": 43,
-        "weeks": 12
+        "targets": 75,
+        "airYards": 768,
+        "recYards": 552,
+        "receptions": 47,
+        "weeks": 13
       }
     },
     "7528": {
@@ -2091,7 +2096,7 @@
         "airYards": 0,
         "recYards": 0,
         "receptions": 0,
-        "weeks": 7
+        "weeks": 8
       }
     },
     "7535": {
@@ -2133,16 +2138,16 @@
       "name": "Travis Etienne",
       "position": "RB",
       "team": "NO",
-      "targetShare": 0.098,
-      "airYardsShare": -0.022,
-      "wopr": 0.132,
+      "targetShare": 0.097,
+      "airYardsShare": -0.018,
+      "wopr": 0.133,
       "racr": null,
       "components": {
-        "targets": 25,
-        "airYards": -47,
-        "recYards": 99,
-        "receptions": 20,
-        "weeks": 7
+        "targets": 28,
+        "airYards": -43,
+        "recYards": 136,
+        "receptions": 23,
+        "weeks": 8
       }
     },
     "7547": {
@@ -2150,16 +2155,16 @@
       "name": "Amon-Ra St. Brown",
       "position": "WR",
       "team": "DET",
-      "targetShare": 0.296,
-      "airYardsShare": 0.344,
-      "wopr": 0.685,
-      "racr": 0.952,
+      "targetShare": 0.304,
+      "airYardsShare": 0.339,
+      "wopr": 0.693,
+      "racr": 0.976,
       "components": {
-        "targets": 116,
-        "airYards": 1049,
-        "recYards": 999,
-        "receptions": 83,
-        "weeks": 12
+        "targets": 129,
+        "airYards": 1118,
+        "recYards": 1091,
+        "receptions": 93,
+        "weeks": 13
       }
     },
     "7553": {
@@ -2167,16 +2172,16 @@
       "name": "Kyle Pitts",
       "position": "TE",
       "team": "ATL",
-      "targetShare": 0.154,
-      "airYardsShare": 0.126,
-      "wopr": 0.319,
-      "racr": 1.009,
+      "targetShare": 0.156,
+      "airYardsShare": 0.132,
+      "wopr": 0.326,
+      "racr": 0.94,
       "components": {
-        "targets": 53,
-        "airYards": 330,
-        "recYards": 333,
-        "receptions": 35,
-        "weeks": 12
+        "targets": 60,
+        "airYards": 384,
+        "recYards": 361,
+        "receptions": 39,
+        "weeks": 13
       }
     },
     "7561": {
@@ -2201,16 +2206,16 @@
       "name": "Tutu Atwell",
       "position": "WR",
       "team": "LA",
-      "targetShare": 0.065,
-      "airYardsShare": 0.129,
-      "wopr": 0.188,
-      "racr": 0.583,
+      "targetShare": 0.075,
+      "airYardsShare": 0.164,
+      "wopr": 0.227,
+      "racr": 0.532,
       "components": {
-        "targets": 16,
-        "airYards": 242,
-        "recYards": 141,
-        "receptions": 9,
-        "weeks": 7
+        "targets": 21,
+        "airYards": 355,
+        "recYards": 189,
+        "receptions": 12,
+        "weeks": 8
       }
     },
     "7564": {
@@ -2218,16 +2223,16 @@
       "name": "Ja'Marr Chase",
       "position": "WR",
       "team": "CIN",
-      "targetShare": 0.285,
+      "targetShare": 0.286,
       "airYardsShare": 0.4,
-      "wopr": 0.708,
-      "racr": 0.807,
+      "wopr": 0.709,
+      "racr": 0.835,
       "components": {
-        "targets": 124,
-        "airYards": 1358,
-        "recYards": 1096,
-        "receptions": 82,
-        "weeks": 12
+        "targets": 132,
+        "airYards": 1408,
+        "recYards": 1176,
+        "receptions": 89,
+        "weeks": 13
       }
     },
     "7567": {
@@ -2269,16 +2274,16 @@
       "name": "Nico Collins",
       "position": "WR",
       "team": "HOU",
-      "targetShare": 0.227,
-      "airYardsShare": 0.319,
-      "wopr": 0.564,
-      "racr": 0.697,
+      "targetShare": 0.221,
+      "airYardsShare": 0.316,
+      "wopr": 0.553,
+      "racr": 0.708,
       "components": {
-        "targets": 75,
-        "airYards": 937,
-        "recYards": 653,
-        "receptions": 49,
-        "weeks": 10
+        "targets": 84,
+        "airYards": 1039,
+        "recYards": 736,
+        "receptions": 56,
+        "weeks": 11
       }
     },
     "7571": {
@@ -2337,16 +2342,16 @@
       "name": "Chuba Hubbard",
       "position": "RB",
       "team": "CAR",
-      "targetShare": 0.116,
-      "airYardsShare": -0.023,
-      "wopr": 0.158,
+      "targetShare": 0.113,
+      "airYardsShare": -0.019,
+      "wopr": 0.156,
       "racr": null,
       "components": {
-        "targets": 47,
-        "airYards": -73,
-        "recYards": 310,
-        "receptions": 39,
-        "weeks": 12
+        "targets": 49,
+        "airYards": -65,
+        "recYards": 331,
+        "receptions": 41,
+        "weeks": 13
       }
     },
     "7595": {
@@ -2354,16 +2359,16 @@
       "name": "Tylan Wallace",
       "position": "WR",
       "team": "CLE",
-      "targetShare": 0.05,
-      "airYardsShare": 0.058,
-      "wopr": 0.116,
-      "racr": 0.828,
+      "targetShare": 0.047,
+      "airYardsShare": 0.056,
+      "wopr": 0.11,
+      "racr": 0.837,
       "components": {
-        "targets": 11,
-        "airYards": 87,
-        "recYards": 72,
-        "receptions": 8,
-        "weeks": 7
+        "targets": 12,
+        "airYards": 92,
+        "recYards": 77,
+        "receptions": 9,
+        "weeks": 8
       }
     },
     "7596": {
@@ -2371,16 +2376,16 @@
       "name": "Elijah Moore",
       "position": "WR",
       "team": "PHI",
-      "targetShare": 0.079,
-      "airYardsShare": 0.123,
-      "wopr": 0.205,
+      "targetShare": 0.066,
+      "airYardsShare": 0.111,
+      "wopr": 0.177,
       "racr": 0.457,
       "components": {
         "targets": 11,
         "airYards": 162,
         "recYards": 74,
         "receptions": 7,
-        "weeks": 4
+        "weeks": 5
       }
     },
     "7597": {
@@ -2405,16 +2410,16 @@
       "name": "Pat Freiermuth",
       "position": "TE",
       "team": "PIT",
-      "targetShare": 0.131,
-      "airYardsShare": 0.126,
-      "wopr": 0.285,
-      "racr": 0.942,
+      "targetShare": 0.133,
+      "airYardsShare": 0.131,
+      "wopr": 0.291,
+      "racr": 0.98,
       "components": {
-        "targets": 50,
-        "airYards": 359,
-        "recYards": 338,
-        "receptions": 37,
-        "weeks": 12
+        "targets": 54,
+        "airYards": 398,
+        "recYards": 390,
+        "receptions": 41,
+        "weeks": 13
       }
     },
     "7602": {
@@ -2422,16 +2427,16 @@
       "name": "Kylen Granson",
       "position": "TE",
       "team": "TEN",
-      "targetShare": 0.029,
-      "airYardsShare": 0.092,
-      "wopr": 0.108,
+      "targetShare": 0.014,
+      "airYardsShare": 0.047,
+      "wopr": 0.054,
       "racr": 0,
       "components": {
         "targets": 1,
         "airYards": 26,
         "recYards": 0,
         "receptions": 0,
-        "weeks": 1
+        "weeks": 2
       }
     },
     "7607": {
@@ -2456,16 +2461,16 @@
       "name": "Khalil Herbert",
       "position": "RB",
       "team": "ATL",
-      "targetShare": 0.049,
-      "airYardsShare": -0.008,
-      "wopr": 0.068,
+      "targetShare": 0.059,
+      "airYardsShare": -0.001,
+      "wopr": 0.088,
       "racr": null,
       "components": {
-        "targets": 8,
-        "airYards": -11,
-        "recYards": 31,
-        "receptions": 6,
-        "weeks": 5
+        "targets": 12,
+        "airYards": -1,
+        "recYards": 60,
+        "receptions": 9,
+        "weeks": 6
       }
     },
     "7611": {
@@ -2507,16 +2512,16 @@
       "name": "Tommy Tremble",
       "position": "TE",
       "team": "CAR",
-      "targetShare": 0.106,
-      "airYardsShare": 0.045,
-      "wopr": 0.191,
-      "racr": 2.014,
+      "targetShare": 0.115,
+      "airYardsShare": 0.06,
+      "wopr": 0.215,
+      "racr": 1.857,
       "components": {
-        "targets": 43,
-        "airYards": 144,
-        "recYards": 290,
-        "receptions": 31,
-        "weeks": 12
+        "targets": 50,
+        "airYards": 203,
+        "recYards": 377,
+        "receptions": 36,
+        "weeks": 13
       }
     },
     "7716": {
@@ -2524,16 +2529,16 @@
       "name": "John Bates",
       "position": "TE",
       "team": "WAS",
-      "targetShare": 0.025,
-      "airYardsShare": 0.004,
-      "wopr": 0.04,
-      "racr": 3,
+      "targetShare": 0.028,
+      "airYardsShare": 0.006,
+      "wopr": 0.046,
+      "racr": 2.462,
       "components": {
-        "targets": 6,
-        "airYards": 9,
-        "recYards": 27,
-        "receptions": 5,
-        "weeks": 8
+        "targets": 7,
+        "airYards": 13,
+        "recYards": 32,
+        "receptions": 6,
+        "weeks": 9
       }
     },
     "7720": {
@@ -2550,7 +2555,7 @@
         "airYards": 0,
         "recYards": 0,
         "receptions": 0,
-        "weeks": 6
+        "weeks": 7
       }
     },
     "7746": {
@@ -2567,7 +2572,7 @@
         "airYards": 0,
         "recYards": 0,
         "receptions": 0,
-        "weeks": 1
+        "weeks": 2
       }
     },
     "7757": {
@@ -2609,16 +2614,16 @@
       "name": "Noah Gray",
       "position": "TE",
       "team": "KC",
-      "targetShare": 0.081,
-      "airYardsShare": 0.046,
+      "targetShare": 0.079,
+      "airYardsShare": 0.051,
       "wopr": 0.154,
-      "racr": 2.161,
+      "racr": 1.979,
       "components": {
-        "targets": 31,
-        "airYards": 118,
-        "recYards": 255,
-        "receptions": 24,
-        "weeks": 12
+        "targets": 33,
+        "airYards": 146,
+        "recYards": 289,
+        "receptions": 26,
+        "weeks": 13
       }
     },
     "7842": {
@@ -2672,6 +2677,23 @@
         "weeks": 9
       }
     },
+    "7946": {
+      "gsisId": "00-0036741",
+      "name": "Jack Stoll",
+      "position": "TE",
+      "team": "LA",
+      "targetShare": null,
+      "airYardsShare": null,
+      "wopr": null,
+      "racr": null,
+      "components": {
+        "targets": 0,
+        "airYards": 0,
+        "recYards": 0,
+        "receptions": 0,
+        "weeks": 1
+      }
+    },
     "8110": {
       "gsisId": "00-0038041",
       "name": "Jake Ferguson",
@@ -2694,16 +2716,16 @@
       "name": "Cade Otton",
       "position": "TE",
       "team": "TB",
-      "targetShare": 0.161,
-      "airYardsShare": 0.167,
-      "wopr": 0.358,
-      "racr": 0.834,
+      "targetShare": 0.167,
+      "airYardsShare": 0.162,
+      "wopr": 0.364,
+      "racr": 0.922,
       "components": {
-        "targets": 53,
-        "airYards": 404,
-        "recYards": 337,
-        "receptions": 33,
-        "weeks": 11
+        "targets": 62,
+        "airYards": 436,
+        "recYards": 402,
+        "receptions": 42,
+        "weeks": 12
       }
     },
     "8112": {
@@ -2711,16 +2733,16 @@
       "name": "Drake London",
       "position": "WR",
       "team": "ATL",
-      "targetShare": 0.29,
-      "airYardsShare": 0.405,
-      "wopr": 0.718,
-      "racr": 0.938,
+      "targetShare": 0.292,
+      "airYardsShare": 0.407,
+      "wopr": 0.723,
+      "racr": 0.945,
       "components": {
-        "targets": 100,
-        "airYards": 1063,
-        "recYards": 997,
-        "receptions": 64,
-        "weeks": 12
+        "targets": 112,
+        "airYards": 1188,
+        "recYards": 1123,
+        "receptions": 72,
+        "weeks": 13
       }
     },
     "8116": {
@@ -2745,16 +2767,16 @@
       "name": "Jalen Tolbert",
       "position": "WR",
       "team": "MIA",
-      "targetShare": 0.05,
-      "airYardsShare": 0.062,
-      "wopr": 0.118,
-      "racr": 0.947,
+      "targetShare": 0.067,
+      "airYardsShare": 0.1,
+      "wopr": 0.17,
+      "racr": 0.795,
       "components": {
-        "targets": 10,
-        "airYards": 114,
-        "recYards": 108,
-        "receptions": 6,
-        "weeks": 7
+        "targets": 16,
+        "airYards": 219,
+        "recYards": 174,
+        "receptions": 9,
+        "weeks": 8
       }
     },
     "8119": {
@@ -2762,16 +2784,16 @@
       "name": "Jahan Dotson",
       "position": "WR",
       "team": "ATL",
-      "targetShare": 0.134,
-      "airYardsShare": 0.301,
-      "wopr": 0.412,
-      "racr": 0.7,
+      "targetShare": 0.13,
+      "airYardsShare": 0.282,
+      "wopr": 0.392,
+      "racr": 0.662,
       "components": {
-        "targets": 38,
-        "airYards": 594,
-        "recYards": 416,
-        "receptions": 19,
-        "weeks": 10
+        "targets": 42,
+        "airYards": 639,
+        "recYards": 423,
+        "receptions": 20,
+        "weeks": 11
       }
     },
     "8121": {
@@ -2830,16 +2852,16 @@
       "name": "Charlie Kolar",
       "position": "TE",
       "team": "LAC",
-      "targetShare": 0.098,
-      "airYardsShare": 0.066,
+      "targetShare": 0.097,
+      "airYardsShare": 0.068,
       "wopr": 0.193,
-      "racr": 1.169,
+      "racr": 1.031,
       "components": {
-        "targets": 26,
-        "airYards": 136,
-        "recYards": 159,
-        "receptions": 17,
-        "weeks": 10
+        "targets": 28,
+        "airYards": 162,
+        "recYards": 167,
+        "receptions": 18,
+        "weeks": 11
       }
     },
     "8129": {
@@ -2881,16 +2903,16 @@
       "name": "Isaiah Likely",
       "position": "TE",
       "team": "NYG",
-      "targetShare": 0.247,
-      "airYardsShare": 0.182,
-      "wopr": 0.498,
-      "racr": 0.973,
+      "targetShare": 0.258,
+      "airYardsShare": 0.196,
+      "wopr": 0.524,
+      "racr": 0.92,
       "components": {
-        "targets": 96,
-        "airYards": 716,
-        "recYards": 697,
-        "receptions": 64,
-        "weeks": 12
+        "targets": 108,
+        "airYards": 829,
+        "recYards": 763,
+        "receptions": 71,
+        "weeks": 13
       }
     },
     "8132": {
@@ -2915,16 +2937,16 @@
       "name": "Khalil Shakir",
       "position": "WR",
       "team": "BUF",
-      "targetShare": 0.198,
-      "airYardsShare": 0.132,
-      "wopr": 0.389,
-      "racr": 1.651,
+      "targetShare": 0.205,
+      "airYardsShare": 0.128,
+      "wopr": 0.397,
+      "racr": 1.742,
       "components": {
-        "targets": 67,
-        "airYards": 401,
-        "recYards": 662,
-        "receptions": 46,
-        "weeks": 12
+        "targets": 76,
+        "airYards": 419,
+        "recYards": 730,
+        "receptions": 55,
+        "weeks": 13
       }
     },
     "8135": {
@@ -2932,16 +2954,16 @@
       "name": "Treylon Burks",
       "position": "WR",
       "team": "WAS",
-      "targetShare": 0.107,
-      "airYardsShare": 0.22,
-      "wopr": 0.315,
-      "racr": 0.643,
+      "targetShare": 0.105,
+      "airYardsShare": 0.226,
+      "wopr": 0.316,
+      "racr": 0.606,
       "components": {
-        "targets": 33,
-        "airYards": 597,
+        "targets": 34,
+        "airYards": 634,
         "recYards": 384,
         "receptions": 19,
-        "weeks": 10
+        "weeks": 11
       }
     },
     "8136": {
@@ -2949,16 +2971,16 @@
       "name": "Rachaad White",
       "position": "RB",
       "team": "WAS",
-      "targetShare": 0.075,
+      "targetShare": 0.074,
       "airYardsShare": 0.001,
-      "wopr": 0.113,
-      "racr": 34.5,
+      "wopr": 0.112,
+      "racr": 35.5,
       "components": {
-        "targets": 25,
+        "targets": 26,
         "airYards": 4,
-        "recYards": 138,
-        "receptions": 20,
-        "weeks": 11
+        "recYards": 142,
+        "receptions": 21,
+        "weeks": 12
       }
     },
     "8137": {
@@ -2983,16 +3005,16 @@
       "name": "James Cook",
       "position": "RB",
       "team": "BUF",
-      "targetShare": 0.071,
-      "airYardsShare": -0.005,
-      "wopr": 0.103,
+      "targetShare": 0.073,
+      "airYardsShare": -0.004,
+      "wopr": 0.107,
       "racr": null,
       "components": {
-        "targets": 24,
-        "airYards": -15,
-        "recYards": 131,
-        "receptions": 17,
-        "weeks": 12
+        "targets": 27,
+        "airYards": -12,
+        "recYards": 152,
+        "receptions": 20,
+        "weeks": 13
       }
     },
     "8139": {
@@ -3051,16 +3073,16 @@
       "name": "Chris Olave",
       "position": "WR",
       "team": "NO",
-      "targetShare": 0.281,
-      "airYardsShare": 0.491,
-      "wopr": 0.765,
-      "racr": 0.593,
+      "targetShare": 0.285,
+      "airYardsShare": 0.497,
+      "wopr": 0.775,
+      "racr": 0.618,
       "components": {
-        "targets": 120,
-        "airYards": 1694,
-        "recYards": 1004,
-        "receptions": 76,
-        "weeks": 12
+        "targets": 131,
+        "airYards": 1860,
+        "recYards": 1150,
+        "receptions": 83,
+        "weeks": 13
       }
     },
     "8145": {
@@ -3068,16 +3090,16 @@
       "name": "Jeremy Ruckert",
       "position": "TE",
       "team": "NYJ",
-      "targetShare": 0.049,
+      "targetShare": 0.05,
       "airYardsShare": 0.005,
-      "wopr": 0.077,
-      "racr": 8,
+      "wopr": 0.079,
+      "racr": 7,
       "components": {
-        "targets": 8,
-        "airYards": 6,
-        "recYards": 48,
-        "receptions": 8,
-        "weeks": 5
+        "targets": 10,
+        "airYards": 7,
+        "recYards": 49,
+        "receptions": 9,
+        "weeks": 6
       }
     },
     "8146": {
@@ -3085,16 +3107,16 @@
       "name": "Garrett Wilson",
       "position": "WR",
       "team": "NYJ",
-      "targetShare": 0.282,
-      "airYardsShare": 0.386,
-      "wopr": 0.693,
-      "racr": 0.782,
+      "targetShare": 0.275,
+      "airYardsShare": 0.375,
+      "wopr": 0.675,
+      "racr": 0.771,
       "components": {
-        "targets": 87,
-        "airYards": 979,
-        "recYards": 766,
-        "receptions": 57,
-        "weeks": 11
+        "targets": 95,
+        "airYards": 1053,
+        "recYards": 812,
+        "receptions": 62,
+        "weeks": 12
       }
     },
     "8147": {
@@ -3119,16 +3141,16 @@
       "name": "Jameson Williams",
       "position": "WR",
       "team": "DET",
-      "targetShare": 0.173,
-      "airYardsShare": 0.32,
-      "wopr": 0.483,
-      "racr": 0.724,
+      "targetShare": 0.184,
+      "airYardsShare": 0.342,
+      "wopr": 0.515,
+      "racr": 0.744,
       "components": {
-        "targets": 68,
-        "airYards": 977,
-        "recYards": 707,
-        "receptions": 43,
-        "weeks": 12
+        "targets": 78,
+        "airYards": 1127,
+        "recYards": 839,
+        "receptions": 49,
+        "weeks": 13
       }
     },
     "8150": {
@@ -3136,16 +3158,16 @@
       "name": "Kyren Williams",
       "position": "RB",
       "team": "LA",
-      "targetShare": 0.143,
-      "airYardsShare": 0.033,
-      "wopr": 0.238,
+      "targetShare": 0.132,
+      "airYardsShare": 0.03,
+      "wopr": 0.219,
       "racr": 2.842,
       "components": {
         "targets": 58,
         "airYards": 101,
         "recYards": 287,
         "receptions": 43,
-        "weeks": 12
+        "weeks": 13
       }
     },
     "8151": {
@@ -3153,16 +3175,16 @@
       "name": "Kenneth Walker III",
       "position": "RB",
       "team": "KC",
-      "targetShare": 0.136,
-      "airYardsShare": -0.017,
+      "targetShare": 0.135,
+      "airYardsShare": -0.015,
       "wopr": 0.192,
       "racr": null,
       "components": {
-        "targets": 39,
+        "targets": 43,
         "airYards": -30,
-        "recYards": 212,
-        "receptions": 29,
-        "weeks": 9
+        "recYards": 228,
+        "receptions": 32,
+        "weeks": 10
       }
     },
     "8154": {
@@ -3187,16 +3209,16 @@
       "name": "Breece Hall",
       "position": "RB",
       "team": "NYJ",
-      "targetShare": 0.112,
-      "airYardsShare": -0.012,
-      "wopr": 0.16,
-      "racr": null,
+      "targetShare": 0.123,
+      "airYardsShare": 0.001,
+      "wopr": 0.185,
+      "racr": 112,
       "components": {
-        "targets": 23,
-        "airYards": -18,
-        "recYards": 209,
-        "receptions": 20,
-        "weeks": 7
+        "targets": 30,
+        "airYards": 2,
+        "recYards": 224,
+        "receptions": 23,
+        "weeks": 8
       }
     },
     "8167": {
@@ -3204,16 +3226,16 @@
       "name": "Christian Watson",
       "position": "WR",
       "team": "GB",
-      "targetShare": 0.216,
-      "airYardsShare": 0.319,
-      "wopr": 0.547,
-      "racr": 0.83,
+      "targetShare": 0.224,
+      "airYardsShare": 0.323,
+      "wopr": 0.562,
+      "racr": 0.803,
       "components": {
-        "targets": 90,
-        "airYards": 1306,
-        "recYards": 1084,
-        "receptions": 60,
-        "weeks": 12
+        "targets": 101,
+        "airYards": 1410,
+        "recYards": 1132,
+        "receptions": 66,
+        "weeks": 13
       }
     },
     "8168": {
@@ -3255,16 +3277,16 @@
       "name": "Greg Dulcich",
       "position": "TE",
       "team": "MIA",
-      "targetShare": 0.164,
-      "airYardsShare": 0.111,
-      "wopr": 0.324,
-      "racr": 1.108,
+      "targetShare": 0.16,
+      "airYardsShare": 0.107,
+      "wopr": 0.315,
+      "racr": 1.133,
       "components": {
-        "targets": 51,
-        "airYards": 316,
-        "recYards": 350,
-        "receptions": 35,
-        "weeks": 11
+        "targets": 56,
+        "airYards": 339,
+        "recYards": 384,
+        "receptions": 39,
+        "weeks": 12
       }
     },
     "8177": {
@@ -3272,16 +3294,16 @@
       "name": "Grant Calcaterra",
       "position": "TE",
       "team": "PHI",
-      "targetShare": 0.017,
-      "airYardsShare": -0.013,
-      "wopr": 0.016,
+      "targetShare": 0.024,
+      "airYardsShare": -0.007,
+      "wopr": 0.031,
       "racr": null,
       "components": {
-        "targets": 1,
-        "airYards": -6,
-        "recYards": 0,
-        "receptions": 0,
-        "weeks": 2
+        "targets": 2,
+        "airYards": -4,
+        "recYards": 6,
+        "receptions": 1,
+        "weeks": 3
       }
     },
     "8180": {
@@ -3289,16 +3311,16 @@
       "name": "Jalen Nailor",
       "position": "WR",
       "team": "LV",
-      "targetShare": 0.127,
-      "airYardsShare": 0.179,
-      "wopr": 0.316,
-      "racr": 0.319,
+      "targetShare": 0.123,
+      "airYardsShare": 0.18,
+      "wopr": 0.311,
+      "racr": 0.29,
       "components": {
-        "targets": 37,
-        "airYards": 429,
-        "recYards": 137,
-        "receptions": 16,
-        "weeks": 9
+        "targets": 41,
+        "airYards": 496,
+        "recYards": 144,
+        "receptions": 17,
+        "weeks": 10
       }
     },
     "8188": {
@@ -3340,16 +3362,16 @@
       "name": "Ronnie Rivers",
       "position": "RB",
       "team": "LA",
-      "targetShare": 0.009,
+      "targetShare": 0.007,
       "airYardsShare": 0.002,
-      "wopr": 0.015,
+      "wopr": 0.012,
       "racr": 2.5,
       "components": {
         "targets": 1,
         "airYards": 2,
         "recYards": 5,
         "receptions": 1,
-        "weeks": 4
+        "weeks": 5
       }
     },
     "8200": {
@@ -3374,16 +3396,33 @@
       "name": "Bo Melton",
       "position": "WR",
       "team": "GB",
-      "targetShare": 0.038,
-      "airYardsShare": 0.051,
-      "wopr": 0.093,
+      "targetShare": 0.035,
+      "airYardsShare": 0.048,
+      "wopr": 0.086,
       "racr": 0.329,
       "components": {
         "targets": 16,
         "airYards": 210,
         "recYards": 69,
         "receptions": 8,
-        "weeks": 12
+        "weeks": 13
+      }
+    },
+    "8205": {
+      "gsisId": "00-0037197",
+      "name": "Isiah Pacheco",
+      "position": "RB",
+      "team": "DET",
+      "targetShare": 0.03,
+      "airYardsShare": 0.016,
+      "wopr": 0.056,
+      "racr": 5,
+      "components": {
+        "targets": 1,
+        "airYards": 4,
+        "recYards": 20,
+        "receptions": 1,
+        "weeks": 1
       }
     },
     "8207": {
@@ -3408,16 +3447,16 @@
       "name": "Tyler Badie",
       "position": "RB",
       "team": "DEN",
-      "targetShare": 0.033,
+      "targetShare": 0.029,
       "airYardsShare": -0.001,
-      "wopr": 0.049,
+      "wopr": 0.043,
       "racr": null,
       "components": {
         "targets": 7,
         "airYards": -1,
         "recYards": 67,
         "receptions": 6,
-        "weeks": 7
+        "weeks": 8
       }
     },
     "8210": {
@@ -3425,16 +3464,16 @@
       "name": "Chig Okonkwo",
       "position": "TE",
       "team": "WAS",
-      "targetShare": 0.186,
-      "airYardsShare": 0.158,
-      "wopr": 0.39,
-      "racr": 0.891,
+      "targetShare": 0.195,
+      "airYardsShare": 0.159,
+      "wopr": 0.404,
+      "racr": 0.884,
       "components": {
-        "targets": 57,
-        "airYards": 414,
-        "recYards": 369,
-        "receptions": 37,
-        "weeks": 10
+        "targets": 63,
+        "airYards": 431,
+        "recYards": 381,
+        "receptions": 40,
+        "weeks": 11
       }
     },
     "8219": {
@@ -3459,16 +3498,16 @@
       "name": "Velus Jones Jr.",
       "position": "RB",
       "team": "SEA",
-      "targetShare": 0.018,
-      "airYardsShare": -0.011,
-      "wopr": 0.019,
+      "targetShare": 0.015,
+      "airYardsShare": -0.009,
+      "wopr": 0.016,
       "racr": null,
       "components": {
         "targets": 2,
         "airYards": -9,
         "recYards": 7,
         "receptions": 2,
-        "weeks": 4
+        "weeks": 5
       }
     },
     "8225": {
@@ -3476,16 +3515,16 @@
       "name": "Daniel Bellinger",
       "position": "TE",
       "team": "TEN",
-      "targetShare": 0.07,
-      "airYardsShare": 0.03,
-      "wopr": 0.126,
-      "racr": 1.373,
+      "targetShare": 0.068,
+      "airYardsShare": 0.038,
+      "wopr": 0.129,
+      "racr": 1.01,
       "components": {
-        "targets": 25,
-        "airYards": 75,
-        "recYards": 103,
-        "receptions": 16,
-        "weeks": 12
+        "targets": 27,
+        "airYards": 105,
+        "recYards": 106,
+        "receptions": 17,
+        "weeks": 13
       }
     },
     "8227": {
@@ -3510,16 +3549,16 @@
       "name": "Jaylen Warren",
       "position": "RB",
       "team": "PIT",
-      "targetShare": 0.131,
-      "airYardsShare": -0.027,
-      "wopr": 0.178,
+      "targetShare": 0.135,
+      "airYardsShare": -0.03,
+      "wopr": 0.182,
       "racr": null,
       "components": {
-        "targets": 50,
-        "airYards": -76,
-        "recYards": 345,
-        "receptions": 36,
-        "weeks": 12
+        "targets": 55,
+        "airYards": -91,
+        "recYards": 367,
+        "receptions": 39,
+        "weeks": 13
       }
     },
     "8250": {
@@ -3527,16 +3566,16 @@
       "name": "Tay Martin",
       "position": "WR",
       "team": "DET",
-      "targetShare": 0.003,
-      "airYardsShare": 0.004,
-      "wopr": 0.007,
-      "racr": 1.222,
+      "targetShare": 0.006,
+      "airYardsShare": 0.007,
+      "wopr": 0.014,
+      "racr": 1.105,
       "components": {
-        "targets": 1,
-        "airYards": 9,
-        "recYards": 11,
-        "receptions": 1,
-        "weeks": 9
+        "targets": 2,
+        "airYards": 19,
+        "recYards": 21,
+        "receptions": 2,
+        "weeks": 10
       }
     },
     "8253": {
@@ -3544,16 +3583,16 @@
       "name": "Deven Thompkins",
       "position": "WR",
       "team": "LV",
-      "targetShare": 0.028,
-      "airYardsShare": 0.018,
-      "wopr": 0.055,
-      "racr": 2,
+      "targetShare": 0.038,
+      "airYardsShare": 0.031,
+      "wopr": 0.079,
+      "racr": 1.722,
       "components": {
-        "targets": 1,
-        "airYards": 4,
-        "recYards": 8,
-        "receptions": 1,
-        "weeks": 1
+        "targets": 3,
+        "airYards": 18,
+        "recYards": 31,
+        "receptions": 3,
+        "weeks": 2
       }
     },
     "8254": {
@@ -3570,7 +3609,7 @@
         "airYards": 0,
         "recYards": 0,
         "receptions": 0,
-        "weeks": 9
+        "weeks": 10
       }
     },
     "8408": {
@@ -3595,16 +3634,16 @@
       "name": "Britain Covey",
       "position": "WR",
       "team": "PHI",
-      "targetShare": 0.003,
-      "airYardsShare": -0.002,
-      "wopr": 0.003,
-      "racr": null,
+      "targetShare": 0.009,
+      "airYardsShare": 0.003,
+      "wopr": 0.016,
+      "racr": 1.875,
       "components": {
-        "targets": 1,
-        "airYards": -4,
-        "recYards": 3,
-        "receptions": 1,
-        "weeks": 10
+        "targets": 3,
+        "airYards": 8,
+        "recYards": 15,
+        "receptions": 3,
+        "weeks": 11
       }
     },
     "8484": {
@@ -3629,16 +3668,16 @@
       "name": "Andrew Ogletree",
       "position": "TE",
       "team": "IND",
-      "targetShare": 0.031,
-      "airYardsShare": 0.016,
-      "wopr": 0.058,
-      "racr": 0.7,
+      "targetShare": 0.032,
+      "airYardsShare": 0.019,
+      "wopr": 0.061,
+      "racr": 0.512,
       "components": {
-        "targets": 8,
-        "airYards": 30,
+        "targets": 9,
+        "airYards": 41,
         "recYards": 21,
         "receptions": 4,
-        "weeks": 9
+        "weeks": 10
       }
     },
     "8523": {
@@ -3663,16 +3702,16 @@
       "name": "Dareke Young",
       "position": "WR",
       "team": "LV",
-      "targetShare": 0.011,
-      "airYardsShare": 0.011,
-      "wopr": 0.024,
-      "racr": 1.44,
+      "targetShare": 0.013,
+      "airYardsShare": 0.015,
+      "wopr": 0.03,
+      "racr": 0.923,
       "components": {
-        "targets": 3,
-        "airYards": 25,
+        "targets": 4,
+        "airYards": 39,
         "recYards": 36,
         "receptions": 2,
-        "weeks": 9
+        "weeks": 10
       }
     },
     "8676": {
@@ -3680,16 +3719,16 @@
       "name": "Rashid Shaheed",
       "position": "WR",
       "team": "SEA",
-      "targetShare": 0.134,
-      "airYardsShare": 0.185,
-      "wopr": 0.331,
-      "racr": 0.516,
+      "targetShare": 0.132,
+      "airYardsShare": 0.176,
+      "wopr": 0.321,
+      "racr": 0.547,
       "components": {
-        "targets": 36,
-        "airYards": 374,
-        "recYards": 193,
-        "receptions": 19,
-        "weeks": 10
+        "targets": 38,
+        "airYards": 384,
+        "recYards": 210,
+        "receptions": 21,
+        "weeks": 11
       }
     },
     "8755": {
@@ -3740,7 +3779,7 @@
         "airYards": 0,
         "recYards": 0,
         "receptions": 0,
-        "weeks": 3
+        "weeks": 4
       }
     },
     "8861": {
@@ -3757,7 +3796,7 @@
         "airYards": 0,
         "recYards": 0,
         "receptions": 0,
-        "weeks": 5
+        "weeks": 6
       }
     },
     "8917": {
@@ -3816,16 +3855,16 @@
       "name": "Chase Brown",
       "position": "RB",
       "team": "CIN",
-      "targetShare": 0.159,
-      "airYardsShare": -0.004,
+      "targetShare": 0.16,
+      "airYardsShare": -0.006,
       "wopr": 0.236,
       "racr": null,
       "components": {
-        "targets": 69,
-        "airYards": -15,
-        "recYards": 316,
-        "receptions": 57,
-        "weeks": 12
+        "targets": 74,
+        "airYards": -21,
+        "recYards": 346,
+        "receptions": 61,
+        "weeks": 13
       }
     },
     "9225": {
@@ -3833,16 +3872,16 @@
       "name": "Tank Bigsby",
       "position": "RB",
       "team": "PHI",
-      "targetShare": 0.038,
-      "airYardsShare": -0.009,
-      "wopr": 0.051,
+      "targetShare": 0.03,
+      "airYardsShare": -0.008,
+      "wopr": 0.039,
       "racr": null,
       "components": {
         "targets": 4,
         "airYards": -8,
         "recYards": 10,
         "receptions": 3,
-        "weeks": 4
+        "weeks": 5
       }
     },
     "9226": {
@@ -3884,16 +3923,16 @@
       "name": "Darnell Washington",
       "position": "TE",
       "team": "PIT",
-      "targetShare": 0.098,
-      "airYardsShare": 0.074,
-      "wopr": 0.199,
-      "racr": 1.675,
+      "targetShare": 0.096,
+      "airYardsShare": 0.071,
+      "wopr": 0.194,
+      "racr": 1.655,
       "components": {
-        "targets": 36,
-        "airYards": 200,
-        "recYards": 335,
-        "receptions": 24,
-        "weeks": 11
+        "targets": 38,
+        "airYards": 206,
+        "recYards": 341,
+        "receptions": 25,
+        "weeks": 12
       }
     },
     "9480": {
@@ -3901,16 +3940,16 @@
       "name": "Brenton Strange",
       "position": "TE",
       "team": "JAX",
-      "targetShare": 0.145,
-      "airYardsShare": 0.132,
-      "wopr": 0.31,
-      "racr": 1.152,
+      "targetShare": 0.137,
+      "airYardsShare": 0.128,
+      "wopr": 0.295,
+      "racr": 1.092,
       "components": {
-        "targets": 48,
-        "airYards": 381,
+        "targets": 49,
+        "airYards": 402,
         "recYards": 439,
         "receptions": 40,
-        "weeks": 11
+        "weeks": 12
       }
     },
     "9482": {
@@ -3918,16 +3957,16 @@
       "name": "Michael Mayer",
       "position": "TE",
       "team": "LV",
-      "targetShare": 0.149,
-      "airYardsShare": 0.101,
-      "wopr": 0.294,
-      "racr": 1.527,
+      "targetShare": 0.148,
+      "airYardsShare": 0.107,
+      "wopr": 0.297,
+      "racr": 1.362,
       "components": {
-        "targets": 58,
-        "airYards": 315,
-        "recYards": 481,
-        "receptions": 47,
-        "weeks": 12
+        "targets": 64,
+        "airYards": 373,
+        "recYards": 508,
+        "receptions": 50,
+        "weeks": 13
       }
     },
     "9484": {
@@ -3935,16 +3974,16 @@
       "name": "Tucker Kraft",
       "position": "TE",
       "team": "GB",
-      "targetShare": 0.151,
-      "airYardsShare": 0.093,
-      "wopr": 0.292,
-      "racr": 1.079,
+      "targetShare": 0.149,
+      "airYardsShare": 0.09,
+      "wopr": 0.287,
+      "racr": 1.168,
       "components": {
-        "targets": 63,
-        "airYards": 381,
-        "recYards": 411,
-        "receptions": 42,
-        "weeks": 12
+        "targets": 67,
+        "airYards": 392,
+        "recYards": 458,
+        "receptions": 46,
+        "weeks": 13
       }
     },
     "9486": {
@@ -3986,16 +4025,16 @@
       "name": "Jaxon Smith-Njigba",
       "position": "WR",
       "team": "SEA",
-      "targetShare": 0.363,
-      "airYardsShare": 0.536,
-      "wopr": 0.92,
-      "racr": 1.072,
+      "targetShare": 0.369,
+      "airYardsShare": 0.549,
+      "wopr": 0.938,
+      "racr": 1.103,
       "components": {
-        "targets": 120,
-        "airYards": 1284,
-        "recYards": 1377,
-        "receptions": 88,
-        "weeks": 12
+        "targets": 129,
+        "airYards": 1404,
+        "recYards": 1548,
+        "receptions": 95,
+        "weeks": 13
       }
     },
     "9493": {
@@ -4020,16 +4059,16 @@
       "name": "Marvin Mims Jr.",
       "position": "WR",
       "team": "DEN",
-      "targetShare": 0.07,
-      "airYardsShare": 0.053,
-      "wopr": 0.142,
+      "targetShare": 0.063,
+      "airYardsShare": 0.047,
+      "wopr": 0.127,
       "racr": 1.707,
       "components": {
         "targets": 21,
         "airYards": 99,
         "recYards": 169,
         "receptions": 14,
-        "weeks": 10
+        "weeks": 11
       }
     },
     "9497": {
@@ -4054,16 +4093,16 @@
       "name": "Josh Downs",
       "position": "WR",
       "team": "IND",
-      "targetShare": 0.191,
-      "airYardsShare": 0.244,
-      "wopr": 0.457,
-      "racr": 0.733,
+      "targetShare": 0.189,
+      "airYardsShare": 0.242,
+      "wopr": 0.453,
+      "racr": 0.697,
       "components": {
-        "targets": 81,
-        "airYards": 771,
-        "recYards": 565,
-        "receptions": 50,
-        "weeks": 13
+        "targets": 86,
+        "airYards": 835,
+        "recYards": 582,
+        "receptions": 52,
+        "weeks": 14
       },
       "traded": true,
       "teams": [
@@ -4093,16 +4132,16 @@
       "name": "Tank Dell",
       "position": "WR",
       "team": "HOU",
-      "targetShare": 0.143,
-      "airYardsShare": 0.178,
-      "wopr": 0.339,
-      "racr": 0.888,
+      "targetShare": 0.127,
+      "airYardsShare": 0.155,
+      "wopr": 0.299,
+      "racr": 0.94,
       "components": {
-        "targets": 29,
-        "airYards": 321,
-        "recYards": 285,
-        "receptions": 19,
-        "weeks": 6
+        "targets": 32,
+        "airYards": 335,
+        "recYards": 315,
+        "receptions": 22,
+        "weeks": 7
       }
     },
     "9504": {
@@ -4127,16 +4166,16 @@
       "name": "Sean Tucker",
       "position": "RB",
       "team": "TB",
-      "targetShare": 0.006,
-      "airYardsShare": 0.004,
-      "wopr": 0.012,
+      "targetShare": 0.005,
+      "airYardsShare": 0.003,
+      "wopr": 0.01,
       "racr": 2.25,
       "components": {
         "targets": 1,
         "airYards": 4,
         "recYards": 9,
         "receptions": 1,
-        "weeks": 7
+        "weeks": 8
       }
     },
     "9508": {
@@ -4161,16 +4200,16 @@
       "name": "Bijan Robinson",
       "position": "RB",
       "team": "ATL",
-      "targetShare": 0.168,
+      "targetShare": 0.161,
       "airYardsShare": 0.01,
-      "wopr": 0.259,
-      "racr": 14.48,
+      "wopr": 0.249,
+      "racr": 13.75,
       "components": {
-        "targets": 58,
-        "airYards": 25,
-        "recYards": 362,
-        "receptions": 43,
-        "weeks": 12
+        "targets": 62,
+        "airYards": 28,
+        "recYards": 385,
+        "receptions": 46,
+        "weeks": 13
       }
     },
     "9510": {
@@ -4178,16 +4217,16 @@
       "name": "Lew Nichols III",
       "position": "RB",
       "team": "PIT",
-      "targetShare": 0.004,
+      "targetShare": 0.003,
       "airYardsShare": -0.003,
-      "wopr": 0.004,
+      "wopr": 0.002,
       "racr": null,
       "components": {
         "targets": 1,
         "airYards": -6,
         "recYards": 2,
         "receptions": 1,
-        "weeks": 9
+        "weeks": 10
       }
     },
     "9511": {
@@ -4195,16 +4234,16 @@
       "name": "Keaton Mitchell",
       "position": "RB",
       "team": "LAC",
-      "targetShare": 0.094,
-      "airYardsShare": 0.018,
-      "wopr": 0.154,
+      "targetShare": 0.087,
+      "airYardsShare": 0.016,
+      "wopr": 0.142,
       "racr": 2.651,
       "components": {
         "targets": 28,
         "airYards": 43,
         "recYards": 114,
         "receptions": 20,
-        "weeks": 11
+        "weeks": 12
       }
     },
     "9753": {
@@ -4212,16 +4251,16 @@
       "name": "Zach Charbonnet",
       "position": "RB",
       "team": "SEA",
-      "targetShare": 0.095,
-      "airYardsShare": -0.012,
-      "wopr": 0.134,
+      "targetShare": 0.096,
+      "airYardsShare": -0.006,
+      "wopr": 0.14,
       "racr": null,
       "components": {
-        "targets": 11,
-        "airYards": -10,
-        "recYards": 41,
-        "receptions": 9,
-        "weeks": 5
+        "targets": 13,
+        "airYards": -6,
+        "recYards": 65,
+        "receptions": 11,
+        "weeks": 6
       }
     },
     "9754": {
@@ -4229,16 +4268,16 @@
       "name": "Quentin Johnston",
       "position": "WR",
       "team": "LAC",
-      "targetShare": 0.13,
-      "airYardsShare": 0.224,
-      "wopr": 0.352,
-      "racr": 0.581,
+      "targetShare": 0.145,
+      "airYardsShare": 0.247,
+      "wopr": 0.39,
+      "racr": 0.67,
       "components": {
-        "targets": 40,
-        "airYards": 544,
-        "recYards": 316,
-        "receptions": 18,
-        "weeks": 11
+        "targets": 48,
+        "airYards": 675,
+        "recYards": 452,
+        "receptions": 23,
+        "weeks": 12
       }
     },
     "9756": {
@@ -4285,16 +4324,16 @@
       "name": "Zay Flowers",
       "position": "WR",
       "team": "BAL",
-      "targetShare": 0.283,
-      "airYardsShare": 0.291,
-      "wopr": 0.628,
-      "racr": 1.414,
+      "targetShare": 0.285,
+      "airYardsShare": 0.298,
+      "wopr": 0.636,
+      "racr": 1.37,
       "components": {
-        "targets": 89,
-        "airYards": 633,
-        "recYards": 895,
-        "receptions": 62,
-        "weeks": 11
+        "targets": 98,
+        "airYards": 729,
+        "recYards": 999,
+        "receptions": 66,
+        "weeks": 12
       }
     },
     "10210": {
@@ -4319,16 +4358,16 @@
       "name": "Tre Tucker",
       "position": "WR",
       "team": "LV",
-      "targetShare": 0.18,
-      "airYardsShare": 0.316,
-      "wopr": 0.491,
-      "racr": 0.621,
+      "targetShare": 0.178,
+      "airYardsShare": 0.315,
+      "wopr": 0.488,
+      "racr": 0.637,
       "components": {
-        "targets": 70,
-        "airYards": 985,
-        "recYards": 612,
-        "receptions": 37,
-        "weeks": 12
+        "targets": 77,
+        "airYards": 1098,
+        "recYards": 699,
+        "receptions": 42,
+        "weeks": 13
       }
     },
     "10214": {
@@ -4353,16 +4392,16 @@
       "name": "Xavier Hutchinson",
       "position": "WR",
       "team": "HOU",
-      "targetShare": 0.165,
-      "airYardsShare": 0.198,
-      "wopr": 0.386,
-      "racr": 0.621,
+      "targetShare": 0.169,
+      "airYardsShare": 0.209,
+      "wopr": 0.4,
+      "racr": 0.593,
       "components": {
-        "targets": 67,
-        "airYards": 728,
-        "recYards": 452,
-        "receptions": 35,
-        "weeks": 12
+        "targets": 77,
+        "airYards": 841,
+        "recYards": 499,
+        "receptions": 41,
+        "weeks": 13
       }
     },
     "10219": {
@@ -4430,7 +4469,7 @@
         "airYards": 0,
         "recYards": 0,
         "receptions": 0,
-        "weeks": 9
+        "weeks": 10
       }
     },
     "10225": {
@@ -4472,16 +4511,16 @@
       "name": "Payne Durham",
       "position": "TE",
       "team": "TB",
-      "targetShare": 0.017,
-      "airYardsShare": 0.006,
-      "wopr": 0.03,
-      "racr": 0.833,
+      "targetShare": 0.018,
+      "airYardsShare": 0.008,
+      "wopr": 0.033,
+      "racr": 1.1,
       "components": {
-        "targets": 2,
-        "airYards": 6,
-        "recYards": 5,
-        "receptions": 1,
-        "weeks": 4
+        "targets": 3,
+        "airYards": 10,
+        "recYards": 11,
+        "receptions": 2,
+        "weeks": 5
       }
     },
     "10228": {
@@ -4506,16 +4545,16 @@
       "name": "Rashee Rice",
       "position": "WR",
       "team": "KC",
-      "targetShare": 0.189,
+      "targetShare": 0.183,
       "airYardsShare": 0.157,
-      "wopr": 0.393,
-      "racr": 1.627,
+      "wopr": 0.384,
+      "racr": 1.482,
       "components": {
-        "targets": 56,
-        "airYards": 306,
-        "recYards": 498,
-        "receptions": 42,
-        "weeks": 9
+        "targets": 60,
+        "airYards": 353,
+        "recYards": 523,
+        "receptions": 45,
+        "weeks": 10
       }
     },
     "10231": {
@@ -4557,16 +4596,16 @@
       "name": "Derius Davis",
       "position": "WR",
       "team": "LAC",
-      "targetShare": 0.017,
+      "targetShare": 0.018,
       "airYardsShare": 0.041,
-      "wopr": 0.054,
-      "racr": 0.223,
+      "wopr": 0.056,
+      "racr": 0.324,
       "components": {
-        "targets": 5,
-        "airYards": 94,
-        "recYards": 21,
-        "receptions": 2,
-        "weeks": 11
+        "targets": 6,
+        "airYards": 108,
+        "recYards": 35,
+        "receptions": 3,
+        "weeks": 12
       }
     },
     "10235": {
@@ -4591,16 +4630,16 @@
       "name": "Dalton Kincaid",
       "position": "TE",
       "team": "BUF",
-      "targetShare": 0.17,
-      "airYardsShare": 0.169,
-      "wopr": 0.373,
-      "racr": 1.202,
+      "targetShare": 0.168,
+      "airYardsShare": 0.17,
+      "wopr": 0.371,
+      "racr": 1.17,
       "components": {
-        "targets": 50,
-        "airYards": 450,
-        "recYards": 541,
-        "receptions": 38,
-        "weeks": 11
+        "targets": 55,
+        "airYards": 495,
+        "recYards": 579,
+        "receptions": 42,
+        "weeks": 12
       }
     },
     "10859": {
@@ -4608,16 +4647,16 @@
       "name": "Sam LaPorta",
       "position": "TE",
       "team": "DET",
-      "targetShare": 0.181,
-      "airYardsShare": 0.17,
-      "wopr": 0.39,
-      "racr": 1.052,
+      "targetShare": 0.176,
+      "airYardsShare": 0.161,
+      "wopr": 0.377,
+      "racr": 1.077,
       "components": {
-        "targets": 71,
-        "airYards": 517,
-        "recYards": 544,
-        "receptions": 46,
-        "weeks": 12
+        "targets": 75,
+        "airYards": 531,
+        "recYards": 572,
+        "receptions": 49,
+        "weeks": 13
       }
     },
     "10871": {
@@ -4651,7 +4690,7 @@
         "airYards": 0,
         "recYards": 0,
         "receptions": 0,
-        "weeks": 2
+        "weeks": 3
       }
     },
     "11034": {
@@ -4716,15 +4755,15 @@
       "position": "WR",
       "team": "CAR",
       "targetShare": 0.034,
-      "airYardsShare": 0.065,
-      "wopr": 0.097,
-      "racr": 0.644,
+      "airYardsShare": 0.064,
+      "wopr": 0.096,
+      "racr": 0.608,
       "components": {
-        "targets": 14,
-        "airYards": 205,
+        "targets": 15,
+        "airYards": 217,
         "recYards": 132,
         "receptions": 8,
-        "weeks": 12
+        "weeks": 13
       }
     },
     "11168": {
@@ -4732,16 +4771,16 @@
       "name": "Xavier Smith",
       "position": "WR",
       "team": "LA",
-      "targetShare": 0.029,
+      "targetShare": 0.034,
       "airYardsShare": 0.012,
-      "wopr": 0.052,
-      "racr": 2.444,
+      "wopr": 0.059,
+      "racr": 2.545,
       "components": {
-        "targets": 5,
-        "airYards": 18,
-        "recYards": 44,
-        "receptions": 3,
-        "weeks": 6
+        "targets": 7,
+        "airYards": 22,
+        "recYards": 56,
+        "receptions": 5,
+        "weeks": 7
       }
     },
     "11186": {
@@ -4749,16 +4788,16 @@
       "name": "Carlos Washington",
       "position": "RB",
       "team": "MIA",
-      "targetShare": 0.048,
-      "airYardsShare": 0.016,
-      "wopr": 0.083,
-      "racr": 2.667,
+      "targetShare": 0.033,
+      "airYardsShare": 0.013,
+      "wopr": 0.059,
+      "racr": 2.143,
       "components": {
-        "targets": 1,
-        "airYards": 3,
-        "recYards": 8,
-        "receptions": 1,
-        "weeks": 1
+        "targets": 2,
+        "airYards": 7,
+        "recYards": 15,
+        "receptions": 2,
+        "weeks": 2
       }
     },
     "11199": {
@@ -4788,16 +4827,16 @@
       "name": "Blake Whiteheart",
       "position": "TE",
       "team": "CLE",
-      "targetShare": 0.029,
-      "airYardsShare": 0.025,
-      "wopr": 0.061,
+      "targetShare": 0.026,
+      "airYardsShare": 0.023,
+      "wopr": 0.055,
       "racr": 1,
       "components": {
         "targets": 8,
         "airYards": 48,
         "recYards": 48,
         "receptions": 4,
-        "weeks": 9
+        "weeks": 10
       }
     },
     "11237": {
@@ -4805,16 +4844,16 @@
       "name": "Jacob Saylors",
       "position": "RB",
       "team": "DET",
-      "targetShare": null,
-      "airYardsShare": null,
-      "wopr": null,
-      "racr": null,
+      "targetShare": 0.003,
+      "airYardsShare": 0.001,
+      "wopr": 0.005,
+      "racr": 1,
       "components": {
-        "targets": 0,
-        "airYards": 0,
-        "recYards": 0,
-        "receptions": 0,
-        "weeks": 11
+        "targets": 1,
+        "airYards": 4,
+        "recYards": 4,
+        "receptions": 1,
+        "weeks": 12
       }
     },
     "11273": {
@@ -4839,16 +4878,16 @@
       "name": "Brady Russell",
       "position": "RB",
       "team": "SEA",
-      "targetShare": 0.013,
-      "airYardsShare": 0.011,
-      "wopr": 0.027,
+      "targetShare": 0.012,
+      "airYardsShare": 0.01,
+      "wopr": 0.025,
       "racr": 2.105,
       "components": {
         "targets": 3,
         "airYards": 19,
         "recYards": 40,
         "receptions": 3,
-        "weeks": 8
+        "weeks": 9
       }
     },
     "11299": {
@@ -4890,16 +4929,16 @@
       "name": "Xavier Gipson",
       "position": "WR",
       "team": "NYG",
-      "targetShare": 0.021,
-      "airYardsShare": 0.002,
-      "wopr": 0.033,
-      "racr": 5.5,
+      "targetShare": 0.024,
+      "airYardsShare": 0.01,
+      "wopr": 0.043,
+      "racr": 2.214,
       "components": {
-        "targets": 2,
-        "airYards": 2,
-        "recYards": 11,
-        "receptions": 2,
-        "weeks": 3
+        "targets": 3,
+        "airYards": 14,
+        "recYards": 31,
+        "receptions": 3,
+        "weeks": 4
       }
     },
     "11320": {
@@ -4907,7 +4946,7 @@
       "name": "Nikko Remigio",
       "position": "WR",
       "team": "HOU",
-      "targetShare": 0.01,
+      "targetShare": 0.007,
       "airYardsShare": null,
       "wopr": null,
       "racr": null,
@@ -4916,7 +4955,7 @@
         "airYards": 0,
         "recYards": 2,
         "receptions": 1,
-        "weeks": 11
+        "weeks": 12
       },
       "traded": true,
       "teams": [
@@ -4929,16 +4968,16 @@
       "name": "Chris Brooks",
       "position": "RB",
       "team": "GB",
-      "targetShare": 0.055,
-      "airYardsShare": 0.01,
+      "targetShare": 0.059,
+      "airYardsShare": 0.002,
       "wopr": 0.09,
-      "racr": 3.5,
+      "racr": 17.2,
       "components": {
-        "targets": 13,
-        "airYards": 22,
-        "recYards": 77,
-        "receptions": 9,
-        "weeks": 7
+        "targets": 16,
+        "airYards": 5,
+        "recYards": 86,
+        "receptions": 12,
+        "weeks": 8
       }
     },
     "11377": {
@@ -4946,16 +4985,16 @@
       "name": "Tyrell Shavers",
       "position": "WR",
       "team": "BUF",
-      "targetShare": 0.053,
-      "airYardsShare": 0.146,
-      "wopr": 0.182,
-      "racr": 0.093,
+      "targetShare": 0.047,
+      "airYardsShare": 0.119,
+      "wopr": 0.154,
+      "racr": 0.169,
       "components": {
-        "targets": 5,
-        "airYards": 108,
-        "recYards": 10,
-        "receptions": 1,
-        "weeks": 3
+        "targets": 6,
+        "airYards": 118,
+        "recYards": 20,
+        "receptions": 2,
+        "weeks": 4
       }
     },
     "11421": {
@@ -4980,16 +5019,16 @@
       "name": "Nate Adkins",
       "position": "TE",
       "team": "DEN",
-      "targetShare": 0.044,
-      "airYardsShare": 0.026,
-      "wopr": 0.084,
-      "racr": 1.157,
+      "targetShare": 0.046,
+      "airYardsShare": 0.023,
+      "wopr": 0.085,
+      "racr": 1.235,
       "components": {
-        "targets": 12,
+        "targets": 14,
         "airYards": 51,
-        "recYards": 59,
-        "receptions": 9,
-        "weeks": 9
+        "recYards": 63,
+        "receptions": 10,
+        "weeks": 10
       }
     },
     "11435": {
@@ -4997,16 +5036,16 @@
       "name": "Emanuel Wilson",
       "position": "RB",
       "team": "SEA",
-      "targetShare": 0.044,
-      "airYardsShare": -0.008,
+      "targetShare": 0.045,
+      "airYardsShare": -0.011,
       "wopr": 0.06,
       "racr": null,
       "components": {
-        "targets": 10,
-        "airYards": -13,
+        "targets": 11,
+        "airYards": -20,
         "recYards": 80,
         "receptions": 7,
-        "weeks": 8
+        "weeks": 9
       }
     },
     "11439": {
@@ -5040,7 +5079,7 @@
         "airYards": 0,
         "recYards": 0,
         "receptions": 0,
-        "weeks": 1
+        "weeks": 2
       }
     },
     "11510": {
@@ -5074,7 +5113,7 @@
         "airYards": 0,
         "recYards": 0,
         "receptions": 0,
-        "weeks": 9
+        "weeks": 10
       }
     },
     "11571": {
@@ -5082,16 +5121,16 @@
       "name": "Isaiah Davis",
       "position": "RB",
       "team": "NYJ",
-      "targetShare": 0.019,
-      "airYardsShare": -0.01,
-      "wopr": 0.022,
+      "targetShare": 0.017,
+      "airYardsShare": -0.009,
+      "wopr": 0.019,
       "racr": null,
       "components": {
         "targets": 6,
         "airYards": -25,
         "recYards": 68,
         "receptions": 5,
-        "weeks": 11
+        "weeks": 12
       }
     },
     "11573": {
@@ -5116,16 +5155,16 @@
       "name": "Dylan Laube",
       "position": "RB",
       "team": "LV",
-      "targetShare": 0.01,
-      "airYardsShare": 0.001,
-      "wopr": 0.016,
-      "racr": 5,
+      "targetShare": 0.012,
+      "airYardsShare": null,
+      "wopr": null,
+      "racr": null,
       "components": {
-        "targets": 4,
-        "airYards": 3,
-        "recYards": 15,
-        "receptions": 4,
-        "weeks": 12
+        "targets": 5,
+        "airYards": 0,
+        "recYards": 21,
+        "receptions": 5,
+        "weeks": 13
       }
     },
     "11575": {
@@ -5133,16 +5172,16 @@
       "name": "Ray Davis",
       "position": "RB",
       "team": "BUF",
-      "targetShare": 0.022,
+      "targetShare": 0.02,
       "airYardsShare": -0.005,
-      "wopr": 0.03,
+      "wopr": 0.027,
       "racr": null,
       "components": {
         "targets": 7,
         "airYards": -14,
         "recYards": 46,
         "receptions": 4,
-        "weeks": 11
+        "weeks": 12
       }
     },
     "11576": {
@@ -5150,16 +5189,16 @@
       "name": "Braelon Allen",
       "position": "RB",
       "team": "NYJ",
-      "targetShare": 0.083,
-      "airYardsShare": -0.003,
+      "targetShare": 0.082,
+      "airYardsShare": -0.002,
       "wopr": 0.122,
       "racr": null,
       "components": {
-        "targets": 28,
-        "airYards": -8,
-        "recYards": 137,
-        "receptions": 22,
-        "weeks": 12
+        "targets": 31,
+        "airYards": -6,
+        "recYards": 148,
+        "receptions": 23,
+        "weeks": 13
       }
     },
     "11577": {
@@ -5167,16 +5206,16 @@
       "name": "Will Shipley",
       "position": "RB",
       "team": "PHI",
-      "targetShare": 0.045,
-      "airYardsShare": 0.011,
-      "wopr": 0.075,
+      "targetShare": 0.041,
+      "airYardsShare": 0.01,
+      "wopr": 0.069,
       "racr": 1.348,
       "components": {
         "targets": 10,
         "airYards": 23,
         "recYards": 31,
         "receptions": 5,
-        "weeks": 8
+        "weeks": 9
       }
     },
     "11579": {
@@ -5184,16 +5223,16 @@
       "name": "Audric Estime",
       "position": "RB",
       "team": "NO",
-      "targetShare": 0.016,
-      "airYardsShare": -0.005,
-      "wopr": 0.021,
+      "targetShare": 0.013,
+      "airYardsShare": -0.004,
+      "wopr": 0.017,
       "racr": null,
       "components": {
         "targets": 2,
         "airYards": -6,
         "recYards": 10,
         "receptions": 2,
-        "weeks": 5
+        "weeks": 6
       },
       "traded": true,
       "teams": [
@@ -5240,16 +5279,16 @@
       "name": "Jonathon Brooks",
       "position": "RB",
       "team": "CAR",
-      "targetShare": 0.049,
-      "airYardsShare": 0.019,
-      "wopr": 0.087,
-      "racr": 3.133,
+      "targetShare": 0.053,
+      "airYardsShare": 0.035,
+      "wopr": 0.104,
+      "racr": 2.314,
       "components": {
-        "targets": 5,
-        "airYards": 15,
-        "recYards": 47,
-        "receptions": 4,
-        "weeks": 3
+        "targets": 7,
+        "airYards": 35,
+        "recYards": 81,
+        "receptions": 6,
+        "weeks": 4
       }
     },
     "11584": {
@@ -5257,16 +5296,16 @@
       "name": "Bucky Irving",
       "position": "RB",
       "team": "TB",
-      "targetShare": 0.111,
-      "airYardsShare": -0.016,
-      "wopr": 0.155,
+      "targetShare": 0.109,
+      "airYardsShare": -0.019,
+      "wopr": 0.15,
       "racr": null,
       "components": {
-        "targets": 37,
-        "airYards": -39,
-        "recYards": 184,
-        "receptions": 30,
-        "weeks": 12
+        "targets": 41,
+        "airYards": -52,
+        "recYards": 194,
+        "receptions": 34,
+        "weeks": 13
       }
     },
     "11586": {
@@ -5274,16 +5313,16 @@
       "name": "Blake Corum",
       "position": "RB",
       "team": "LA",
-      "targetShare": 0.064,
-      "airYardsShare": -0.004,
-      "wopr": 0.093,
+      "targetShare": 0.062,
+      "airYardsShare": -0.006,
+      "wopr": 0.089,
       "racr": null,
       "components": {
-        "targets": 26,
-        "airYards": -13,
-        "recYards": 142,
-        "receptions": 17,
-        "weeks": 12
+        "targets": 27,
+        "airYards": -19,
+        "recYards": 160,
+        "receptions": 18,
+        "weeks": 13
       }
     },
     "11588": {
@@ -5291,16 +5330,16 @@
       "name": "Jawhar Jordan",
       "position": "RB",
       "team": "HOU",
-      "targetShare": 0.031,
-      "airYardsShare": 0.023,
-      "wopr": 0.063,
-      "racr": 1.167,
+      "targetShare": 0.049,
+      "airYardsShare": 0.005,
+      "wopr": 0.077,
+      "racr": 4.667,
       "components": {
-        "targets": 1,
-        "airYards": 6,
-        "recYards": 7,
-        "receptions": 1,
-        "weeks": 1
+        "targets": 4,
+        "airYards": 3,
+        "recYards": 14,
+        "receptions": 4,
+        "weeks": 2
       }
     },
     "11592": {
@@ -5376,16 +5415,33 @@
       "name": "Cade Stover",
       "position": "TE",
       "team": "HOU",
-      "targetShare": 0.011,
+      "targetShare": 0.009,
       "airYardsShare": 0,
-      "wopr": 0.017,
+      "wopr": 0.013,
       "racr": null,
       "components": {
         "targets": 3,
         "airYards": -1,
         "recYards": 17,
         "receptions": 3,
-        "weeks": 8
+        "weeks": 9
+      }
+    },
+    "11600": {
+      "gsisId": "00-0039356",
+      "name": "Ja'Tavion Sanders",
+      "position": "TE",
+      "team": "CAR",
+      "targetShare": 0.034,
+      "airYardsShare": 0.039,
+      "wopr": 0.078,
+      "racr": 0,
+      "components": {
+        "targets": 1,
+        "airYards": 8,
+        "recYards": 0,
+        "receptions": 0,
+        "weeks": 1
       }
     },
     "11603": {
@@ -5393,16 +5449,16 @@
       "name": "AJ Barner",
       "position": "TE",
       "team": "SEA",
-      "targetShare": 0.148,
-      "airYardsShare": 0.061,
-      "wopr": 0.265,
-      "racr": 1.898,
+      "targetShare": 0.146,
+      "airYardsShare": 0.063,
+      "wopr": 0.263,
+      "racr": 1.806,
       "components": {
-        "targets": 49,
-        "airYards": 147,
-        "recYards": 279,
-        "receptions": 31,
-        "weeks": 12
+        "targets": 51,
+        "airYards": 160,
+        "recYards": 289,
+        "receptions": 32,
+        "weeks": 13
       }
     },
     "11604": {
@@ -5410,16 +5466,16 @@
       "name": "Brock Bowers",
       "position": "TE",
       "team": "LV",
-      "targetShare": 0.254,
-      "airYardsShare": 0.312,
-      "wopr": 0.599,
-      "racr": 0.978,
+      "targetShare": 0.241,
+      "airYardsShare": 0.293,
+      "wopr": 0.567,
+      "racr": 0.967,
       "components": {
-        "targets": 71,
-        "airYards": 691,
-        "recYards": 676,
-        "receptions": 50,
-        "weeks": 8
+        "targets": 78,
+        "airYards": 756,
+        "recYards": 731,
+        "receptions": 53,
+        "weeks": 9
       }
     },
     "11608": {
@@ -5427,16 +5483,16 @@
       "name": "Isaiah Williams",
       "position": "WR",
       "team": "NYJ",
-      "targetShare": 0.075,
-      "airYardsShare": 0.083,
-      "wopr": 0.171,
+      "targetShare": 0.067,
+      "airYardsShare": 0.075,
+      "wopr": 0.153,
       "racr": 0.93,
       "components": {
         "targets": 24,
         "airYards": 213,
         "recYards": 198,
         "receptions": 17,
-        "weeks": 11
+        "weeks": 12
       }
     },
     "11610": {
@@ -5478,16 +5534,16 @@
       "name": "Malachi Corley",
       "position": "WR",
       "team": "CLE",
-      "targetShare": 0.011,
-      "airYardsShare": 0.003,
-      "wopr": 0.019,
-      "racr": 4.111,
+      "targetShare": 0.013,
+      "airYardsShare": 0.005,
+      "wopr": 0.023,
+      "racr": 3,
       "components": {
-        "targets": 4,
-        "airYards": 9,
-        "recYards": 37,
-        "receptions": 3,
-        "weeks": 11
+        "targets": 5,
+        "airYards": 14,
+        "recYards": 42,
+        "receptions": 4,
+        "weeks": 12
       }
     },
     "11618": {
@@ -5495,16 +5551,16 @@
       "name": "Jalen McMillan",
       "position": "WR",
       "team": "TB",
-      "targetShare": 0.05,
-      "airYardsShare": 0.057,
-      "wopr": 0.115,
-      "racr": 0,
+      "targetShare": 0.068,
+      "airYardsShare": 0.085,
+      "wopr": 0.162,
+      "racr": 0.324,
       "components": {
-        "targets": 3,
-        "airYards": 31,
-        "recYards": 0,
-        "receptions": 0,
-        "weeks": 2
+        "targets": 7,
+        "airYards": 68,
+        "recYards": 22,
+        "receptions": 3,
+        "weeks": 3
       }
     },
     "11620": {
@@ -5512,16 +5568,16 @@
       "name": "Rome Odunze",
       "position": "WR",
       "team": "CHI",
-      "targetShare": 0.183,
-      "airYardsShare": 0.359,
-      "wopr": 0.526,
-      "racr": 0.703,
+      "targetShare": 0.188,
+      "airYardsShare": 0.368,
+      "wopr": 0.54,
+      "racr": 0.706,
       "components": {
-        "targets": 71,
-        "airYards": 1123,
-        "recYards": 789,
-        "receptions": 47,
-        "weeks": 12
+        "targets": 77,
+        "airYards": 1206,
+        "recYards": 852,
+        "receptions": 51,
+        "weeks": 13
       }
     },
     "11623": {
@@ -5546,16 +5602,16 @@
       "name": "Xavier Worthy",
       "position": "WR",
       "team": "KC",
-      "targetShare": 0.158,
-      "airYardsShare": 0.25,
-      "wopr": 0.412,
-      "racr": 0.582,
+      "targetShare": 0.151,
+      "airYardsShare": 0.234,
+      "wopr": 0.39,
+      "racr": 0.555,
       "components": {
-        "targets": 61,
-        "airYards": 637,
+        "targets": 63,
+        "airYards": 668,
         "recYards": 371,
         "receptions": 38,
-        "weeks": 12
+        "weeks": 13
       }
     },
     "11625": {
@@ -5563,16 +5619,16 @@
       "name": "Adonai Mitchell",
       "position": "WR",
       "team": "NYJ",
-      "targetShare": 0.214,
-      "airYardsShare": 0.442,
-      "wopr": 0.63,
-      "racr": 0.492,
+      "targetShare": 0.206,
+      "airYardsShare": 0.439,
+      "wopr": 0.616,
+      "racr": 0.436,
       "components": {
-        "targets": 49,
-        "airYards": 851,
-        "recYards": 419,
-        "receptions": 24,
-        "weeks": 8
+        "targets": 55,
+        "airYards": 964,
+        "recYards": 420,
+        "receptions": 25,
+        "weeks": 9
       }
     },
     "11626": {
@@ -5597,16 +5653,16 @@
       "name": "Troy Franklin",
       "position": "WR",
       "team": "DEN",
-      "targetShare": 0.066,
-      "airYardsShare": 0.154,
-      "wopr": 0.207,
-      "racr": 0.351,
+      "targetShare": 0.062,
+      "airYardsShare": 0.151,
+      "wopr": 0.199,
+      "racr": 0.421,
       "components": {
-        "targets": 21,
-        "airYards": 328,
-        "recYards": 115,
-        "receptions": 11,
-        "weeks": 11
+        "targets": 22,
+        "airYards": 361,
+        "recYards": 152,
+        "receptions": 12,
+        "weeks": 12
       }
     },
     "11628": {
@@ -5614,16 +5670,16 @@
       "name": "Marvin Harrison Jr.",
       "position": "WR",
       "team": "HOU",
-      "targetShare": 0.109,
-      "airYardsShare": 0.203,
-      "wopr": 0.306,
-      "racr": 0.519,
+      "targetShare": 0.117,
+      "airYardsShare": 0.2,
+      "wopr": 0.316,
+      "racr": 0.529,
       "components": {
-        "targets": 34,
-        "airYards": 493,
-        "recYards": 256,
-        "receptions": 19,
-        "weeks": 9
+        "targets": 42,
+        "airYards": 556,
+        "recYards": 294,
+        "receptions": 24,
+        "weeks": 10
       },
       "traded": true,
       "teams": [
@@ -5636,16 +5692,16 @@
       "name": "Devontez Walker",
       "position": "WR",
       "team": "BAL",
-      "targetShare": 0.056,
-      "airYardsShare": 0.194,
-      "wopr": 0.22,
-      "racr": 0.601,
+      "targetShare": 0.062,
+      "airYardsShare": 0.208,
+      "wopr": 0.239,
+      "racr": 0.507,
       "components": {
-        "targets": 11,
-        "airYards": 276,
-        "recYards": 166,
-        "receptions": 6,
-        "weeks": 7
+        "targets": 14,
+        "airYards": 353,
+        "recYards": 179,
+        "receptions": 7,
+        "weeks": 8
       }
     },
     "11630": {
@@ -5653,16 +5709,16 @@
       "name": "Roman Wilson",
       "position": "WR",
       "team": "PIT",
-      "targetShare": 0.128,
-      "airYardsShare": 0.258,
-      "wopr": 0.373,
-      "racr": 0.555,
+      "targetShare": 0.12,
+      "airYardsShare": 0.247,
+      "wopr": 0.353,
+      "racr": 0.571,
       "components": {
-        "targets": 33,
-        "airYards": 539,
-        "recYards": 299,
-        "receptions": 19,
-        "weeks": 8
+        "targets": 34,
+        "airYards": 559,
+        "recYards": 319,
+        "receptions": 20,
+        "weeks": 9
       }
     },
     "11631": {
@@ -5670,16 +5726,16 @@
       "name": "Brian Thomas Jr.",
       "position": "WR",
       "team": "JAX",
-      "targetShare": 0.096,
-      "airYardsShare": 0.151,
-      "wopr": 0.25,
-      "racr": 0.373,
+      "targetShare": 0.101,
+      "airYardsShare": 0.174,
+      "wopr": 0.273,
+      "racr": 0.316,
       "components": {
-        "targets": 33,
-        "airYards": 459,
-        "recYards": 171,
-        "receptions": 15,
-        "weeks": 11
+        "targets": 37,
+        "airYards": 572,
+        "recYards": 181,
+        "receptions": 16,
+        "weeks": 12
       }
     },
     "11632": {
@@ -5687,16 +5743,16 @@
       "name": "Malik Nabers",
       "position": "WR",
       "team": "NYG",
-      "targetShare": 0.281,
-      "airYardsShare": 0.331,
-      "wopr": 0.653,
-      "racr": 0.654,
+      "targetShare": 0.282,
+      "airYardsShare": 0.323,
+      "wopr": 0.649,
+      "racr": 0.672,
       "components": {
-        "targets": 109,
-        "airYards": 1302,
-        "recYards": 851,
-        "receptions": 71,
-        "weeks": 12
+        "targets": 118,
+        "airYards": 1365,
+        "recYards": 917,
+        "receptions": 78,
+        "weeks": 13
       }
     },
     "11635": {
@@ -5704,16 +5760,16 @@
       "name": "Ladd McConkey",
       "position": "WR",
       "team": "LAC",
-      "targetShare": 0.18,
-      "airYardsShare": 0.268,
-      "wopr": 0.458,
-      "racr": 0.871,
+      "targetShare": 0.189,
+      "airYardsShare": 0.257,
+      "wopr": 0.463,
+      "racr": 0.888,
       "components": {
-        "targets": 47,
-        "airYards": 543,
-        "recYards": 473,
-        "receptions": 30,
-        "weeks": 9
+        "targets": 54,
+        "airYards": 600,
+        "recYards": 533,
+        "receptions": 36,
+        "weeks": 10
       }
     },
     "11637": {
@@ -5721,16 +5777,16 @@
       "name": "Keon Coleman",
       "position": "WR",
       "team": "BUF",
-      "targetShare": 0.134,
-      "airYardsShare": 0.214,
-      "wopr": 0.351,
-      "racr": 0.557,
+      "targetShare": 0.132,
+      "airYardsShare": 0.239,
+      "wopr": 0.365,
+      "racr": 0.479,
       "components": {
-        "targets": 41,
-        "airYards": 596,
-        "recYards": 332,
-        "receptions": 26,
-        "weeks": 11
+        "targets": 45,
+        "airYards": 725,
+        "recYards": 347,
+        "receptions": 27,
+        "weeks": 12
       }
     },
     "11643": {
@@ -5738,16 +5794,16 @@
       "name": "Jaylen Wright",
       "position": "RB",
       "team": "MIA",
-      "targetShare": 0.029,
+      "targetShare": 0.035,
       "airYardsShare": 0,
-      "wopr": 0.044,
-      "racr": null,
+      "wopr": 0.053,
+      "racr": 57,
       "components": {
-        "targets": 8,
-        "airYards": -1,
-        "recYards": 21,
-        "receptions": 5,
-        "weeks": 10
+        "targets": 11,
+        "airYards": 1,
+        "recYards": 57,
+        "receptions": 8,
+        "weeks": 11
       }
     },
     "11644": {
@@ -5772,16 +5828,16 @@
       "name": "Jalen Coker",
       "position": "WR",
       "team": "CAR",
-      "targetShare": 0.196,
-      "airYardsShare": 0.263,
-      "wopr": 0.478,
-      "racr": 0.814,
+      "targetShare": 0.205,
+      "airYardsShare": 0.261,
+      "wopr": 0.49,
+      "racr": 0.876,
       "components": {
-        "targets": 72,
-        "airYards": 752,
-        "recYards": 612,
-        "receptions": 42,
-        "weeks": 11
+        "targets": 81,
+        "airYards": 801,
+        "recYards": 702,
+        "receptions": 50,
+        "weeks": 12
       }
     },
     "11647": {
@@ -5824,15 +5880,15 @@
       "position": "RB",
       "team": "NYG",
       "targetShare": 0.03,
-      "airYardsShare": 0.002,
-      "wopr": 0.046,
-      "racr": 13.5,
+      "airYardsShare": null,
+      "wopr": null,
+      "racr": null,
       "components": {
-        "targets": 7,
-        "airYards": 4,
-        "recYards": 54,
-        "receptions": 5,
-        "weeks": 7
+        "targets": 8,
+        "airYards": 0,
+        "recYards": 61,
+        "receptions": 6,
+        "weeks": 8
       }
     },
     "11729": {
@@ -5840,16 +5896,16 @@
       "name": "Sione Vaki",
       "position": "RB",
       "team": "DET",
-      "targetShare": 0.036,
+      "targetShare": 0.038,
       "airYardsShare": 0.006,
-      "wopr": 0.058,
-      "racr": 5.176,
+      "wopr": 0.061,
+      "racr": 4.8,
       "components": {
-        "targets": 14,
-        "airYards": 17,
-        "recYards": 88,
-        "receptions": 12,
-        "weeks": 12
+        "targets": 16,
+        "airYards": 20,
+        "recYards": 96,
+        "receptions": 14,
+        "weeks": 13
       }
     },
     "11762": {
@@ -5857,16 +5913,16 @@
       "name": "Anthony Gould",
       "position": "WR",
       "team": "IND",
-      "targetShare": 0.036,
-      "airYardsShare": 0.056,
-      "wopr": 0.093,
-      "racr": 1.177,
+      "targetShare": 0.049,
+      "airYardsShare": 0.066,
+      "wopr": 0.12,
+      "racr": 1.029,
       "components": {
-        "targets": 10,
-        "airYards": 130,
-        "recYards": 153,
-        "receptions": 6,
-        "weeks": 9
+        "targets": 15,
+        "airYards": 172,
+        "recYards": 177,
+        "receptions": 9,
+        "weeks": 10
       }
     },
     "11783": {
@@ -5891,16 +5947,16 @@
       "name": "Devaughn Vele",
       "position": "WR",
       "team": "NO",
-      "targetShare": 0.173,
-      "airYardsShare": 0.205,
-      "wopr": 0.403,
-      "racr": 0.722,
+      "targetShare": 0.17,
+      "airYardsShare": 0.2,
+      "wopr": 0.395,
+      "racr": 0.726,
       "components": {
-        "targets": 74,
-        "airYards": 709,
-        "recYards": 512,
-        "receptions": 50,
-        "weeks": 12
+        "targets": 78,
+        "airYards": 748,
+        "recYards": 543,
+        "receptions": 53,
+        "weeks": 13
       }
     },
     "11911": {
@@ -5925,16 +5981,16 @@
       "name": "Colson Yankoff",
       "position": "TE",
       "team": "WAS",
-      "targetShare": 0.015,
-      "airYardsShare": 0.009,
-      "wopr": 0.029,
+      "targetShare": 0.014,
+      "airYardsShare": 0.008,
+      "wopr": 0.027,
       "racr": 0.846,
       "components": {
         "targets": 5,
         "airYards": 26,
         "recYards": 22,
         "receptions": 3,
-        "weeks": 11
+        "weeks": 12
       }
     },
     "11994": {
@@ -5942,16 +5998,16 @@
       "name": "Kameron Johnson",
       "position": "WR",
       "team": "TB",
-      "targetShare": 0.007,
+      "targetShare": 0.006,
       "airYardsShare": 0.001,
-      "wopr": 0.011,
+      "wopr": 0.01,
       "racr": 1.5,
       "components": {
         "targets": 2,
         "airYards": 2,
         "recYards": 3,
         "receptions": 1,
-        "weeks": 10
+        "weeks": 11
       }
     },
     "12048": {
@@ -6036,7 +6092,7 @@
         "airYards": 0,
         "recYards": 0,
         "receptions": 0,
-        "weeks": 1
+        "weeks": 2
       }
     },
     "12389": {
@@ -6095,16 +6151,16 @@
       "name": "Jordan James",
       "position": "RB",
       "team": "SF",
-      "targetShare": 0.004,
+      "targetShare": 0.003,
       "airYardsShare": -0.002,
-      "wopr": 0.005,
+      "wopr": 0.003,
       "racr": null,
       "components": {
         "targets": 1,
         "airYards": -4,
         "recYards": 11,
         "receptions": 1,
-        "weeks": 9
+        "weeks": 10
       }
     },
     "12469": {
@@ -6112,16 +6168,16 @@
       "name": "Dylan Sampson",
       "position": "RB",
       "team": "CLE",
-      "targetShare": 0.135,
-      "airYardsShare": -0.008,
-      "wopr": 0.197,
+      "targetShare": 0.141,
+      "airYardsShare": -0.011,
+      "wopr": 0.204,
       "racr": null,
       "components": {
-        "targets": 30,
-        "airYards": -14,
-        "recYards": 178,
-        "receptions": 20,
-        "weeks": 7
+        "targets": 36,
+        "airYards": -20,
+        "recYards": 234,
+        "receptions": 26,
+        "weeks": 8
       }
     },
     "12471": {
@@ -6129,16 +6185,16 @@
       "name": "DJ Giddens",
       "position": "RB",
       "team": "IND",
-      "targetShare": 0.012,
-      "airYardsShare": 0.006,
-      "wopr": 0.022,
-      "racr": 2.75,
+      "targetShare": 0.018,
+      "airYardsShare": 0.007,
+      "wopr": 0.032,
+      "racr": 2.286,
       "components": {
-        "targets": 1,
-        "airYards": 4,
-        "recYards": 11,
-        "receptions": 1,
-        "weeks": 3
+        "targets": 2,
+        "airYards": 7,
+        "recYards": 16,
+        "receptions": 2,
+        "weeks": 4
       }
     },
     "12472": {
@@ -6146,16 +6202,16 @@
       "name": "Raheim Sanders",
       "position": "RB",
       "team": "CLE",
-      "targetShare": 0.059,
-      "airYardsShare": -0.015,
-      "wopr": 0.078,
+      "targetShare": 0.051,
+      "airYardsShare": -0.013,
+      "wopr": 0.067,
       "racr": null,
       "components": {
         "targets": 12,
         "airYards": -22,
         "recYards": 74,
         "receptions": 11,
-        "weeks": 7
+        "weeks": 8
       }
     },
     "12473": {
@@ -6163,16 +6219,16 @@
       "name": "Mitchell Evans",
       "position": "TE",
       "team": "CAR",
-      "targetShare": 0.064,
-      "airYardsShare": 0.037,
-      "wopr": 0.122,
-      "racr": 2.026,
+      "targetShare": 0.062,
+      "airYardsShare": 0.036,
+      "wopr": 0.118,
+      "racr": 2.033,
       "components": {
-        "targets": 26,
-        "airYards": 117,
-        "recYards": 237,
-        "receptions": 22,
-        "weeks": 12
+        "targets": 27,
+        "airYards": 121,
+        "recYards": 246,
+        "receptions": 23,
+        "weeks": 13
       }
     },
     "12474": {
@@ -6180,16 +6236,16 @@
       "name": "Woody Marks",
       "position": "RB",
       "team": "HOU",
-      "targetShare": 0.084,
-      "airYardsShare": 0.009,
-      "wopr": 0.132,
-      "racr": 5.226,
+      "targetShare": 0.086,
+      "airYardsShare": 0.007,
+      "wopr": 0.134,
+      "racr": 6.556,
       "components": {
-        "targets": 32,
-        "airYards": 31,
-        "recYards": 162,
-        "receptions": 22,
-        "weeks": 11
+        "targets": 37,
+        "airYards": 27,
+        "recYards": 177,
+        "receptions": 25,
+        "weeks": 12
       }
     },
     "12481": {
@@ -6197,16 +6253,16 @@
       "name": "Cam Skattebo",
       "position": "RB",
       "team": "NYG",
-      "targetShare": 0.088,
-      "airYardsShare": 0.012,
-      "wopr": 0.14,
-      "racr": 4.364,
+      "targetShare": 0.083,
+      "airYardsShare": 0.01,
+      "wopr": 0.132,
+      "racr": 4.719,
       "components": {
-        "targets": 25,
-        "airYards": 33,
-        "recYards": 144,
-        "receptions": 18,
-        "weeks": 9
+        "targets": 26,
+        "airYards": 32,
+        "recYards": 151,
+        "receptions": 19,
+        "weeks": 10
       }
     },
     "12482": {
@@ -6214,16 +6270,16 @@
       "name": "Savion Williams",
       "position": "WR",
       "team": "GB",
-      "targetShare": 0.081,
-      "airYardsShare": 0.053,
-      "wopr": 0.159,
-      "racr": 1.206,
+      "targetShare": 0.089,
+      "airYardsShare": 0.071,
+      "wopr": 0.183,
+      "racr": 0.975,
       "components": {
-        "targets": 19,
-        "airYards": 131,
-        "recYards": 158,
-        "receptions": 15,
-        "weeks": 7
+        "targets": 24,
+        "airYards": 197,
+        "recYards": 192,
+        "receptions": 18,
+        "weeks": 8
       }
     },
     "12483": {
@@ -6231,16 +6287,16 @@
       "name": "Jack Bech",
       "position": "WR",
       "team": "LV",
-      "targetShare": 0.149,
-      "airYardsShare": 0.141,
-      "wopr": 0.322,
-      "racr": 0.827,
+      "targetShare": 0.128,
+      "airYardsShare": 0.125,
+      "wopr": 0.279,
+      "racr": 0.986,
       "components": {
-        "targets": 25,
-        "airYards": 191,
-        "recYards": 158,
-        "receptions": 17,
-        "weeks": 6
+        "targets": 27,
+        "airYards": 215,
+        "recYards": 212,
+        "receptions": 19,
+        "weeks": 7
       }
     },
     "12485": {
@@ -6248,16 +6304,16 @@
       "name": "Tez Johnson",
       "position": "WR",
       "team": "TB",
-      "targetShare": 0.078,
-      "airYardsShare": 0.174,
-      "wopr": 0.239,
-      "racr": 0.685,
+      "targetShare": 0.08,
+      "airYardsShare": 0.172,
+      "wopr": 0.24,
+      "racr": 0.66,
       "components": {
-        "targets": 26,
-        "airYards": 429,
-        "recYards": 294,
-        "receptions": 14,
-        "weeks": 12
+        "targets": 30,
+        "airYards": 467,
+        "recYards": 308,
+        "receptions": 16,
+        "weeks": 13
       }
     },
     "12487": {
@@ -6282,16 +6338,16 @@
       "name": "RJ Harvey",
       "position": "RB",
       "team": "DEN",
-      "targetShare": 0.17,
-      "airYardsShare": -0.077,
-      "wopr": 0.201,
+      "targetShare": 0.176,
+      "airYardsShare": -0.067,
+      "wopr": 0.217,
       "racr": null,
       "components": {
-        "targets": 33,
-        "airYards": -87,
-        "recYards": 266,
-        "receptions": 30,
-        "weeks": 7
+        "targets": 40,
+        "airYards": -93,
+        "recYards": 332,
+        "receptions": 37,
+        "weeks": 8
       }
     },
     "12490": {
@@ -6299,16 +6355,16 @@
       "name": "Bhayshul Tuten",
       "position": "RB",
       "team": "JAX",
-      "targetShare": 0.076,
+      "targetShare": 0.073,
       "airYardsShare": -0.023,
-      "wopr": 0.098,
+      "wopr": 0.093,
       "racr": null,
       "components": {
-        "targets": 23,
-        "airYards": -62,
+        "targets": 24,
+        "airYards": -69,
         "recYards": 226,
         "receptions": 21,
-        "weeks": 10
+        "weeks": 11
       }
     },
     "12491": {
@@ -6333,16 +6389,16 @@
       "name": "Pat Bryant",
       "position": "WR",
       "team": "DEN",
-      "targetShare": 0.14,
-      "airYardsShare": 0.178,
-      "wopr": 0.335,
-      "racr": 1.215,
+      "targetShare": 0.144,
+      "airYardsShare": 0.201,
+      "wopr": 0.357,
+      "racr": 1.134,
       "components": {
-        "targets": 36,
-        "airYards": 311,
-        "recYards": 378,
-        "receptions": 28,
-        "weeks": 8
+        "targets": 42,
+        "airYards": 403,
+        "recYards": 457,
+        "receptions": 32,
+        "weeks": 9
       }
     },
     "12493": {
@@ -6350,16 +6406,16 @@
       "name": "Oronde Gadsden II",
       "position": "TE",
       "team": "LAC",
-      "targetShare": 0.104,
-      "airYardsShare": 0.101,
-      "wopr": 0.227,
-      "racr": 0.716,
+      "targetShare": 0.102,
+      "airYardsShare": 0.095,
+      "wopr": 0.219,
+      "racr": 0.762,
       "components": {
-        "targets": 32,
-        "airYards": 250,
-        "recYards": 179,
-        "receptions": 20,
-        "weeks": 11
+        "targets": 34,
+        "airYards": 265,
+        "recYards": 202,
+        "receptions": 22,
+        "weeks": 12
       }
     },
     "12495": {
@@ -6401,16 +6457,16 @@
       "name": "Tory Horton",
       "position": "WR",
       "team": "SEA",
-      "targetShare": 0.095,
-      "airYardsShare": 0.118,
-      "wopr": 0.225,
+      "targetShare": 0.087,
+      "airYardsShare": 0.105,
+      "wopr": 0.204,
       "racr": 0.701,
       "components": {
         "targets": 19,
         "airYards": 164,
         "recYards": 115,
         "receptions": 10,
-        "weeks": 6
+        "weeks": 7
       }
     },
     "12498": {
@@ -6419,15 +6475,15 @@
       "position": "TE",
       "team": "NYJ",
       "targetShare": 0.135,
-      "airYardsShare": 0.136,
-      "wopr": 0.298,
-      "racr": 0.852,
+      "airYardsShare": 0.128,
+      "wopr": 0.292,
+      "racr": 0.977,
       "components": {
-        "targets": 34,
-        "airYards": 284,
-        "recYards": 242,
-        "receptions": 27,
-        "weeks": 9
+        "targets": 39,
+        "airYards": 303,
+        "recYards": 296,
+        "receptions": 31,
+        "weeks": 10
       }
     },
     "12499": {
@@ -6435,16 +6491,16 @@
       "name": "Elic Ayomanor",
       "position": "WR",
       "team": "TEN",
-      "targetShare": 0.125,
-      "airYardsShare": 0.186,
-      "wopr": 0.318,
-      "racr": 0.8,
+      "targetShare": 0.123,
+      "airYardsShare": 0.179,
+      "wopr": 0.31,
+      "racr": 0.827,
       "components": {
-        "targets": 45,
-        "airYards": 461,
-        "recYards": 369,
-        "receptions": 25,
-        "weeks": 12
+        "targets": 49,
+        "airYards": 492,
+        "recYards": 407,
+        "receptions": 29,
+        "weeks": 13
       }
     },
     "12501": {
@@ -6452,16 +6508,16 @@
       "name": "Matthew Golden",
       "position": "WR",
       "team": "GB",
-      "targetShare": 0.276,
-      "airYardsShare": 0.41,
-      "wopr": 0.701,
-      "racr": 0.612,
+      "targetShare": 0.268,
+      "airYardsShare": 0.402,
+      "wopr": 0.683,
+      "racr": 0.639,
       "components": {
-        "targets": 115,
-        "airYards": 1681,
-        "recYards": 1028,
-        "receptions": 65,
-        "weeks": 12
+        "targets": 121,
+        "airYards": 1756,
+        "recYards": 1122,
+        "receptions": 69,
+        "weeks": 13
       }
     },
     "12502": {
@@ -6469,16 +6525,16 @@
       "name": "Gunnar Helm",
       "position": "TE",
       "team": "TEN",
-      "targetShare": 0.113,
-      "airYardsShare": 0.096,
-      "wopr": 0.237,
-      "racr": 0.982,
+      "targetShare": 0.128,
+      "airYardsShare": 0.111,
+      "wopr": 0.27,
+      "racr": 0.983,
       "components": {
-        "targets": 38,
-        "airYards": 226,
-        "recYards": 222,
-        "receptions": 26,
-        "weeks": 11
+        "targets": 48,
+        "airYards": 290,
+        "recYards": 285,
+        "receptions": 34,
+        "weeks": 12
       }
     },
     "12503": {
@@ -6537,16 +6593,16 @@
       "name": "Harold Fannin Jr.",
       "position": "TE",
       "team": "CLE",
-      "targetShare": 0.209,
-      "airYardsShare": 0.154,
-      "wopr": 0.421,
-      "racr": 1.591,
+      "targetShare": 0.21,
+      "airYardsShare": 0.164,
+      "wopr": 0.43,
+      "racr": 1.516,
       "components": {
-        "targets": 78,
-        "airYards": 413,
-        "recYards": 657,
-        "receptions": 55,
-        "weeks": 12
+        "targets": 85,
+        "airYards": 463,
+        "recYards": 702,
+        "receptions": 61,
+        "weeks": 13
       }
     },
     "12507": {
@@ -6554,16 +6610,16 @@
       "name": "Omarion Hampton",
       "position": "RB",
       "team": "LAC",
-      "targetShare": 0.055,
-      "airYardsShare": -0.01,
+      "targetShare": 0.054,
+      "airYardsShare": -0.007,
       "wopr": 0.076,
       "racr": null,
       "components": {
-        "targets": 18,
-        "airYards": -25,
-        "recYards": 86,
-        "receptions": 15,
-        "weeks": 12
+        "targets": 19,
+        "airYards": -20,
+        "recYards": 93,
+        "receptions": 16,
+        "weeks": 13
       }
     },
     "12509": {
@@ -6605,16 +6661,16 @@
       "name": "Emeka Egbuka",
       "position": "WR",
       "team": "TB",
-      "targetShare": 0.236,
-      "airYardsShare": 0.303,
-      "wopr": 0.566,
-      "racr": 0.589,
+      "targetShare": 0.224,
+      "airYardsShare": 0.285,
+      "wopr": 0.536,
+      "racr": 0.616,
       "components": {
-        "targets": 75,
-        "airYards": 725,
-        "recYards": 427,
-        "receptions": 45,
-        "weeks": 10
+        "targets": 81,
+        "airYards": 757,
+        "recYards": 466,
+        "receptions": 50,
+        "weeks": 11
       }
     },
     "12516": {
@@ -6656,16 +6712,16 @@
       "name": "Tyler Warren",
       "position": "TE",
       "team": "IND",
-      "targetShare": 0.233,
-      "airYardsShare": 0.159,
+      "targetShare": 0.231,
+      "airYardsShare": 0.163,
       "wopr": 0.461,
-      "racr": 0.997,
+      "racr": 0.94,
       "components": {
-        "targets": 70,
-        "airYards": 362,
-        "recYards": 361,
-        "receptions": 47,
-        "weeks": 10
+        "targets": 76,
+        "airYards": 420,
+        "recYards": 395,
+        "receptions": 50,
+        "weeks": 11
       }
     },
     "12519": {
@@ -6674,15 +6730,15 @@
       "position": "WR",
       "team": "CHI",
       "targetShare": 0.212,
-      "airYardsShare": 0.199,
-      "wopr": 0.457,
-      "racr": 1.18,
+      "airYardsShare": 0.188,
+      "wopr": 0.45,
+      "racr": 1.291,
       "components": {
-        "targets": 82,
-        "airYards": 621,
-        "recYards": 733,
-        "receptions": 59,
-        "weeks": 12
+        "targets": 87,
+        "airYards": 615,
+        "recYards": 794,
+        "receptions": 61,
+        "weeks": 13
       }
     },
     "12520": {
@@ -6690,16 +6746,16 @@
       "name": "Xavier Restrepo",
       "position": "WR",
       "team": "TEN",
-      "targetShare": 0.079,
-      "airYardsShare": 0.051,
-      "wopr": 0.154,
-      "racr": 1.643,
+      "targetShare": 0.089,
+      "airYardsShare": 0.039,
+      "wopr": 0.161,
+      "racr": 2.094,
       "components": {
-        "targets": 13,
-        "airYards": 56,
-        "recYards": 92,
-        "receptions": 12,
-        "weeks": 5
+        "targets": 18,
+        "airYards": 53,
+        "recYards": 111,
+        "receptions": 16,
+        "weeks": 6
       }
     },
     "12521": {
@@ -6741,16 +6797,16 @@
       "name": "Tetairoa McMillan",
       "position": "WR",
       "team": "CAR",
-      "targetShare": 0.254,
-      "airYardsShare": 0.356,
-      "wopr": 0.63,
-      "racr": 0.797,
+      "targetShare": 0.251,
+      "airYardsShare": 0.348,
+      "wopr": 0.62,
+      "racr": 0.826,
       "components": {
-        "targets": 103,
-        "airYards": 1132,
-        "recYards": 902,
-        "receptions": 66,
-        "weeks": 12
+        "targets": 109,
+        "airYards": 1178,
+        "recYards": 973,
+        "receptions": 71,
+        "weeks": 13
       }
     },
     "12527": {
@@ -6758,16 +6814,16 @@
       "name": "Ashton Jeanty",
       "position": "RB",
       "team": "LV",
-      "targetShare": 0.18,
+      "targetShare": 0.183,
       "airYardsShare": 0.026,
-      "wopr": 0.288,
-      "racr": 7.163,
+      "wopr": 0.293,
+      "racr": 6.615,
       "components": {
-        "targets": 70,
-        "airYards": 80,
-        "recYards": 573,
-        "receptions": 54,
-        "weeks": 12
+        "targets": 79,
+        "airYards": 91,
+        "recYards": 602,
+        "receptions": 58,
+        "weeks": 13
       }
     },
     "12529": {
@@ -6792,16 +6848,16 @@
       "name": "Trevor Etienne",
       "position": "RB",
       "team": "CAR",
-      "targetShare": 0.019,
-      "airYardsShare": 0.002,
-      "wopr": 0.03,
+      "targetShare": 0.017,
+      "airYardsShare": 0.001,
+      "wopr": 0.026,
       "racr": 11,
       "components": {
         "targets": 5,
         "airYards": 3,
         "recYards": 33,
         "receptions": 5,
-        "weeks": 8
+        "weeks": 9
       }
     },
     "12533": {
@@ -6812,13 +6868,13 @@
       "targetShare": 0.062,
       "airYardsShare": 0.008,
       "wopr": 0.099,
-      "racr": 3.889,
+      "racr": 3.895,
       "components": {
-        "targets": 15,
-        "airYards": 18,
-        "recYards": 70,
-        "receptions": 10,
-        "weeks": 8
+        "targets": 16,
+        "airYards": 19,
+        "recYards": 74,
+        "receptions": 11,
+        "weeks": 9
       }
     },
     "12534": {
@@ -6826,16 +6882,16 @@
       "name": "Kyle Monangai",
       "position": "RB",
       "team": "CHI",
-      "targetShare": 0.042,
+      "targetShare": 0.046,
       "airYardsShare": 0.007,
-      "wopr": 0.068,
-      "racr": 5.077,
+      "wopr": 0.074,
+      "racr": 5.846,
       "components": {
-        "targets": 9,
+        "targets": 11,
         "airYards": 13,
-        "recYards": 66,
-        "receptions": 7,
-        "weeks": 7
+        "recYards": 76,
+        "receptions": 8,
+        "weeks": 8
       }
     },
     "12535": {
@@ -6843,16 +6899,16 @@
       "name": "Isaac TeSlaa",
       "position": "WR",
       "team": "DET",
-      "targetShare": 0.09,
-      "airYardsShare": 0.125,
-      "wopr": 0.223,
-      "racr": 0.721,
+      "targetShare": 0.085,
+      "airYardsShare": 0.114,
+      "wopr": 0.207,
+      "racr": 0.736,
       "components": {
-        "targets": 33,
-        "airYards": 365,
-        "recYards": 263,
-        "receptions": 14,
-        "weeks": 11
+        "targets": 34,
+        "airYards": 360,
+        "recYards": 265,
+        "receptions": 15,
+        "weeks": 12
       }
     },
     "12536": {
@@ -6937,7 +6993,7 @@
         "airYards": 0,
         "recYards": 0,
         "receptions": 0,
-        "weeks": 10
+        "weeks": 11
       }
     },
     "12544": {
@@ -6945,16 +7001,16 @@
       "name": "LeQuint Allen Jr.",
       "position": "RB",
       "team": "JAX",
-      "targetShare": 0.035,
-      "airYardsShare": 0.006,
-      "wopr": 0.057,
-      "racr": 1.059,
+      "targetShare": 0.036,
+      "airYardsShare": 0.008,
+      "wopr": 0.06,
+      "racr": 1.208,
       "components": {
-        "targets": 11,
-        "airYards": 17,
-        "recYards": 18,
-        "receptions": 5,
-        "weeks": 10
+        "targets": 12,
+        "airYards": 24,
+        "recYards": 29,
+        "receptions": 6,
+        "weeks": 11
       }
     },
     "12547": {
@@ -6979,16 +7035,16 @@
       "name": "Jordan Watkins",
       "position": "WR",
       "team": "SF",
-      "targetShare": 0.098,
-      "airYardsShare": 0.172,
-      "wopr": 0.267,
+      "targetShare": 0.087,
+      "airYardsShare": 0.158,
+      "wopr": 0.241,
       "racr": 1.11,
       "components": {
         "targets": 20,
         "airYards": 290,
         "recYards": 322,
         "receptions": 16,
-        "weeks": 7
+        "weeks": 8
       }
     },
     "12641": {
@@ -7030,16 +7086,16 @@
       "name": "KeAndre Lambert-Smith",
       "position": "WR",
       "team": "LAC",
-      "targetShare": 0.105,
-      "airYardsShare": 0.156,
-      "wopr": 0.267,
-      "racr": 0.576,
+      "targetShare": 0.096,
+      "airYardsShare": 0.142,
+      "wopr": 0.243,
+      "racr": 0.5,
       "components": {
-        "targets": 16,
-        "airYards": 184,
+        "targets": 17,
+        "airYards": 212,
         "recYards": 106,
         "receptions": 7,
-        "weeks": 5
+        "weeks": 6
       }
     },
     "12699": {
@@ -7082,15 +7138,15 @@
       "position": "TE",
       "team": "NYG",
       "targetShare": 0.033,
-      "airYardsShare": 0.032,
-      "wopr": 0.072,
-      "racr": 1.233,
+      "airYardsShare": 0.016,
+      "wopr": 0.061,
+      "racr": 1.85,
       "components": {
-        "targets": 3,
-        "airYards": 30,
+        "targets": 4,
+        "airYards": 20,
         "recYards": 37,
         "receptions": 2,
-        "weeks": 3
+        "weeks": 4
       }
     },
     "12718": {
@@ -7098,16 +7154,33 @@
       "name": "Konata Mumpfield",
       "position": "WR",
       "team": "LA",
-      "targetShare": 0.103,
-      "airYardsShare": 0.179,
-      "wopr": 0.28,
-      "racr": 0.711,
+      "targetShare": 0.112,
+      "airYardsShare": 0.187,
+      "wopr": 0.299,
+      "racr": 0.699,
       "components": {
-        "targets": 36,
-        "airYards": 485,
-        "recYards": 345,
-        "receptions": 21,
-        "weeks": 11
+        "targets": 43,
+        "airYards": 561,
+        "recYards": 392,
+        "receptions": 26,
+        "weeks": 12
+      }
+    },
+    "12732": {
+      "gsisId": "00-0040241",
+      "name": "Dominic Lovett",
+      "position": "WR",
+      "team": "DET",
+      "targetShare": null,
+      "airYardsShare": null,
+      "wopr": null,
+      "racr": null,
+      "components": {
+        "targets": 0,
+        "airYards": 0,
+        "recYards": 0,
+        "receptions": 0,
+        "weeks": 1
       }
     },
     "12738": {
@@ -7132,16 +7205,16 @@
       "name": "Keleki Latu",
       "position": "TE",
       "team": "BUF",
-      "targetShare": 0.017,
-      "airYardsShare": 0.03,
-      "wopr": 0.047,
+      "targetShare": 0.015,
+      "airYardsShare": 0.027,
+      "wopr": 0.041,
       "racr": 0.705,
       "components": {
         "targets": 5,
         "airYards": 78,
         "recYards": 55,
         "receptions": 2,
-        "weeks": 10
+        "weeks": 11
       }
     },
     "12787": {
@@ -7149,16 +7222,16 @@
       "name": "Josh Williams",
       "position": "RB",
       "team": "TB",
-      "targetShare": null,
-      "airYardsShare": null,
-      "wopr": null,
+      "targetShare": 0.032,
+      "airYardsShare": -0.003,
+      "wopr": 0.046,
       "racr": null,
       "components": {
-        "targets": 0,
-        "airYards": 0,
-        "recYards": 0,
-        "receptions": 0,
-        "weeks": 2
+        "targets": 3,
+        "airYards": -2,
+        "recYards": 47,
+        "receptions": 3,
+        "weeks": 3
       }
     },
     "12817": {
@@ -7166,16 +7239,16 @@
       "name": "Jake Briningstool",
       "position": "TE",
       "team": "KC",
-      "targetShare": 0.025,
-      "airYardsShare": 0.026,
-      "wopr": 0.056,
+      "targetShare": 0.022,
+      "airYardsShare": 0.023,
+      "wopr": 0.049,
       "racr": 0.717,
       "components": {
         "targets": 7,
         "airYards": 53,
         "recYards": 38,
         "receptions": 4,
-        "weeks": 9
+        "weeks": 10
       }
     },
     "12829": {
@@ -7183,16 +7256,16 @@
       "name": "Coleman Owen",
       "position": "WR",
       "team": "GB",
-      "targetShare": null,
-      "airYardsShare": null,
-      "wopr": null,
-      "racr": null,
+      "targetShare": 0.005,
+      "airYardsShare": 0.012,
+      "wopr": 0.016,
+      "racr": 1,
       "components": {
-        "targets": 0,
-        "airYards": 0,
-        "recYards": 0,
-        "receptions": 0,
-        "weeks": 4
+        "targets": 1,
+        "airYards": 23,
+        "recYards": 23,
+        "receptions": 1,
+        "weeks": 5
       }
     },
     "12860": {
@@ -7217,16 +7290,16 @@
       "name": "Andrew Armstrong",
       "position": "WR",
       "team": "KC",
-      "targetShare": 0.022,
-      "airYardsShare": 0.043,
-      "wopr": 0.063,
-      "racr": 0.797,
+      "targetShare": 0.023,
+      "airYardsShare": 0.042,
+      "wopr": 0.064,
+      "racr": 0.847,
       "components": {
-        "targets": 6,
-        "airYards": 74,
-        "recYards": 59,
-        "receptions": 3,
-        "weeks": 8
+        "targets": 7,
+        "airYards": 85,
+        "recYards": 72,
+        "receptions": 4,
+        "weeks": 9
       }
     },
     "12888": {
@@ -7311,7 +7384,7 @@
         "airYards": 0,
         "recYards": 0,
         "receptions": 0,
-        "weeks": 1
+        "weeks": 2
       }
     },
     "12938": {
@@ -7345,7 +7418,7 @@
         "airYards": 0,
         "recYards": 0,
         "receptions": 0,
-        "weeks": 9
+        "weeks": 10
       }
     },
     "12969": {
@@ -7409,16 +7482,16 @@
       "name": "Mark Redman",
       "position": "TE",
       "team": "GB",
-      "targetShare": 0.04,
-      "airYardsShare": 0.053,
-      "wopr": 0.097,
-      "racr": 0.708,
+      "targetShare": 0.037,
+      "airYardsShare": 0.043,
+      "wopr": 0.086,
+      "racr": 0.92,
       "components": {
-        "targets": 4,
-        "airYards": 48,
-        "recYards": 34,
-        "receptions": 3,
-        "weeks": 3
+        "targets": 5,
+        "airYards": 50,
+        "recYards": 46,
+        "receptions": 4,
+        "weeks": 4
       }
     },
     "13075": {
@@ -7469,7 +7542,7 @@
         "airYards": 0,
         "recYards": 0,
         "receptions": 0,
-        "weeks": 1
+        "weeks": 2
       }
     },
     "13121": {
@@ -7511,16 +7584,16 @@
       "name": "Darius Cooper",
       "position": "WR",
       "team": "PHI",
-      "targetShare": 0.122,
-      "airYardsShare": 0.19,
-      "wopr": 0.316,
-      "racr": 0.522,
+      "targetShare": 0.121,
+      "airYardsShare": 0.184,
+      "wopr": 0.31,
+      "racr": 0.517,
       "components": {
-        "targets": 44,
-        "airYards": 581,
-        "recYards": 303,
-        "receptions": 20,
-        "weeks": 12
+        "targets": 47,
+        "airYards": 590,
+        "recYards": 305,
+        "receptions": 22,
+        "weeks": 13
       }
     },
     "13151": {
@@ -7528,16 +7601,16 @@
       "name": "Nick Kallerup",
       "position": "TE",
       "team": "SEA",
-      "targetShare": null,
-      "airYardsShare": null,
-      "wopr": null,
-      "racr": null,
+      "targetShare": 0.031,
+      "airYardsShare": 0.043,
+      "wopr": 0.077,
+      "racr": 0,
       "components": {
-        "targets": 0,
-        "airYards": 0,
+        "targets": 1,
+        "airYards": 11,
         "recYards": 0,
         "receptions": 0,
-        "weeks": 1
+        "weeks": 2
       }
     },
     "13179": {
@@ -7579,16 +7652,16 @@
       "name": "Max Hurleman",
       "position": "WR",
       "team": "PIT",
-      "targetShare": 0.119,
-      "airYardsShare": 0.205,
-      "wopr": 0.322,
+      "targetShare": 0.091,
+      "airYardsShare": 0.16,
+      "wopr": 0.249,
       "racr": 0.907,
       "components": {
         "targets": 10,
         "airYards": 129,
         "recYards": 117,
         "receptions": 8,
-        "weeks": 3
+        "weeks": 4
       }
     },
     "13264": {
@@ -7596,16 +7669,16 @@
       "name": "Dohnte Meyers",
       "position": "WR",
       "team": "CIN",
-      "targetShare": 0.076,
-      "airYardsShare": 0.063,
-      "wopr": 0.158,
+      "targetShare": 0.071,
+      "airYardsShare": 0.061,
+      "wopr": 0.149,
       "racr": 1.266,
       "components": {
         "targets": 33,
         "airYards": 214,
         "recYards": 271,
         "receptions": 23,
-        "weeks": 12
+        "weeks": 13
       }
     },
     "13268": {
@@ -7613,16 +7686,16 @@
       "name": "Elijah Sarratt",
       "position": "WR",
       "team": "BAL",
-      "targetShare": 0.069,
-      "airYardsShare": 0.102,
-      "wopr": 0.175,
+      "targetShare": 0.034,
+      "airYardsShare": 0.044,
+      "wopr": 0.082,
       "racr": 0.619,
       "components": {
         "targets": 2,
         "airYards": 21,
         "recYards": 13,
         "receptions": 1,
-        "weeks": 1
+        "weeks": 2
       }
     },
     "13273": {
@@ -7630,16 +7703,16 @@
       "name": "Josh Cuevas",
       "position": "TE",
       "team": "BAL",
-      "targetShare": 0.07,
-      "airYardsShare": 0.052,
-      "wopr": 0.141,
-      "racr": 1.884,
+      "targetShare": 0.077,
+      "airYardsShare": 0.055,
+      "wopr": 0.154,
+      "racr": 1.789,
       "components": {
-        "targets": 19,
-        "airYards": 95,
-        "recYards": 179,
-        "receptions": 14,
-        "weeks": 9
+        "targets": 23,
+        "airYards": 114,
+        "recYards": 204,
+        "receptions": 18,
+        "weeks": 10
       }
     },
     "13274": {
@@ -7647,16 +7720,16 @@
       "name": "Germie Bernard",
       "position": "WR",
       "team": "PIT",
-      "targetShare": 0.172,
+      "targetShare": 0.17,
       "airYardsShare": 0.155,
-      "wopr": 0.367,
-      "racr": 1.018,
+      "wopr": 0.364,
+      "racr": 1.012,
       "components": {
-        "targets": 59,
-        "airYards": 382,
-        "recYards": 389,
-        "receptions": 40,
-        "weeks": 11
+        "targets": 63,
+        "airYards": 410,
+        "recYards": 415,
+        "receptions": 43,
+        "weeks": 12
       }
     },
     "13276": {
@@ -7664,16 +7737,16 @@
       "name": "Omar Cooper Jr.",
       "position": "WR",
       "team": "NYJ",
-      "targetShare": 0.216,
-      "airYardsShare": 0.226,
-      "wopr": 0.482,
-      "racr": 1.855,
+      "targetShare": 0.195,
+      "airYardsShare": 0.189,
+      "wopr": 0.425,
+      "racr": 1.72,
       "components": {
-        "targets": 24,
-        "airYards": 165,
-        "recYards": 306,
-        "receptions": 20,
-        "weeks": 4
+        "targets": 29,
+        "airYards": 189,
+        "recYards": 325,
+        "receptions": 23,
+        "weeks": 5
       }
     },
     "13277": {
@@ -7698,16 +7771,16 @@
       "name": "Max Klare",
       "position": "TE",
       "team": "LA",
-      "targetShare": 0.095,
-      "airYardsShare": 0.186,
-      "wopr": 0.273,
-      "racr": 0.615,
+      "targetShare": 0.055,
+      "airYardsShare": 0.069,
+      "wopr": 0.131,
+      "racr": 0.9,
       "components": {
-        "targets": 2,
-        "airYards": 26,
-        "recYards": 16,
-        "receptions": 1,
-        "weeks": 1
+        "targets": 3,
+        "airYards": 30,
+        "recYards": 27,
+        "receptions": 2,
+        "weeks": 2
       }
     },
     "13279": {
@@ -7715,16 +7788,16 @@
       "name": "Carnell Tate",
       "position": "WR",
       "team": "TEN",
-      "targetShare": 0.261,
-      "airYardsShare": 0.454,
-      "wopr": 0.709,
-      "racr": 0.89,
+      "targetShare": 0.264,
+      "airYardsShare": 0.466,
+      "wopr": 0.722,
+      "racr": 0.867,
       "components": {
-        "targets": 74,
-        "airYards": 898,
-        "recYards": 799,
-        "receptions": 50,
-        "weeks": 10
+        "targets": 85,
+        "airYards": 1051,
+        "recYards": 911,
+        "receptions": 56,
+        "weeks": 11
       }
     },
     "13281": {
@@ -7732,16 +7805,16 @@
       "name": "Jordyn Tyson",
       "position": "WR",
       "team": "NO",
-      "targetShare": 0.177,
-      "airYardsShare": 0.148,
-      "wopr": 0.369,
-      "racr": 0.853,
+      "targetShare": 0.173,
+      "airYardsShare": 0.14,
+      "wopr": 0.357,
+      "racr": 0.858,
       "components": {
-        "targets": 29,
-        "airYards": 225,
-        "recYards": 192,
-        "receptions": 21,
-        "weeks": 5
+        "targets": 34,
+        "airYards": 254,
+        "recYards": 218,
+        "receptions": 24,
+        "weeks": 6
       }
     },
     "13282": {
@@ -7749,16 +7822,16 @@
       "name": "Jack Endries",
       "position": "TE",
       "team": "CIN",
-      "targetShare": 0.059,
-      "airYardsShare": 0.019,
-      "wopr": 0.102,
-      "racr": 2.676,
+      "targetShare": 0.06,
+      "airYardsShare": 0.014,
+      "wopr": 0.1,
+      "racr": 3.889,
       "components": {
-        "targets": 13,
-        "airYards": 34,
-        "recYards": 91,
-        "receptions": 11,
-        "weeks": 6
+        "targets": 15,
+        "airYards": 27,
+        "recYards": 105,
+        "receptions": 13,
+        "weeks": 7
       }
     },
     "13285": {
@@ -7766,16 +7839,16 @@
       "name": "Malachi Fields",
       "position": "WR",
       "team": "NYG",
-      "targetShare": 0.152,
-      "airYardsShare": 0.218,
-      "wopr": 0.381,
-      "racr": 0.628,
+      "targetShare": 0.151,
+      "airYardsShare": 0.224,
+      "wopr": 0.383,
+      "racr": 0.57,
       "components": {
-        "targets": 59,
-        "airYards": 858,
+        "targets": 63,
+        "airYards": 945,
         "recYards": 539,
         "receptions": 30,
-        "weeks": 12
+        "weeks": 13
       }
     },
     "13286": {
@@ -7817,16 +7890,16 @@
       "name": "Nicholas Singleton",
       "position": "RB",
       "team": "TEN",
-      "targetShare": null,
+      "targetShare": 0.007,
       "airYardsShare": null,
       "wopr": null,
       "racr": null,
       "components": {
-        "targets": 0,
+        "targets": 1,
         "airYards": 0,
-        "recYards": 0,
-        "receptions": 0,
-        "weeks": 4
+        "recYards": 5,
+        "receptions": 1,
+        "weeks": 5
       }
     },
     "13293": {
@@ -7835,15 +7908,15 @@
       "position": "WR",
       "team": "BAL",
       "targetShare": 0.14,
-      "airYardsShare": 0.289,
-      "wopr": 0.412,
-      "racr": 0.39,
+      "airYardsShare": 0.282,
+      "wopr": 0.407,
+      "racr": 0.508,
       "components": {
-        "targets": 25,
-        "airYards": 385,
-        "recYards": 150,
-        "receptions": 12,
-        "weeks": 6
+        "targets": 29,
+        "airYards": 453,
+        "recYards": 230,
+        "receptions": 15,
+        "weeks": 7
       }
     },
     "13294": {
@@ -7851,16 +7924,16 @@
       "name": "Makai Lemon",
       "position": "WR",
       "team": "PHI",
-      "targetShare": 0.185,
-      "airYardsShare": 0.147,
-      "wopr": 0.38,
-      "racr": 0.86,
+      "targetShare": 0.186,
+      "airYardsShare": 0.152,
+      "wopr": 0.385,
+      "racr": 0.891,
       "components": {
-        "targets": 67,
-        "airYards": 450,
-        "recYards": 387,
-        "receptions": 46,
-        "weeks": 12
+        "targets": 72,
+        "airYards": 487,
+        "recYards": 434,
+        "receptions": 50,
+        "weeks": 13
       }
     },
     "13296": {
@@ -7868,16 +7941,16 @@
       "name": "Caleb Douglas",
       "position": "WR",
       "team": "MIA",
-      "targetShare": 0.24,
-      "airYardsShare": 0.373,
-      "wopr": 0.621,
-      "racr": 0.646,
+      "targetShare": 0.221,
+      "airYardsShare": 0.332,
+      "wopr": 0.564,
+      "racr": 0.668,
       "components": {
-        "targets": 60,
-        "airYards": 799,
-        "recYards": 516,
-        "receptions": 31,
-        "weeks": 9
+        "targets": 64,
+        "airYards": 823,
+        "recYards": 550,
+        "receptions": 34,
+        "weeks": 10
       }
     },
     "13297": {
@@ -7902,16 +7975,16 @@
       "name": "KC Concepcion",
       "position": "WR",
       "team": "CLE",
-      "targetShare": 0.198,
-      "airYardsShare": 0.244,
-      "wopr": 0.468,
-      "racr": 0.921,
+      "targetShare": 0.207,
+      "airYardsShare": 0.248,
+      "wopr": 0.484,
+      "racr": 0.979,
       "components": {
-        "targets": 74,
-        "airYards": 656,
-        "recYards": 604,
-        "receptions": 48,
-        "weeks": 12
+        "targets": 84,
+        "airYards": 698,
+        "recYards": 683,
+        "receptions": 57,
+        "weeks": 13
       }
     },
     "13299": {
@@ -7919,16 +7992,16 @@
       "name": "Nate Boerkircher",
       "position": "TE",
       "team": "JAX",
-      "targetShare": 0.061,
+      "targetShare": 0.059,
       "airYardsShare": 0.061,
-      "wopr": 0.134,
-      "racr": 1.15,
+      "wopr": 0.131,
+      "racr": 1.148,
       "components": {
-        "targets": 18,
-        "airYards": 147,
-        "recYards": 169,
-        "receptions": 13,
-        "weeks": 10
+        "targets": 19,
+        "airYards": 162,
+        "recYards": 186,
+        "receptions": 14,
+        "weeks": 11
       }
     },
     "13301": {
@@ -7953,16 +8026,16 @@
       "name": "Mike Washington Jr.",
       "position": "RB",
       "team": "LV",
-      "targetShare": 0.021,
+      "targetShare": 0.019,
       "airYardsShare": 0.004,
-      "wopr": 0.034,
+      "wopr": 0.031,
       "racr": 1.071,
       "components": {
         "targets": 8,
         "airYards": 14,
         "recYards": 15,
         "receptions": 4,
-        "weeks": 12
+        "weeks": 13
       }
     },
     "13307": {
@@ -7970,16 +8043,16 @@
       "name": "Marlin Klein",
       "position": "TE",
       "team": "HOU",
-      "targetShare": 0.058,
-      "airYardsShare": 0.04,
-      "wopr": 0.115,
-      "racr": 1.929,
+      "targetShare": 0.059,
+      "airYardsShare": 0.035,
+      "wopr": 0.113,
+      "racr": 1.68,
       "components": {
-        "targets": 8,
-        "airYards": 42,
-        "recYards": 81,
-        "receptions": 8,
-        "weeks": 4
+        "targets": 11,
+        "airYards": 50,
+        "recYards": 84,
+        "receptions": 10,
+        "weeks": 5
       }
     },
     "13308": {
@@ -7987,16 +8060,16 @@
       "name": "Bauer Sharp",
       "position": "TE",
       "team": "TB",
-      "targetShare": 0.024,
-      "airYardsShare": 0.026,
-      "wopr": 0.054,
-      "racr": 1.358,
+      "targetShare": 0.029,
+      "airYardsShare": 0.033,
+      "wopr": 0.067,
+      "racr": 1.333,
       "components": {
-        "targets": 7,
-        "airYards": 53,
-        "recYards": 72,
-        "receptions": 5,
-        "weeks": 10
+        "targets": 10,
+        "airYards": 75,
+        "recYards": 100,
+        "receptions": 7,
+        "weeks": 11
       }
     },
     "13311": {
@@ -8004,16 +8077,16 @@
       "name": "Chris Bell",
       "position": "WR",
       "team": "MIA",
-      "targetShare": 0.125,
-      "airYardsShare": 0.187,
-      "wopr": 0.318,
-      "racr": 0.428,
+      "targetShare": 0.134,
+      "airYardsShare": 0.202,
+      "wopr": 0.342,
+      "racr": 0.41,
       "components": {
-        "targets": 37,
-        "airYards": 498,
-        "recYards": 213,
-        "receptions": 17,
-        "weeks": 11
+        "targets": 45,
+        "airYards": 608,
+        "recYards": 249,
+        "receptions": 20,
+        "weeks": 12
       }
     },
     "13315": {
@@ -8038,16 +8111,16 @@
       "name": "Ted Hurst III",
       "position": "WR",
       "team": "TB",
-      "targetShare": 0.134,
-      "airYardsShare": 0.256,
-      "wopr": 0.38,
-      "racr": 0.508,
+      "targetShare": 0.143,
+      "airYardsShare": 0.273,
+      "wopr": 0.406,
+      "racr": 0.536,
       "components": {
-        "targets": 41,
-        "airYards": 604,
-        "recYards": 307,
-        "receptions": 21,
-        "weeks": 11
+        "targets": 50,
+        "airYards": 713,
+        "recYards": 382,
+        "receptions": 27,
+        "weeks": 12
       }
     },
     "13319": {
@@ -8055,16 +8128,16 @@
       "name": "Oscar Delp",
       "position": "TE",
       "team": "NO",
-      "targetShare": 0.021,
-      "airYardsShare": 0.005,
-      "wopr": 0.035,
-      "racr": 2.167,
+      "targetShare": 0.022,
+      "airYardsShare": 0.008,
+      "wopr": 0.039,
+      "racr": 1.727,
       "components": {
-        "targets": 6,
-        "airYards": 12,
-        "recYards": 26,
-        "receptions": 5,
-        "weeks": 8
+        "targets": 7,
+        "airYards": 22,
+        "recYards": 38,
+        "receptions": 6,
+        "weeks": 9
       }
     },
     "13320": {
@@ -8072,16 +8145,16 @@
       "name": "Zachariah Branch",
       "position": "WR",
       "team": "ATL",
-      "targetShare": 0.067,
-      "airYardsShare": 0.048,
-      "wopr": 0.134,
-      "racr": 0.857,
+      "targetShare": 0.075,
+      "airYardsShare": 0.051,
+      "wopr": 0.148,
+      "racr": 0.893,
       "components": {
-        "targets": 17,
-        "airYards": 91,
-        "recYards": 78,
-        "receptions": 12,
-        "weeks": 9
+        "targets": 22,
+        "airYards": 112,
+        "recYards": 100,
+        "receptions": 15,
+        "weeks": 10
       }
     },
     "13322": {
@@ -8089,16 +8162,16 @@
       "name": "Sam Roush",
       "position": "TE",
       "team": "CHI",
-      "targetShare": 0.051,
-      "airYardsShare": 0.032,
-      "wopr": 0.099,
-      "racr": 1.432,
+      "targetShare": 0.05,
+      "airYardsShare": 0.037,
+      "wopr": 0.101,
+      "racr": 1.489,
       "components": {
-        "targets": 15,
-        "airYards": 74,
-        "recYards": 106,
-        "receptions": 11,
-        "weeks": 9
+        "targets": 16,
+        "airYards": 90,
+        "recYards": 134,
+        "receptions": 12,
+        "weeks": 10
       }
     },
     "13325": {
@@ -8140,16 +8213,16 @@
       "name": "Kenyon Sadiq",
       "position": "TE",
       "team": "NYJ",
-      "targetShare": 0.112,
+      "targetShare": 0.106,
       "airYardsShare": 0.064,
-      "wopr": 0.213,
-      "racr": 1.592,
+      "wopr": 0.204,
+      "racr": 1.568,
       "components": {
-        "targets": 38,
-        "airYards": 174,
-        "recYards": 277,
-        "receptions": 27,
-        "weeks": 12
+        "targets": 40,
+        "airYards": 192,
+        "recYards": 301,
+        "receptions": 29,
+        "weeks": 13
       }
     },
     "13333": {
@@ -8157,16 +8230,16 @@
       "name": "Deion Burks",
       "position": "WR",
       "team": "IND",
-      "targetShare": 0.051,
-      "airYardsShare": 0.116,
-      "wopr": 0.158,
-      "racr": 0.291,
+      "targetShare": 0.049,
+      "airYardsShare": 0.107,
+      "wopr": 0.148,
+      "racr": 0.325,
       "components": {
-        "targets": 15,
-        "airYards": 265,
-        "recYards": 77,
-        "receptions": 7,
-        "weeks": 10
+        "targets": 16,
+        "airYards": 277,
+        "recYards": 90,
+        "receptions": 8,
+        "weeks": 11
       }
     },
     "13337": {
@@ -8174,16 +8247,16 @@
       "name": "Emmett Johnson",
       "position": "RB",
       "team": "KC",
-      "targetShare": 0.088,
-      "airYardsShare": -0.029,
-      "wopr": 0.112,
+      "targetShare": 0.082,
+      "airYardsShare": -0.026,
+      "wopr": 0.105,
       "racr": null,
       "components": {
         "targets": 34,
         "airYards": -74,
         "recYards": 401,
         "receptions": 31,
-        "weeks": 12
+        "weeks": 13
       }
     },
     "13338": {
@@ -8191,16 +8264,16 @@
       "name": "Kevin Coleman Jr.",
       "position": "WR",
       "team": "MIA",
-      "targetShare": 0.115,
-      "airYardsShare": 0.165,
-      "wopr": 0.288,
-      "racr": 0.23,
+      "targetShare": 0.113,
+      "airYardsShare": 0.17,
+      "wopr": 0.289,
+      "racr": 0.329,
       "components": {
-        "targets": 35,
-        "airYards": 465,
-        "recYards": 107,
-        "receptions": 12,
-        "weeks": 11
+        "targets": 39,
+        "airYards": 538,
+        "recYards": 177,
+        "receptions": 15,
+        "weeks": 12
       }
     },
     "13339": {
@@ -8225,16 +8298,16 @@
       "name": "Jonah Coleman",
       "position": "RB",
       "team": "DEN",
-      "targetShare": 0.123,
-      "airYardsShare": -0.038,
-      "wopr": 0.158,
+      "targetShare": 0.112,
+      "airYardsShare": -0.035,
+      "wopr": 0.144,
       "racr": null,
       "components": {
-        "targets": 30,
-        "airYards": -66,
+        "targets": 31,
+        "airYards": -70,
         "recYards": 195,
-        "receptions": 26,
-        "weeks": 8
+        "receptions": 27,
+        "weeks": 9
       }
     },
     "13346": {
@@ -8242,16 +8315,16 @@
       "name": "Denzel Boston",
       "position": "WR",
       "team": "CLE",
-      "targetShare": 0.188,
-      "airYardsShare": 0.389,
-      "wopr": 0.554,
-      "racr": 0.598,
+      "targetShare": 0.177,
+      "airYardsShare": 0.368,
+      "wopr": 0.523,
+      "racr": 0.612,
       "components": {
-        "targets": 63,
-        "airYards": 906,
-        "recYards": 542,
-        "receptions": 34,
-        "weeks": 11
+        "targets": 65,
+        "airYards": 905,
+        "recYards": 554,
+        "receptions": 36,
+        "weeks": 12
       }
     },
     "13347": {
@@ -8277,15 +8350,15 @@
       "position": "TE",
       "team": "PHI",
       "targetShare": 0.073,
-      "airYardsShare": 0.045,
-      "wopr": 0.141,
-      "racr": 1.842,
+      "airYardsShare": 0.063,
+      "wopr": 0.154,
+      "racr": 1.111,
       "components": {
-        "targets": 9,
-        "airYards": 38,
+        "targets": 11,
+        "airYards": 63,
         "recYards": 70,
         "receptions": 6,
-        "weeks": 4
+        "weeks": 5
       }
     },
     "13380": {
@@ -8310,16 +8383,16 @@
       "name": "Josh Cameron",
       "position": "WR",
       "team": "JAX",
-      "targetShare": 0.098,
+      "targetShare": 0.107,
       "airYardsShare": 0.091,
-      "wopr": 0.211,
-      "racr": 1.037,
+      "wopr": 0.224,
+      "racr": 1.116,
       "components": {
-        "targets": 36,
-        "airYards": 296,
-        "recYards": 307,
-        "receptions": 22,
-        "weeks": 12
+        "targets": 42,
+        "airYards": 319,
+        "recYards": 356,
+        "receptions": 27,
+        "weeks": 13
       }
     },
     "13402": {
@@ -8361,16 +8434,16 @@
       "name": "Kaytron Allen",
       "position": "RB",
       "team": "MIA",
-      "targetShare": 0.017,
-      "airYardsShare": -0.001,
-      "wopr": 0.025,
+      "targetShare": 0.023,
+      "airYardsShare": -0.003,
+      "wopr": 0.032,
       "racr": null,
       "components": {
-        "targets": 3,
-        "airYards": -1,
-        "recYards": 43,
-        "receptions": 3,
-        "weeks": 9
+        "targets": 5,
+        "airYards": -5,
+        "recYards": 53,
+        "receptions": 4,
+        "weeks": 10
       },
       "traded": true,
       "teams": [
@@ -8417,16 +8490,16 @@
       "name": "Cyrus Allen",
       "position": "WR",
       "team": "KC",
-      "targetShare": 0.072,
-      "airYardsShare": 0.154,
-      "wopr": 0.216,
+      "targetShare": 0.074,
+      "airYardsShare": 0.163,
+      "wopr": 0.225,
       "racr": 0.558,
       "components": {
-        "targets": 23,
-        "airYards": 330,
-        "recYards": 184,
-        "receptions": 12,
-        "weeks": 10
+        "targets": 26,
+        "airYards": 398,
+        "recYards": 222,
+        "receptions": 13,
+        "weeks": 11
       }
     },
     "13414": {
@@ -8439,11 +8512,11 @@
       "wopr": 0.041,
       "racr": null,
       "components": {
-        "targets": 10,
-        "airYards": -10,
-        "recYards": 30,
-        "receptions": 7,
-        "weeks": 12
+        "targets": 11,
+        "airYards": -11,
+        "recYards": 36,
+        "receptions": 8,
+        "weeks": 13
       }
     },
     "13418": {
@@ -8477,7 +8550,7 @@
         "airYards": 0,
         "recYards": 0,
         "receptions": 0,
-        "weeks": 4
+        "weeks": 5
       }
     },
     "13420": {
@@ -8570,16 +8643,16 @@
       "name": "Will Kacmarek",
       "position": "TE",
       "team": "MIA",
-      "targetShare": 0.044,
-      "airYardsShare": 0.025,
-      "wopr": 0.084,
-      "racr": 0.813,
+      "targetShare": 0.048,
+      "airYardsShare": 0.02,
+      "wopr": 0.086,
+      "racr": 1.153,
       "components": {
-        "targets": 12,
-        "airYards": 64,
-        "recYards": 52,
-        "receptions": 6,
-        "weeks": 10
+        "targets": 15,
+        "airYards": 59,
+        "recYards": 68,
+        "receptions": 8,
+        "weeks": 11
       }
     },
     "13477": {
@@ -8587,16 +8660,16 @@
       "name": "Colbie Young",
       "position": "WR",
       "team": "CIN",
-      "targetShare": 0.047,
-      "airYardsShare": 0.037,
-      "wopr": 0.096,
-      "racr": 0.725,
+      "targetShare": 0.045,
+      "airYardsShare": 0.033,
+      "wopr": 0.091,
+      "racr": 0.776,
       "components": {
-        "targets": 8,
-        "airYards": 51,
-        "recYards": 37,
-        "receptions": 5,
-        "weeks": 5
+        "targets": 9,
+        "airYards": 49,
+        "recYards": 38,
+        "receptions": 6,
+        "weeks": 6
       }
     },
     "13491": {
@@ -8672,16 +8745,16 @@
       "name": "Carsen Ryan",
       "position": "TE",
       "team": "CLE",
-      "targetShare": null,
-      "airYardsShare": null,
-      "wopr": null,
-      "racr": null,
+      "targetShare": 0.01,
+      "airYardsShare": 0.01,
+      "wopr": 0.022,
+      "racr": 3,
       "components": {
-        "targets": 0,
-        "airYards": 0,
-        "recYards": 0,
-        "receptions": 0,
-        "weeks": 3
+        "targets": 1,
+        "airYards": 6,
+        "recYards": 18,
+        "receptions": 1,
+        "weeks": 4
       }
     },
     "13670": {
@@ -8740,16 +8813,16 @@
       "name": "J. Michael Sturdivant",
       "position": "WR",
       "team": "GB",
-      "targetShare": 0.027,
-      "airYardsShare": 0.037,
-      "wopr": 0.066,
+      "targetShare": 0.024,
+      "airYardsShare": 0.034,
+      "wopr": 0.06,
       "racr": 0.56,
       "components": {
         "targets": 10,
         "airYards": 134,
         "recYards": 75,
         "receptions": 6,
-        "weeks": 11
+        "weeks": 12
       }
     },
     "13825": {
@@ -8825,16 +8898,16 @@
       "name": "DJ Herman",
       "position": "RB",
       "team": "MIA",
-      "targetShare": 0.038,
-      "airYardsShare": 0.031,
-      "wopr": 0.079,
-      "racr": 1.019,
+      "targetShare": 0.036,
+      "airYardsShare": 0.027,
+      "wopr": 0.073,
+      "racr": 0.964,
       "components": {
-        "targets": 7,
-        "airYards": 52,
+        "targets": 8,
+        "airYards": 55,
         "recYards": 53,
         "receptions": 5,
-        "weeks": 6
+        "weeks": 7
       }
     }
   }
