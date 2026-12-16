@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "season": 2026,
-  "generatedAt": "2026-12-09T00:11:30.563Z",
-  "rowCount": 2034,
+  "generatedAt": "2026-12-16T06:40:17.987Z",
+  "rowCount": 2041,
   "players": {
     "19": {
       "team": "CIN",
@@ -115,7 +115,7 @@
     "1233": {
       "team": "DET",
       "position": "LB",
-      "status": "DEV",
+      "status": "ACT",
       "fullName": "Bobby Wagner"
     },
     "1238": {
@@ -127,7 +127,7 @@
     "1264": {
       "team": "KC",
       "position": "K",
-      "status": "ACT",
+      "status": "DEV",
       "fullName": "Justin Tucker"
     },
     "1339": {
@@ -199,7 +199,7 @@
     "1737": {
       "team": "CHI",
       "position": "QB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Case Keenum"
     },
     "1785": {
@@ -277,7 +277,7 @@
     "2197": {
       "team": "SF",
       "position": "WR",
-      "status": "DEV",
+      "status": "ACT",
       "fullName": "Brandin Cooks"
     },
     "2216": {
@@ -325,7 +325,7 @@
     "2327": {
       "team": "LAC",
       "position": "LB",
-      "status": "INA",
+      "status": "CUT",
       "fullName": "Bud Dupree"
     },
     "2330": {
@@ -337,7 +337,7 @@
     "2334": {
       "team": "ARI",
       "position": "WR",
-      "status": "ACT",
+      "status": "DEV",
       "fullName": "Phillip Dorsett"
     },
     "2340": {
@@ -355,7 +355,7 @@
     "2353": {
       "team": "LAC",
       "position": "LB",
-      "status": "ACT",
+      "status": "RES",
       "fullName": "Denzel Perryman"
     },
     "2359": {
@@ -367,7 +367,7 @@
     "2393": {
       "team": "HOU",
       "position": "DL",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Danielle Hunter"
     },
     "2427": {
@@ -385,7 +385,7 @@
     "2468": {
       "team": "MIA",
       "position": "P",
-      "status": "INA",
+      "status": "RES",
       "fullName": "Bradley Pinion"
     },
     "2471": {
@@ -451,7 +451,7 @@
     "3161": {
       "team": "MIN",
       "position": "QB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Carson Wentz"
     },
     "3163": {
@@ -529,7 +529,7 @@
     "3220": {
       "team": "SEA",
       "position": "DL",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Jarran Reed"
     },
     "3233": {
@@ -595,7 +595,7 @@
     "3281": {
       "team": "NYJ",
       "position": "DL",
-      "status": "RES",
+      "status": "ACT",
       "fullName": "David Onyemata"
     },
     "3286": {
@@ -628,6 +628,12 @@
       "status": "ACT",
       "fullName": "DJ Reader"
     },
+    "3357": {
+      "team": "NE",
+      "position": "QB",
+      "status": "DEV",
+      "fullName": "Brandon Allen"
+    },
     "3369": {
       "team": "PIT",
       "position": "LB",
@@ -649,7 +655,7 @@
     "3415": {
       "team": "PHI",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Jonathan Jones"
     },
     "3451": {
@@ -718,6 +724,12 @@
       "status": "RES",
       "fullName": "Deshaun Watson"
     },
+    "4018": {
+      "team": "SEA",
+      "position": "RB",
+      "status": "DEV",
+      "fullName": "Joe Mixon"
+    },
     "4032": {
       "team": "CIN",
       "position": "DL",
@@ -775,7 +787,7 @@
     "4065": {
       "team": "CLE",
       "position": "DL",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Derek Barnett"
     },
     "4066": {
@@ -919,7 +931,7 @@
     "4170": {
       "team": "ATL",
       "position": "DL",
-      "status": "RES",
+      "status": "ACT",
       "fullName": "Samson Ebukam"
     },
     "4174": {
@@ -943,7 +955,7 @@
     "4180": {
       "team": "BAL",
       "position": "DB",
-      "status": "ACT",
+      "status": "DEV",
       "fullName": "Rayshawn Jenkins"
     },
     "4189": {
@@ -985,13 +997,13 @@
     "4224": {
       "team": "DET",
       "position": "DB",
-      "status": "ACT",
+      "status": "RES",
       "fullName": "Chuck Clark"
     },
     "4227": {
       "team": "KC",
       "position": "K",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Harrison Butker"
     },
     "4233": {
@@ -1054,6 +1066,12 @@
       "status": "DEV",
       "fullName": "Josh Tupou"
     },
+    "4390": {
+      "team": "SEA",
+      "position": "P",
+      "status": "DEV",
+      "fullName": "Matt Haack"
+    },
     "4413": {
       "team": "MIN",
       "position": "LB",
@@ -1063,7 +1081,7 @@
     "4415": {
       "team": "LV",
       "position": "DL",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Adam Butler"
     },
     "4427": {
@@ -1087,7 +1105,7 @@
     "4464": {
       "team": "SEA",
       "position": "QB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Nick Mullens"
     },
     "4574": {
@@ -1303,7 +1321,7 @@
     "5022": {
       "team": "PHI",
       "position": "TE",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Dallas Goedert"
     },
     "5025": {
@@ -1339,7 +1357,7 @@
     "5043": {
       "team": "NO",
       "position": "DL",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Nathan Shepherd"
     },
     "5044": {
@@ -1357,7 +1375,7 @@
     "5048": {
       "team": "CHI",
       "position": "DB",
-      "status": "DEV",
+      "status": "ACT",
       "fullName": "Isaac Yiadom"
     },
     "5049": {
@@ -1375,7 +1393,7 @@
     "5054": {
       "team": "NE",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Carlton Davis III"
     },
     "5055": {
@@ -1423,7 +1441,7 @@
     "5086": {
       "team": "DAL",
       "position": "WR",
-      "status": "ACT",
+      "status": "DEV",
       "fullName": "Marquez Valdes-Scantling"
     },
     "5087": {
@@ -1436,7 +1454,7 @@
       "team": "LV",
       "position": "DL",
       "status": "ACT",
-      "fullName": "Foley Fatukasi"
+      "fullName": "Folorunso Fatukasi"
     },
     "5095": {
       "team": "MIA",
@@ -1501,7 +1519,7 @@
     "5222": {
       "team": "CIN",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Jalen Davis"
     },
     "5226": {
@@ -1615,19 +1633,19 @@
     "5466": {
       "team": "TEN",
       "position": "DL",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "John Franklin-Myers"
     },
     "5493": {
       "team": "IND",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Charvarius Ward"
     },
     "5519": {
       "team": "NYG",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Tavierre Thomas"
     },
     "5520": {
@@ -1657,7 +1675,7 @@
     "5615": {
       "team": "JAX",
       "position": "DL",
-      "status": "ACT",
+      "status": "RES",
       "fullName": "Matt Dickerson"
     },
     "5691": {
@@ -1831,7 +1849,7 @@
     "5872": {
       "team": "SF",
       "position": "WR",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Deebo Samuel Sr."
     },
     "5876": {
@@ -1849,7 +1867,7 @@
     "5882": {
       "team": "DEN",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Taylor Rapp"
     },
     "5888": {
@@ -1861,7 +1879,7 @@
     "5892": {
       "team": "HOU",
       "position": "RB",
-      "status": "ACT",
+      "status": "RES",
       "fullName": "David Montgomery"
     },
     "5893": {
@@ -1871,9 +1889,9 @@
       "fullName": "C.J. Gardner-Johnson"
     },
     "5894": {
-      "team": "IND",
+      "team": "CLE",
       "position": "LB",
-      "status": "CUT",
+      "status": "DEV",
       "fullName": "Germaine Pratt"
     },
     "5903": {
@@ -1927,7 +1945,7 @@
     "5938": {
       "team": "DEN",
       "position": "WR",
-      "status": "INA",
+      "status": "DEV",
       "fullName": "Lil'Jordan Humphrey"
     },
     "5944": {
@@ -2036,7 +2054,7 @@
       "team": "CAR",
       "position": "DB",
       "status": "ACT",
-      "fullName": "Mike Jackson"
+      "fullName": "Michael Jackson"
     },
     "6037": {
       "team": "LV",
@@ -2101,7 +2119,7 @@
     "6111": {
       "team": "LAC",
       "position": "QB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Jake Browning"
     },
     "6118": {
@@ -2137,7 +2155,7 @@
     "6129": {
       "team": "IND",
       "position": "DL",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Jerry Tillery"
     },
     "6130": {
@@ -2203,7 +2221,7 @@
     "6185": {
       "team": "TB",
       "position": "QB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Easton Stick"
     },
     "6214": {
@@ -2221,7 +2239,7 @@
     "6217": {
       "team": "MIN",
       "position": "LB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Blake Cashman"
     },
     "6218": {
@@ -2251,7 +2269,7 @@
     "6284": {
       "team": "PHI",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Marcus Epps"
     },
     "6290": {
@@ -2545,13 +2563,13 @@
     "6801": {
       "team": "CIN",
       "position": "WR",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Tee Higgins"
     },
     "6802": {
       "team": "PHI",
       "position": "LB",
-      "status": "INA",
+      "status": "CUT",
       "fullName": "A.J. Epenesa"
     },
     "6803": {
@@ -2567,9 +2585,9 @@
       "fullName": "Jordan Love"
     },
     "6806": {
-      "team": "DEN",
+      "team": "JAX",
       "position": "RB",
-      "status": "CUT",
+      "status": "ACT",
       "fullName": "J.K. Dobbins"
     },
     "6807": {
@@ -2605,13 +2623,13 @@
     "6817": {
       "team": "CLE",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Noah Igbinoghene"
     },
     "6818": {
       "team": "BAL",
       "position": "DL",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Nnamdi Madubuike"
     },
     "6819": {
@@ -2635,7 +2653,7 @@
     "6828": {
       "team": "PHI",
       "position": "RB",
-      "status": "ACT",
+      "status": "DEV",
       "fullName": "AJ Dillon"
     },
     "6829": {
@@ -2675,9 +2693,9 @@
       "fullName": "Albert Okwuegbunam"
     },
     "6847": {
-      "team": "ARI",
+      "team": "BAL",
       "position": "WR",
-      "status": "CUT",
+      "status": "DEV",
       "fullName": "Devin Duvernay"
     },
     "6848": {
@@ -2725,7 +2743,7 @@
     "6864": {
       "team": "SF",
       "position": "DL",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Khalid Kareem"
     },
     "6865": {
@@ -2773,19 +2791,19 @@
     "6887": {
       "team": "LA",
       "position": "DL",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Larrell Murchison"
     },
     "6888": {
       "team": "TB",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Antoine Winfield Jr."
     },
     "6896": {
       "team": "WAS",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Amik Robertson"
     },
     "6900": {
@@ -2869,7 +2887,7 @@
     "6947": {
       "team": "BAL",
       "position": "DB",
-      "status": "ACT",
+      "status": "CUT",
       "fullName": "K'Von Wallace"
     },
     "6948": {
@@ -2899,7 +2917,7 @@
     "6958": {
       "team": "BUF",
       "position": "LB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Michael Danna"
     },
     "6960": {
@@ -2953,7 +2971,7 @@
     "7014": {
       "team": "DET",
       "position": "LB",
-      "status": "ACT",
+      "status": "RES",
       "fullName": "Joe Bachie"
     },
     "7016": {
@@ -2977,13 +2995,13 @@
     "7023": {
       "team": "MIA",
       "position": "LB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Willie Gay Jr."
     },
     "7036": {
       "team": "TEN",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Terrell Burgess"
     },
     "7039": {
@@ -3025,13 +3043,13 @@
     "7058": {
       "team": "BAL",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Jaylinn Hawkins"
     },
     "7066": {
       "team": "TEN",
       "position": "WR",
-      "status": "ACT",
+      "status": "DEV",
       "fullName": "K.J. Osborn"
     },
     "7069": {
@@ -3091,7 +3109,7 @@
     "7133": {
       "team": "MIN",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Isaiah Rodgers"
     },
     "7136": {
@@ -3217,7 +3235,7 @@
     "7496": {
       "team": "IND",
       "position": "WR",
-      "status": "ACT",
+      "status": "DEV",
       "fullName": "Nick Westbrook-Ikhine"
     },
     "7521": {
@@ -3317,9 +3335,9 @@
       "fullName": "Tre' McKitty"
     },
     "7559": {
-      "team": "CAR",
+      "team": "BAL",
       "position": "WR",
-      "status": "TRD",
+      "status": "DEV",
       "fullName": "Ihmir Smith-Marsette"
     },
     "7561": {
@@ -3367,7 +3385,7 @@
     "7583": {
       "team": "DEN",
       "position": "QB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Sam Ehlinger"
     },
     "7585": {
@@ -3601,7 +3619,7 @@
     "7664": {
       "team": "NE",
       "position": "DL",
-      "status": "INA",
+      "status": "CUT",
       "fullName": "Christian Barmore"
     },
     "7666": {
@@ -3631,7 +3649,7 @@
     "7671": {
       "team": "GB",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Benjamin St-Juste"
     },
     "7672": {
@@ -3823,13 +3841,13 @@
     "7730": {
       "team": "ATL",
       "position": "DB",
-      "status": "INA",
+      "status": "DEV",
       "fullName": "Darren Hall"
     },
     "7746": {
       "team": "JAX",
       "position": "WR",
-      "status": "DEV",
+      "status": "ACT",
       "fullName": "Austin Trammell"
     },
     "7750": {
@@ -3883,7 +3901,7 @@
     "7796": {
       "team": "PIT",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Brandin Echols"
     },
     "7799": {
@@ -4039,7 +4057,7 @@
     "7849": {
       "team": "ATL",
       "position": "LB",
-      "status": "ACT",
+      "status": "DEV",
       "fullName": "Charles Snowden"
     },
     "7853": {
@@ -4055,7 +4073,7 @@
       "fullName": "Brandon Smith"
     },
     "7878": {
-      "team": "TEN",
+      "team": "SF",
       "position": "LB",
       "status": "CUT",
       "fullName": "Milo Eifler"
@@ -4189,7 +4207,7 @@
     "8110": {
       "team": "DAL",
       "position": "TE",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Jake Ferguson"
     },
     "8111": {
@@ -4225,7 +4243,7 @@
     "8119": {
       "team": "ATL",
       "position": "WR",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Jahan Dotson"
     },
     "8121": {
@@ -4237,7 +4255,7 @@
     "8122": {
       "team": "ARI",
       "position": "RB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Bam Knight"
     },
     "8123": {
@@ -4333,7 +4351,7 @@
     "8143": {
       "team": "ARI",
       "position": "RB",
-      "status": "ACT",
+      "status": "DEV",
       "fullName": "Jerome Ford"
     },
     "8144": {
@@ -4501,7 +4519,7 @@
     "8205": {
       "team": "DET",
       "position": "RB",
-      "status": "RES",
+      "status": "ACT",
       "fullName": "Isiah Pacheco"
     },
     "8206": {
@@ -4537,7 +4555,7 @@
     "8219": {
       "team": "NYJ",
       "position": "TE",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Jelani Woods"
     },
     "8220": {
@@ -4709,9 +4727,9 @@
       "fullName": "Brian Asamoah II"
     },
     "8285": {
-      "team": "MIN",
+      "team": "SEA",
       "position": "LB",
-      "status": "TRD",
+      "status": "CUT",
       "fullName": "Josh Ross"
     },
     "8286": {
@@ -4834,6 +4852,12 @@
       "status": "RES",
       "fullName": "Micheal Clemons"
     },
+    "8321": {
+      "team": "PHI",
+      "position": "DB",
+      "status": "DEV",
+      "fullName": "Tariq Castro-Fields"
+    },
     "8322": {
       "team": "HOU",
       "position": "LB",
@@ -4879,13 +4903,13 @@
     "8332": {
       "team": "MIA",
       "position": "DL",
-      "status": "ACT",
+      "status": "DEV",
       "fullName": "Matthew Butler"
     },
     "8333": {
       "team": "TEN",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Alontae Taylor"
     },
     "8334": {
@@ -4915,7 +4939,7 @@
     "8342": {
       "team": "PIT",
       "position": "DL",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Esezi Otomewo"
     },
     "8343": {
@@ -4927,13 +4951,13 @@
     "8344": {
       "team": "GB",
       "position": "DL",
-      "status": "RES",
+      "status": "ACT",
       "fullName": "Jonathan Ford"
     },
     "8347": {
       "team": "DEN",
       "position": "DL",
-      "status": "RES",
+      "status": "ACT",
       "fullName": "Eyioma Uwazurike"
     },
     "8348": {
@@ -4945,7 +4969,7 @@
     "8349": {
       "team": "HOU",
       "position": "LB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Jake Hansen"
     },
     "8351": {
@@ -4999,7 +5023,7 @@
     "8365": {
       "team": "CHI",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Kyler Gordon"
     },
     "8367": {
@@ -5119,7 +5143,7 @@
     "8390": {
       "team": "NO",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Martin Emerson"
     },
     "8391": {
@@ -5369,9 +5393,9 @@
       "fullName": "Tristin McCollum"
     },
     "8569": {
-      "team": "GB",
+      "team": "NE",
       "position": "LB",
-      "status": "CUT",
+      "status": "DEV",
       "fullName": "Arron Mosby"
     },
     "8578": {
@@ -5399,9 +5423,9 @@
       "fullName": "Segun Olubi"
     },
     "8654": {
-      "team": "TEN",
+      "team": "SF",
       "position": "DL",
-      "status": "CUT",
+      "status": "DEV",
       "fullName": "Timmy Horne"
     },
     "8659": {
@@ -5461,7 +5485,7 @@
     "8714": {
       "team": "CHI",
       "position": "DB",
-      "status": "ACT",
+      "status": "RES",
       "fullName": "Josh Blackwell"
     },
     "8726": {
@@ -5497,7 +5521,7 @@
     "8746": {
       "team": "NE",
       "position": "DL",
-      "status": "ACT",
+      "status": "DEV",
       "fullName": "Benton Whitley"
     },
     "8752": {
@@ -5611,7 +5635,7 @@
     "8917": {
       "team": "DAL",
       "position": "WR",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "KaVontae Turpin"
     },
     "8921": {
@@ -5641,7 +5665,7 @@
     "9225": {
       "team": "PHI",
       "position": "RB",
-      "status": "RES",
+      "status": "ACT",
       "fullName": "Tank Bigsby"
     },
     "9226": {
@@ -5683,7 +5707,7 @@
     "9480": {
       "team": "JAX",
       "position": "TE",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Brenton Strange"
     },
     "9481": {
@@ -5719,7 +5743,7 @@
     "9487": {
       "team": "JAX",
       "position": "WR",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Parker Washington"
     },
     "9488": {
@@ -5731,7 +5755,7 @@
     "9489": {
       "team": "PHI",
       "position": "WR",
-      "status": "DEV",
+      "status": "CUT",
       "fullName": "Justin Shorter"
     },
     "9490": {
@@ -5785,7 +5809,7 @@
     "9504": {
       "team": "HOU",
       "position": "WR",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Kayshon Boutte"
     },
     "9505": {
@@ -5845,7 +5869,7 @@
     "9757": {
       "team": "DAL",
       "position": "RB",
-      "status": "ACT",
+      "status": "DEV",
       "fullName": "Kendre Miller"
     },
     "9758": {
@@ -5923,7 +5947,7 @@
     "10220": {
       "team": "IND",
       "position": "TE",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Will Mallory"
     },
     "10221": {
@@ -5953,7 +5977,7 @@
     "10225": {
       "team": "DAL",
       "position": "WR",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Jonathan Mingo"
     },
     "10226": {
@@ -5995,7 +6019,7 @@
     "10234": {
       "team": "LAC",
       "position": "WR",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Derius Davis"
     },
     "10235": {
@@ -6013,7 +6037,7 @@
     "10444": {
       "team": "NO",
       "position": "WR",
-      "status": "DEV",
+      "status": "ACT",
       "fullName": "Cedric Tillman"
     },
     "10857": {
@@ -6079,7 +6103,7 @@
     "10877": {
       "team": "GB",
       "position": "DL",
-      "status": "ACT",
+      "status": "DEV",
       "fullName": "Mazi Smith"
     },
     "10878": {
@@ -6155,9 +6179,9 @@
       "fullName": "DJ Turner II"
     },
     "10897": {
-      "team": "CHI",
+      "team": "MIA",
       "position": "DB",
-      "status": "ACT",
+      "status": "DEV",
       "fullName": "Tyrique Stevenson"
     },
     "10898": {
@@ -6199,7 +6223,7 @@
     "10906": {
       "team": "MIA",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Julius Brents"
     },
     "10908": {
@@ -6229,7 +6253,7 @@
     "10914": {
       "team": "LAC",
       "position": "LB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Daiyan Henley"
     },
     "10916": {
@@ -6493,7 +6517,7 @@
     "10978": {
       "team": "LV",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Darrell Luter Jr."
     },
     "10980": {
@@ -6511,7 +6535,7 @@
     "10983": {
       "team": "CIN",
       "position": "QB",
-      "status": "ACT",
+      "status": "DEV",
       "fullName": "Sean Clifford"
     },
     "10984": {
@@ -6535,7 +6559,7 @@
     "10988": {
       "team": "IND",
       "position": "DB",
-      "status": "RES",
+      "status": "CUT",
       "fullName": "Cameron Mitchell"
     },
     "10990": {
@@ -6547,7 +6571,7 @@
     "10991": {
       "team": "PIT",
       "position": "DL",
-      "status": "ACT",
+      "status": "DEV",
       "fullName": "KJ Henry"
     },
     "10992": {
@@ -6583,7 +6607,7 @@
     "10999": {
       "team": "TB",
       "position": "DB",
-      "status": "RES",
+      "status": "DEV",
       "fullName": "Josh Hayes"
     },
     "11000": {
@@ -6611,9 +6635,9 @@
       "fullName": "Ameer Speed"
     },
     "11007": {
-      "team": "NYG",
+      "team": "LA",
       "position": "P",
-      "status": "DEV",
+      "status": "ACT",
       "fullName": "Bryce Baringer"
     },
     "11009": {
@@ -6647,9 +6671,9 @@
       "fullName": "Dee Winters"
     },
     "11018": {
-      "team": "PHI",
+      "team": "NO",
       "position": "DB",
-      "status": "DEV",
+      "status": "ACT",
       "fullName": "Christian Braswell"
     },
     "11019": {
@@ -6667,7 +6691,7 @@
     "11021": {
       "team": "LA",
       "position": "LB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Desjuan Johnson"
     },
     "11022": {
@@ -6727,7 +6751,7 @@
     "11035": {
       "team": "GB",
       "position": "DL",
-      "status": "INA",
+      "status": "CUT",
       "fullName": "Jordon Riley"
     },
     "11036": {
@@ -6769,13 +6793,13 @@
     "11051": {
       "team": "LA",
       "position": "P",
-      "status": "ACT",
+      "status": "RES",
       "fullName": "Ethan Evans"
     },
     "11052": {
       "team": "TEN",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Jaylon Jones"
     },
     "11054": {
@@ -6787,7 +6811,7 @@
     "11056": {
       "team": "MIA",
       "position": "WR",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Jared Wayne"
     },
     "11058": {
@@ -6871,7 +6895,7 @@
     "11145": {
       "team": "NO",
       "position": "K",
-      "status": "CUT",
+      "status": "DEV",
       "fullName": "Tanner Brown"
     },
     "11150": {
@@ -6889,7 +6913,7 @@
     "11160": {
       "team": "DET",
       "position": "DB",
-      "status": "INA",
+      "status": "DEV",
       "fullName": "Nick Whiteside"
     },
     "11168": {
@@ -7075,7 +7099,7 @@
     "11320": {
       "team": "HOU",
       "position": "WR",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Nikko Remigio"
     },
     "11325": {
@@ -7093,7 +7117,7 @@
     "11336": {
       "team": "ARI",
       "position": "LB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Eku Leota"
     },
     "11338": {
@@ -7109,7 +7133,7 @@
       "fullName": "Starling Thomas V"
     },
     "11345": {
-      "team": "MIA",
+      "team": "TEN",
       "position": "DL",
       "status": "DEV",
       "fullName": "Chris Smith"
@@ -7207,7 +7231,7 @@
     "11429": {
       "team": "JAX",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Kaevon Merriweather"
     },
     "11432": {
@@ -7237,13 +7261,13 @@
     "11439": {
       "team": "LAC",
       "position": "RB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Jaleel McLaughlin"
     },
     "11440": {
-      "team": "ARI",
+      "team": "SF",
       "position": "DB",
-      "status": "CUT",
+      "status": "DEV",
       "fullName": "Art Green"
     },
     "11441": {
@@ -7357,7 +7381,7 @@
     "11559": {
       "team": "ATL",
       "position": "QB",
-      "status": "ACT",
+      "status": "RES",
       "fullName": "Michael Penix Jr."
     },
     "11560": {
@@ -7381,7 +7405,7 @@
     "11564": {
       "team": "NE",
       "position": "QB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Drake Maye"
     },
     "11565": {
@@ -7453,13 +7477,13 @@
     "11581": {
       "team": "GB",
       "position": "RB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "MarShawn Lloyd"
     },
     "11582": {
       "team": "PHI",
       "position": "RB",
-      "status": "CUT",
+      "status": "DEV",
       "fullName": "Carson Steele"
     },
     "11583": {
@@ -7519,7 +7543,7 @@
     "11597": {
       "team": "NYG",
       "position": "TE",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Theo Johnson"
     },
     "11599": {
@@ -7531,7 +7555,7 @@
     "11600": {
       "team": "CAR",
       "position": "TE",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Ja'Tavion Sanders"
     },
     "11603": {
@@ -7543,7 +7567,7 @@
     "11604": {
       "team": "LV",
       "position": "TE",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Brock Bowers"
     },
     "11605": {
@@ -7573,7 +7597,7 @@
     "11617": {
       "team": "CLE",
       "position": "WR",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Malachi Corley"
     },
     "11618": {
@@ -7675,7 +7699,7 @@
     "11637": {
       "team": "BUF",
       "position": "WR",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Keon Coleman"
     },
     "11638": {
@@ -7705,7 +7729,7 @@
     "11647": {
       "team": "LAC",
       "position": "RB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Kimani Vidal"
     },
     "11648": {
@@ -7723,7 +7747,7 @@
     "11650": {
       "team": "WAS",
       "position": "WR",
-      "status": "INA",
+      "status": "RES",
       "fullName": "Luke McCaffrey"
     },
     "11651": {
@@ -7735,7 +7759,7 @@
     "11655": {
       "team": "NYG",
       "position": "RB",
-      "status": "RES",
+      "status": "ACT",
       "fullName": "Tyrone Tracy Jr."
     },
     "11656": {
@@ -7861,7 +7885,7 @@
     "11689": {
       "team": "DET",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Ennis Rakestraw Jr."
     },
     "11691": {
@@ -7879,7 +7903,7 @@
     "11693": {
       "team": "ARI",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Max Melton"
     },
     "11695": {
@@ -7951,7 +7975,7 @@
     "11713": {
       "team": "SF",
       "position": "DL",
-      "status": "DEV",
+      "status": "ACT",
       "fullName": "McKinnley Jackson"
     },
     "11714": {
@@ -7993,7 +8017,7 @@
     "11724": {
       "team": "NYJ",
       "position": "LB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Trevin Wallace"
     },
     "11725": {
@@ -8035,7 +8059,7 @@
     "11731": {
       "team": "SF",
       "position": "DB",
-      "status": "ACT",
+      "status": "RES",
       "fullName": "Malik Mustapha"
     },
     "11732": {
@@ -8095,7 +8119,7 @@
     "11747": {
       "team": "NO",
       "position": "LB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Jaylan Ford"
     },
     "11748": {
@@ -8197,7 +8221,7 @@
     "11766": {
       "team": "NYJ",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Jarvis Brownlee Jr."
     },
     "11769": {
@@ -8345,9 +8369,9 @@
       "fullName": "Mekhi Wingo"
     },
     "11805": {
-      "team": "JAX",
+      "team": "ATL",
       "position": "LB",
-      "status": "DEV",
+      "status": "ACT",
       "fullName": "Jamal Hill"
     },
     "11806": {
@@ -8521,7 +8545,7 @@
     "11861": {
       "team": "PIT",
       "position": "LB",
-      "status": "DEV",
+      "status": "ACT",
       "fullName": "Jacoby Windmon"
     },
     "11872": {
@@ -8587,7 +8611,7 @@
     "11931": {
       "team": "BAL",
       "position": "QB",
-      "status": "ACT",
+      "status": "DEV",
       "fullName": "Austin Reed"
     },
     "11934": {
@@ -8687,9 +8711,9 @@
       "fullName": "Ian Wheeler"
     },
     "12037": {
-      "team": "DAL",
+      "team": "NYJ",
       "position": "DB",
-      "status": "CUT",
+      "status": "DEV",
       "fullName": "Reddy Steward"
     },
     "12045": {
@@ -8717,7 +8741,7 @@
       "fullName": "Jarius Monroe"
     },
     "12057": {
-      "team": "CAR",
+      "team": "JAX",
       "position": "LB",
       "status": "DEV",
       "fullName": "Maema Njongmeta"
@@ -8749,7 +8773,7 @@
     "12071": {
       "team": "PHI",
       "position": "DL",
-      "status": "ACT",
+      "status": "DEV",
       "fullName": "Gabe Hall"
     },
     "12076": {
@@ -8821,7 +8845,7 @@
     "12138": {
       "team": "LV",
       "position": "DL",
-      "status": "ACT",
+      "status": "DEV",
       "fullName": "Anthony Goodlow"
     },
     "12140": {
@@ -8881,7 +8905,7 @@
     "12196": {
       "team": "NO",
       "position": "DB",
-      "status": "ACT",
+      "status": "DEV",
       "fullName": "Jayden Price"
     },
     "12210": {
@@ -9079,7 +9103,7 @@
     "12477": {
       "team": "SF",
       "position": "QB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Kurtis Rourke"
     },
     "12478": {
@@ -9103,7 +9127,7 @@
     "12481": {
       "team": "NYG",
       "position": "RB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Cam Skattebo"
     },
     "12482": {
@@ -9151,7 +9175,7 @@
     "12490": {
       "team": "JAX",
       "position": "RB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Bhayshul Tuten"
     },
     "12491": {
@@ -9307,7 +9331,7 @@
     "12517": {
       "team": "CHI",
       "position": "TE",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Colston Loveland"
     },
     "12518": {
@@ -9343,7 +9367,7 @@
     "12523": {
       "team": "CLE",
       "position": "WR",
-      "status": "INA",
+      "status": "DEV",
       "fullName": "Jimmy Horn Jr."
     },
     "12524": {
@@ -9427,7 +9451,7 @@
     "12541": {
       "team": "LV",
       "position": "WR",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Dont'e Thornton Jr."
     },
     "12542": {
@@ -9451,7 +9475,7 @@
     "12545": {
       "team": "NO",
       "position": "QB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Tyler Shough"
     },
     "12547": {
@@ -9559,7 +9583,7 @@
     "12574": {
       "team": "NYG",
       "position": "LB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Abdul Carter"
     },
     "12576": {
@@ -9571,7 +9595,7 @@
     "12578": {
       "team": "CLE",
       "position": "LB",
-      "status": "ACT",
+      "status": "RES",
       "fullName": "Carson Schwesinger"
     },
     "12579": {
@@ -9637,7 +9661,7 @@
     "12593": {
       "team": "PIT",
       "position": "LB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Jack Sawyer"
     },
     "12594": {
@@ -9715,7 +9739,7 @@
     "12612": {
       "team": "BUF",
       "position": "DL",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "T.J. Sanders"
     },
     "12614": {
@@ -9727,7 +9751,7 @@
     "12615": {
       "team": "KC",
       "position": "DL",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Omarr Norman-Lott"
     },
     "12616": {
@@ -9739,7 +9763,7 @@
     "12617": {
       "team": "CIN",
       "position": "LB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Demetrius Knight Jr."
     },
     "12618": {
@@ -9823,7 +9847,7 @@
     "12635": {
       "team": "LV",
       "position": "DL",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Tonka Hemingway"
     },
     "12636": {
@@ -9841,7 +9865,7 @@
     "12638": {
       "team": "NO",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Quincy Riley"
     },
     "12639": {
@@ -9889,19 +9913,19 @@
     "12647": {
       "team": "ATL",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Billy Bowman Jr."
     },
     "12648": {
       "team": "ARI",
       "position": "LB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Cody Simon"
     },
     "12649": {
       "team": "SF",
       "position": "DL",
-      "status": "ACT",
+      "status": "RES",
       "fullName": "C.J. West"
     },
     "12650": {
@@ -10009,7 +10033,7 @@
     "12671": {
       "team": "TB",
       "position": "DL",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Elijah Roberts"
     },
     "12672": {
@@ -10093,7 +10117,7 @@
     "12689": {
       "team": "LV",
       "position": "DL",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "JJ Pegues"
     },
     "12691": {
@@ -10117,13 +10141,13 @@
     "12695": {
       "team": "ATL",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Robert Longerbeam"
     },
     "12696": {
       "team": "BAL",
       "position": "DL",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Aeneas Peebles"
     },
     "12697": {
@@ -10321,13 +10345,13 @@
     "12738": {
       "team": "NYG",
       "position": "RB",
-      "status": "ACT",
+      "status": "DEV",
       "fullName": "Phil Mafah"
     },
     "12739": {
-      "team": "JAX",
+      "team": "NE",
       "position": "DL",
-      "status": "CUT",
+      "status": "DEV",
       "fullName": "Tommy Akingbesote"
     },
     "12743": {
@@ -10345,7 +10369,7 @@
     "12752": {
       "team": "NE",
       "position": "DL",
-      "status": "DEV",
+      "status": "ACT",
       "fullName": "Eric Gregory"
     },
     "12761": {
@@ -10375,7 +10399,7 @@
     "12775": {
       "team": "MIN",
       "position": "QB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Max Brosmer"
     },
     "12781": {
@@ -10415,9 +10439,9 @@
       "fullName": "Jake Briningstool"
     },
     "12826": {
-      "team": "NO",
+      "team": "CLE",
       "position": "RB",
-      "status": "CUT",
+      "status": "DEV",
       "fullName": "Ulysses Bentley IV"
     },
     "12829": {
@@ -10447,8 +10471,14 @@
     "12844": {
       "team": "WAS",
       "position": "DL",
-      "status": "CUT",
+      "status": "DEV",
       "fullName": "Ricky Barber"
+    },
+    "12848": {
+      "team": "HOU",
+      "position": "WR",
+      "status": "DEV",
+      "fullName": "Josh Kelly"
     },
     "12853": {
       "team": "DAL",
@@ -10465,7 +10495,7 @@
     "12860": {
       "team": "LAC",
       "position": "WR",
-      "status": "ACT",
+      "status": "CUT",
       "fullName": "Theo Wease Jr."
     },
     "12863": {
@@ -10543,7 +10573,7 @@
     "12928": {
       "team": "LAC",
       "position": "RB",
-      "status": "ACT",
+      "status": "DEV",
       "fullName": "Amar Johnson"
     },
     "12935": {
@@ -10699,7 +10729,7 @@
     "13075": {
       "team": "MIN",
       "position": "WR",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Myles Price"
     },
     "13079": {
@@ -10849,7 +10879,7 @@
     "13268": {
       "team": "BAL",
       "position": "WR",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Elijah Sarratt"
     },
     "13269": {
@@ -10861,7 +10891,7 @@
     "13272": {
       "team": "ARI",
       "position": "QB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Carson Beck"
     },
     "13273": {
@@ -10879,19 +10909,19 @@
     "13275": {
       "team": "LA",
       "position": "QB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Ty Simpson"
     },
     "13276": {
       "team": "NYJ",
       "position": "WR",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Omar Cooper Jr."
     },
     "13277": {
       "team": "NO",
       "position": "RB",
-      "status": "ACT",
+      "status": "RES",
       "fullName": "CJ Donaldson"
     },
     "13278": {
@@ -10927,7 +10957,7 @@
     "13286": {
       "team": "SEA",
       "position": "RB",
-      "status": "INA",
+      "status": "RES",
       "fullName": "Jadarian Price"
     },
     "13287": {
@@ -10945,7 +10975,7 @@
     "13289": {
       "team": "PIT",
       "position": "QB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Drew Allar"
     },
     "13293": {
@@ -10993,13 +11023,13 @@
     "13301": {
       "team": "WAS",
       "position": "WR",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Antonio Williams"
     },
     "13302": {
       "team": "BAL",
       "position": "RB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Adam Randall"
     },
     "13303": {
@@ -11017,7 +11047,7 @@
     "13306": {
       "team": "CLE",
       "position": "QB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Taylen Green"
     },
     "13307": {
@@ -11125,7 +11155,7 @@
     "13335": {
       "team": "PHI",
       "position": "QB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Cole Payton"
     },
     "13336": {
@@ -11149,7 +11179,7 @@
     "13339": {
       "team": "IND",
       "position": "RB",
-      "status": "ACT",
+      "status": "DEV",
       "fullName": "Davon Booth"
     },
     "13342": {
@@ -11245,7 +11275,7 @@
     "13381": {
       "team": "DAL",
       "position": "LB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Jaishawn Barham"
     },
     "13388": {
@@ -11275,7 +11305,7 @@
     "13400": {
       "team": "MIA",
       "position": "TE",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Justin Joly"
     },
     "13401": {
@@ -11299,7 +11329,7 @@
     "13404": {
       "team": "KC",
       "position": "QB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Garrett Nussmeier"
     },
     "13405": {
@@ -11353,7 +11383,7 @@
     "13415": {
       "team": "CAR",
       "position": "QB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Haynes King"
     },
     "13416": {
@@ -11371,7 +11401,7 @@
     "13418": {
       "team": "WAS",
       "position": "RB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Robert Henry Jr."
     },
     "13419": {
@@ -11401,13 +11431,13 @@
     "13423": {
       "team": "PIT",
       "position": "RB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Eli Heidenreich"
     },
     "13424": {
       "team": "IND",
       "position": "RB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Seth McGowan"
     },
     "13425": {
@@ -11419,13 +11449,13 @@
     "13428": {
       "team": "ARI",
       "position": "QB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Joey Aguilar"
     },
     "13429": {
       "team": "MIA",
       "position": "TE",
-      "status": "ACT",
+      "status": "RES",
       "fullName": "Seydou Traore"
     },
     "13432": {
@@ -11485,7 +11515,7 @@
     "13458": {
       "team": "DET",
       "position": "LB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Derrick Moore"
     },
     "13460": {
@@ -11533,7 +11563,7 @@
     "13476": {
       "team": "JAX",
       "position": "DL",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Albert Regis"
     },
     "13477": {
@@ -11545,7 +11575,7 @@
     "13478": {
       "team": "SF",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Ephesians Prysock"
     },
     "13479": {
@@ -11605,7 +11635,7 @@
     "13491": {
       "team": "PIT",
       "position": "WR",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Kaden Wetjen"
     },
     "13492": {
@@ -11629,7 +11659,7 @@
     "13496": {
       "team": "DAL",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Devin Moore"
     },
     "13500": {
@@ -11671,7 +11701,7 @@
     "13512": {
       "team": "CHI",
       "position": "LB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Keyshaun Elliott"
     },
     "13513": {
@@ -11683,7 +11713,7 @@
     "13514": {
       "team": "BAL",
       "position": "DB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Chandler Rivers"
     },
     "13518": {
@@ -11695,7 +11725,7 @@
     "13519": {
       "team": "TB",
       "position": "DL",
-      "status": "INA",
+      "status": "CUT",
       "fullName": "DeMonte Capehart"
     },
     "13520": {
@@ -11707,7 +11737,7 @@
     "13524": {
       "team": "CLE",
       "position": "LB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Justin Jefferson"
     },
     "13527": {
@@ -11779,13 +11809,13 @@
     "13556": {
       "team": "NO",
       "position": "DB",
-      "status": "ACT",
+      "status": "DEV",
       "fullName": "TJ Hall"
     },
     "13557": {
       "team": "WAS",
       "position": "QB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Athan Kaliakmanis"
     },
     "13558": {
@@ -11803,7 +11833,7 @@
     "13563": {
       "team": "SEA",
       "position": "DL",
-      "status": "DEV",
+      "status": "ACT",
       "fullName": "Deven Eastern"
     },
     "13565": {
@@ -11815,7 +11845,7 @@
     "13566": {
       "team": "MIA",
       "position": "DL",
-      "status": "DEV",
+      "status": "ACT",
       "fullName": "Max Llewellyn"
     },
     "13569": {
@@ -11827,7 +11857,7 @@
     "13571": {
       "team": "LV",
       "position": "DL",
-      "status": "ACT",
+      "status": "DEV",
       "fullName": "Brandon Cleveland"
     },
     "13572": {
@@ -11851,7 +11881,7 @@
     "13577": {
       "team": "DEN",
       "position": "TE",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Dallen Bentley"
     },
     "13579": {
@@ -11983,7 +12013,7 @@
     "13706": {
       "team": "CAR",
       "position": "DL",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Aaron Hall"
     },
     "13708": {
@@ -12103,7 +12133,7 @@
     "13856": {
       "team": "LA",
       "position": "LB",
-      "status": "INA",
+      "status": "ACT",
       "fullName": "Darryl Peterson III"
     },
     "13860": {
@@ -12154,6 +12184,12 @@
       "status": "DEV",
       "fullName": "Damon Bankston"
     },
+    "13963": {
+      "team": "WAS",
+      "position": "WR",
+      "status": "DEV",
+      "fullName": "Nick DeGennaro"
+    },
     "13964": {
       "team": "NE",
       "position": "RB",
@@ -12163,8 +12199,14 @@
     "13965": {
       "team": "IND",
       "position": "DB",
-      "status": "CUT",
+      "status": "DEV",
       "fullName": "Kenneth Harris"
+    },
+    "13970": {
+      "team": "ARI",
+      "position": "LB",
+      "status": "ACT",
+      "fullName": "Riley Wilson III"
     },
     "13971": {
       "team": "TB",
