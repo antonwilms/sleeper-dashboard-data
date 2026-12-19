@@ -1567,9 +1567,9 @@
     },
     "nflverse/advstats/2026.json": {
       "schemaVersion": 1,
-      "recordCount": 520,
+      "recordCount": 522,
       "inProgress": false,
-      "lastModified": "2026-12-16T04:52:04.554Z"
+      "lastModified": "2026-12-19T17:55:13.567Z"
     },
     "nfl/players-state/2026-09-19.json": {
       "schemaVersion": 1,
@@ -2077,9 +2077,9 @@
     },
     "nflverse/gamelogs/2026.json": {
       "schemaVersion": 1,
-      "recordCount": 4693,
+      "recordCount": 4717,
       "inProgress": false,
-      "lastModified": "2026-12-16T04:52:04.756Z"
+      "lastModified": "2026-12-19T17:55:13.779Z"
     },
     "snapshots/2026-11-11.json": {
       "schemaVersion": 3,
@@ -2349,5 +2349,5 @@
   "schemaVersion": 1,
   "repo": "sleeper-dashboard-data",
   "description": "Longitudinal data store for Sleeper Dashboard",
-  "generatedAt": "2026-12-19T12:34:51.285Z"
+  "generatedAt": "2026-12-19T17:55:13.779Z"
 }
