@@ -1639,9 +1639,9 @@
     },
     "nflverse/teamcontext/2026.json": {
       "schemaVersion": 1,
-      "recordCount": 412,
+      "recordCount": 422,
       "inProgress": false,
-      "lastModified": "2026-12-14T04:40:13.294Z"
+      "lastModified": "2026-12-20T17:59:18.076Z"
     },
     "snapshots/2026-09-27.json": {
       "schemaVersion": 3,
@@ -2361,5 +2361,5 @@
   "schemaVersion": 1,
   "repo": "sleeper-dashboard-data",
   "description": "Longitudinal data store for Sleeper Dashboard",
-  "generatedAt": "2026-12-20T12:40:44.143Z"
+  "generatedAt": "2026-12-20T17:59:18.076Z"
 }
