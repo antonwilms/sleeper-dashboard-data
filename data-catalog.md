@@ -79,7 +79,7 @@ _Reconciled against manifest.json by `test/manifest.test.mjs` on every `npm test
 - **Source + provenance:** app-side export (`src/utils/projectionSnapshot.js` writer) — either `daily-snapshot.yml`'s headless Playwright run of the app code, or a human's manual browser export (`bin/import-snapshot.mjs`) as fallback, imported verbatim either way
 - **Grain:** player, dated
 - **Join id(s):** sleeper_id
-- **Coverage:** 2026-05-19 → present
+- **Coverage:** 2026-05-19 → present. **Gap:** five Monday snapshots are missing — 2026-11-09, 11-16, 11-23, 11-30, 12-07. Cause: GitHub's scheduler started the 16:29 UTC `daily-snapshot.yml` run late, past midnight UTC, so the run stamped the next date. Not backfillable (a snapshot records what the app projected at capture time)
 - **schemaVersion:** 3 (D1a — envelope: `targetSeason`, `currentSeason`, `scoringSettings`, `inputStatus`; additive `projectionModelFrom` since D-50, the app's `PRIOR_MODEL_FROM` at capture, absent on earlier captures, no bump; additive per-player `dynasty` (final dynasty score at capture), no bump). The D1b commit gate (`lib/snapshot-capture.mjs`) rejects anything below schemaVersion 3 outright — a v2 snapshot has no `inputStatus` to gate on
 - **Sparsity gate:** the D1b commit gate — rejects (does not commit) when `inputStatus.college.loaded`/`inputStatus.nflDraft.loaded`/`inputStatus.ktc.loaded` is not `true`, when `inputStatus.ktc.count`/`inputStatus.depthChart.count`/player count fall below their observed-run floors, or when `inputStatus.nflDraft.detail.years` omits `targetSeason` (skipped Jan–Apr, the pre-draft window). Manual imports via `bin/import-snapshot.mjs` are **not** gated this way — registration there validates shape only, same as before
 - **Null semantics:** `projection` field is verbatim app output; no null-handling policy at this layer
@@ -230,9 +230,9 @@ _Reconciled against manifest.json by `test/manifest.test.mjs` on every `npm test
 - **Join id(s):** team abbr (schedule-domain, current 32 codes only — ESPN era needs no historical era remap); `gsisId`/`espnId` verbatim per OL entry, no sleeper_id re-key (OL are largely absent from the DynastyProcess crosswalk)
 - **Coverage:** 2025 → present (`MIN_OLINE_SEASON`); pre-2025 exists upstream in the legacy schema, unparsed, reconstructable later
 - **schemaVersion:** 1
-- **Sparsity gate:** `MIN_OLINE_ROWS = 160` (internal — not a cross-repo contract; no app counterpart)
+- **Sparsity gate:** `MIN_OLINE_ROWS = 160` (internal — not a cross-repo contract; the app has no floor)
 - **Null semantics:** absent week = no chart published that week (honest-null, never fabricated); `gsisId`/`espnId` null when upstream empty; placeholder ids (e.g. `"WIL597533"`) kept verbatim, format not validated
-- **Consumption:** capture-only — no app, projection, grading, or backtest path reads this family
+- **Consumption:** the app's team depth view (`/teams/:abbr?view=depth`) reads the latest `states[]` entry per team via `src/api/nflOline.js`; CR-35 pins the `teams[abbr].states[].{dt, date, ol[].{slot, rank, name, gsisId, espnId}}` shape (D-91). No projection, grading, or backtest path reads this family
 - **Keep-rationale:** forward-capture insurance for OL composition/depth signal; Sleeper cannot express OL slots (0 of 510 OL records carry a depth-chart slot), so this is the only mechanical source for this signal
 
 ## nflverse snap counts (PFR-sourced offensive snap shares)
