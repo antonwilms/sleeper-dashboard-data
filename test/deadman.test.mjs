@@ -1,7 +1,7 @@
 /**
  * test/deadman.test.mjs — Unit tests for the cron dead-man detector
  * (extractCrons / listScheduledWorkflows / cronCadence / evaluateWorkflow /
- * runDeadman / fileCaptureIssues). No network — fetchImpl / now are injected.
+ * runDeadman / fileCaptureIssues / missingSnapshotDates / fileSnapshotGapIssues). No network — fetchImpl / now are injected.
  *
  * Run with: node --test  (or npm test)
  */
@@ -20,6 +20,9 @@ import {
   runDeadman,
   fileCaptureIssues,
   captureIssueTitle,
+  missingSnapshotDates,
+  fileSnapshotGapIssues,
+  snapshotGapIssueTitle,
   CAPTURE_ONLY_WORKFLOWS,
   SELF_WORKFLOW_FILE,
 } from '../scripts/check-crons.mjs';
@@ -350,4 +353,90 @@ test('fileCaptureIssues: a refused POST throws (a broken alarm is loud)', async 
     () => fileCaptureIssues({ failures: [ktcFailure], repoFullName: 'o/r', token: 't', fetchImpl }),
     /HTTP 403/
   );
+});
+
+// ─── Missed snapshot dates ──────────────────────────────────────────────────
+
+/** A manifest.files fixture with a snapshot on every date from..to except `gaps`. */
+function snapshotFiles(from, to, gaps = []) {
+  const files = { 'nfl/season-totals/2025.json': {} };
+  for (let t = Date.parse(from); t <= Date.parse(to); t += 86400000) {
+    const date = new Date(t).toISOString().slice(0, 10);
+    if (!gaps.includes(date)) files[`snapshots/${date}.json`] = {};
+  }
+  return files;
+}
+
+test('MS-1: a gap older than the newest checked date is reported', () => {
+  const files = snapshotFiles('2026-11-20', '2026-12-09', ['2026-12-07']);
+  assert.deepEqual(missingSnapshotDates({ files, now: new Date('2026-12-10T05:19Z') }), ['2026-12-07']);
+});
+
+test('MS-2: the day that just ended is judged only after an hour', () => {
+  const files = snapshotFiles('2026-11-20', '2026-12-06');
+  assert.deepEqual(missingSnapshotDates({ files, now: new Date('2026-12-08T00:30Z') }), []);
+  assert.deepEqual(missingSnapshotDates({ files, now: new Date('2026-12-08T01:00Z') }), ['2026-12-07']);
+});
+
+test('MS-3: seven dates are checked and an older gap is ignored', () => {
+  const now = new Date('2026-12-10T05:19Z'); // newest checked: 12-09, oldest: 12-03
+  const empty = { 'snapshots/2026-01-01.json': {} };
+  assert.equal(missingSnapshotDates({ files: empty, now }).length, 7);
+  const files = snapshotFiles('2026-11-20', '2026-12-09', ['2026-12-02']);
+  assert.deepEqual(missingSnapshotDates({ files, now }), []);
+});
+
+test('MS-4: a broken manifest throws instead of reporting gaps', () => {
+  const now = new Date('2026-12-10T05:19Z');
+  assert.throws(() => missingSnapshotDates({ files: null, now }), /not an object/);
+  assert.throws(() => missingSnapshotDates({ files: { 'ktc/x.json': {} }, now }), /no snapshots/);
+});
+
+/** An issues API that honours `state`; `existing` is a list of { title, state }. */
+function gapFetch({ existing = [], postOk = true } = {}) {
+  const calls = [];
+  const fetchImpl = async (url, init = {}) => {
+    const method = init.method ?? 'GET';
+    calls.push({ url, method, body: init.body ? JSON.parse(init.body) : null });
+    if (method === 'GET') {
+      const state = new URL(url).searchParams.get('state');
+      return { ok: true, status: 200, json: async () => existing.filter((i) => state === 'all' || i.state === state) };
+    }
+    return { ok: postOk, status: postOk ? 201 : 403, json: async () => ({}) };
+  };
+  return { calls, fetchImpl };
+}
+
+test('MS-5: one issue per new date; a date with a closed issue is not reopened', async () => {
+  const { calls, fetchImpl } = gapFetch({
+    existing: [{ title: snapshotGapIssueTitle('2026-12-07'), state: 'closed' }],
+  });
+  const r = await fileSnapshotGapIssues({
+    missing: ['2026-12-07', '2026-12-08'], repoFullName: 'o/r', token: 't', fetchImpl,
+  });
+  assert.deepEqual(r, { opened: ['2026-12-08'], alreadyFiled: ['2026-12-07'] });
+  assert.match(calls[0].url, /[?&]state=all(&|$)/);
+  const posts = calls.filter((c) => c.method === 'POST');
+  assert.equal(posts.length, 1);
+  assert.equal(posts[0].body.title, snapshotGapIssueTitle('2026-12-08'));
+  assert.match(posts[0].body.body, /snapshots\/2026-12-08\.json/);
+});
+
+test('MS-6: no gap makes no API call; a refused POST rejects with the status', async () => {
+  const quiet = gapFetch();
+  const r = await fileSnapshotGapIssues({ missing: [], repoFullName: 'o/r', token: 't', fetchImpl: quiet.fetchImpl });
+  assert.deepEqual(r, { opened: [], alreadyFiled: [] });
+  assert.equal(quiet.calls.length, 0);
+
+  const { fetchImpl } = gapFetch({ postOk: false });
+  await assert.rejects(
+    () => fileSnapshotGapIssues({ missing: ['2026-12-07'], repoFullName: 'o/r', token: 't', fetchImpl }),
+    /HTTP 403/
+  );
+});
+
+test('MS-7: cron-deadman.yml checks out manifest.json', () => {
+  const yaml = fs.readFileSync(new URL('../.github/workflows/cron-deadman.yml', import.meta.url), 'utf8');
+  const block = /sparse-checkout: \|\n((?: {12}.*\n)+)/.exec(yaml)[1];
+  assert.ok(block.split('\n').map((l) => l.trim()).includes('manifest.json'));
 });

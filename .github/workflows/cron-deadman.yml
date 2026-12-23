@@ -13,7 +13,7 @@ on:
 permissions:
   contents: read
   actions: read
-  issues: write   # fileCaptureIssues: a missed capture-only run (weekly-ktc) opens an issue
+  issues: write   # opens an issue for a missed capture-only run (weekly-ktc) or a missing snapshot date
 
 jobs:
   deadman:
@@ -27,13 +27,15 @@ jobs:
           # way it auto-includes loose files at each listed directory's own level; omitting it
           # here would make listDir('.github/workflows') return [], so the detector would find
           # zero scheduled workflows and report zero failures — a silent false all-clear, not a
-          # loud failure. No data file, no manifest.json needed otherwise (ci-consolidation.md §2.3).
+          # loud failure. manifest.json is read for the snapshot date check; no data file is needed
+          # otherwise (ci-consolidation.md §2.3).
           sparse-checkout: |
             lib
             scripts
             bin
             package.json
             package-lock.json
+            manifest.json
             .github
           sparse-checkout-cone-mode: true
       - uses: actions/setup-node@v4

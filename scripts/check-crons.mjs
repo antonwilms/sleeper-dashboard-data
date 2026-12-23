@@ -6,8 +6,12 @@
  * Actions API for run evidence. There is no second registry to forget to
  * update — a new scheduled workflow is covered the moment it lands on main.
  *
- * Monitoring only: writes no data file, touches no manifest, serves nothing. Its one
- * side effect is fileCaptureIssues — a GitHub issue when a capture-only workflow misses.
+ * It also checks that each recent day has a projection snapshot (missingSnapshotDates),
+ * because a run can be recent and green and still have stamped the next day.
+ *
+ * Monitoring only: writes no data file; reads manifest.json only; serves nothing. Its side
+ * effects are GitHub issues: fileCaptureIssues when a capture-only workflow misses, and
+ * fileSnapshotGapIssues when a snapshot date is missing.
  */
 
 import fs from 'fs';
@@ -253,6 +257,34 @@ export async function runDeadman({ repoFullName, token, now = new Date(), fetchI
   return { results, failures };
 }
 
+function githubHeaders(token) {
+  return {
+    Authorization: `Bearer ${token}`,
+    Accept: 'application/vnd.github+json',
+  };
+}
+
+/** Titles of the newest 100 issues in `state`. Throws on a non-OK response. */
+async function listIssueTitles({ repoFullName, state, headers, fetchImpl }) {
+  const res = await fetchImpl(
+    `https://api.github.com/repos/${repoFullName}/issues?state=${state}&per_page=100`,
+    { headers }
+  );
+  if (!res.ok) throw new Error(`Listing ${state} issues failed: HTTP ${res.status}`);
+  return new Set((await res.json()).map((i) => i.title));
+}
+
+/** Opens one issue and annotates the run. Throws on a non-OK response. */
+async function openIssue({ repoFullName, title, body, headers, fetchImpl }) {
+  const res = await fetchImpl(`https://api.github.com/repos/${repoFullName}/issues`, {
+    method: 'POST',
+    headers: { ...headers, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ title, body }),
+  });
+  if (!res.ok) throw new Error(`Opening issue "${title}" failed: HTTP ${res.status}`);
+  console.log(`::error::Opened issue "${title}"`);
+}
+
 /**
  * Opens one GitHub issue per capture-only workflow in `failures`, titled
  * captureIssueTitle(file). Skips a workflow that already has an open issue with that
@@ -270,16 +302,8 @@ export async function fileCaptureIssues({ failures, repoFullName, token, fetchIm
   const alreadyOpen = [];
   if (captureFailures.length === 0) return { opened, alreadyOpen };
 
-  const headers = {
-    Authorization: `Bearer ${token}`,
-    Accept: 'application/vnd.github+json',
-  };
-  const listRes = await fetchImpl(
-    `https://api.github.com/repos/${repoFullName}/issues?state=open&per_page=100`,
-    { headers }
-  );
-  if (!listRes.ok) throw new Error(`Listing open issues failed: HTTP ${listRes.status}`);
-  const openTitles = new Set((await listRes.json()).map((i) => i.title));
+  const headers = githubHeaders(token);
+  const openTitles = await listIssueTitles({ repoFullName, state: 'open', headers, fetchImpl });
 
   for (const f of captureFailures) {
     const title = captureIssueTitle(f.file);
@@ -299,14 +323,83 @@ export async function fileCaptureIssues({ failures, repoFullName, token, fetchIm
       'retry run already captured this week, then close this issue. The detector will not open another',
       'while this one is open.',
     ].join('\n');
-    const res = await fetchImpl(`https://api.github.com/repos/${repoFullName}/issues`, {
-      method: 'POST',
-      headers: { ...headers, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ title, body }),
-    });
-    if (!res.ok) throw new Error(`Opening issue "${title}" failed: HTTP ${res.status}`);
+    await openIssue({ repoFullName, title, body, headers, fetchImpl });
     opened.push(f.file);
-    console.log(`::error::Opened issue "${title}"`);
   }
   return { opened, alreadyOpen };
+}
+
+// ─── Missed snapshot dates ──────────────────────────────────────────────────
+
+export const SNAPSHOT_GAP_LOOKBACK_DAYS = 7;
+
+const SNAPSHOT_KEY_RE = /^snapshots\/\d{4}-\d{2}-\d{2}\.json$/;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export const snapshotGapIssueTitle = (date) => `Snapshot missed: ${date}`;
+
+/**
+ * UTC dates in the look-back with no `snapshots/<date>.json` in the manifest, ascending.
+ * A day is judged only once it has been over for an hour (newest date checked: now − 25 h),
+ * so a capture committing just after midnight is no false alarm. Pure — `now` injected.
+ *
+ * @param {object} opts
+ * @param {object} opts.files            manifest.files
+ * @param {Date} opts.now
+ * @param {number} [opts.lookbackDays]
+ * @returns {string[]}
+ * @throws if `files` is not a plain object or holds no snapshot key — a broken manifest must
+ *   not become a week of false gaps.
+ */
+export function missingSnapshotDates({ files, now, lookbackDays = SNAPSHOT_GAP_LOOKBACK_DAYS }) {
+  if (!files || typeof files !== 'object' || Array.isArray(files)) {
+    throw new Error('manifest.files is not an object');
+  }
+  if (!Object.keys(files).some((k) => SNAPSHOT_KEY_RE.test(k))) {
+    throw new Error('manifest.files holds no snapshots/<date>.json entry');
+  }
+  const newest = now.getTime() - 25 * 60 * 60 * 1000;
+  const missing = [];
+  for (let back = lookbackDays - 1; back >= 0; back--) {
+    const date = new Date(newest - back * DAY_MS).toISOString().slice(0, 10);
+    if (!Object.hasOwn(files, `snapshots/${date}.json`)) missing.push(date);
+  }
+  return missing;
+}
+
+/**
+ * Opens one GitHub issue per missing snapshot date, once ever: closed issues count too, as a
+ * date stays in the look-back for days after someone has closed its issue.
+ *   GET  /repos/{repo}/issues?state=all&per_page=100   (newest first)
+ *   POST /repos/{repo}/issues                          (needs `issues: write`)
+ * Makes no API call when `missing` is empty. Throws on a non-OK response.
+ *
+ * @returns {Promise<{ opened: string[], alreadyFiled: string[] }>}
+ */
+export async function fileSnapshotGapIssues({ missing, repoFullName, token, fetchImpl = fetch }) {
+  const opened = [];
+  const alreadyFiled = [];
+  if (missing.length === 0) return { opened, alreadyFiled };
+
+  const headers = githubHeaders(token);
+  const titles = await listIssueTitles({ repoFullName, state: 'all', headers, fetchImpl });
+
+  for (const date of missing) {
+    const title = snapshotGapIssueTitle(date);
+    if (titles.has(title)) {
+      alreadyFiled.push(date);
+      continue;
+    }
+    const body = [
+      `\`${date}\` has no \`snapshots/${date}.json\`.`,
+      '',
+      'It cannot be recaptured: a snapshot records what the app projected that day. A browser that had',
+      'the app open that day may still hold it, see `snapshot-workflow.md`.',
+      '',
+      "Check that day's `daily-snapshot.yml` runs, then close this issue.",
+    ].join('\n');
+    await openIssue({ repoFullName, title, body, headers, fetchImpl });
+    opened.push(date);
+  }
+  return { opened, alreadyFiled };
 }
