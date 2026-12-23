@@ -106,3 +106,34 @@ Copied definitions: none. Cross-repo: no index site changes, CR-22 unaffected.
 ## Fix pass 1
 Flag 3 (skip step logic untested). In test/daily-snapshot-workflow.test.mjs add DS-4: extract the `run:` script of the `id: today` step from .github/workflows/daily-snapshot.yml, dedent it, and execute it with `bash -e` in a temp directory, with GITHUB_OUTPUT pointing at a temp file and a stub `date` first on PATH that prints 2026-12-28 only when called with exactly `-u +%F` and exits 1 otherwise. Assert: with snapshots/2026-12-28.json present the output file holds exactly `captured=true`; with only snapshots/2026-12-27.json present it holds exactly `captured=false`. Fails if the condition is inverted or the path is wrong, which would skip every capture with a green run. Red steps: invert the condition; separately change the path to `snapshot/`. Clean up the temp directory. Touch no other file.
 Flag 4 accepted: bin/deadman.mjs wiring is glue over tested functions. Flags 1 and 2: environment only.
+
+## Verification
+
+Verification — snapshot-schedule (sleeper-dashboard-data)
+Task file: .claude/tasks/snapshot-schedule.md
+Unpushed commits: ff132d8 Task: daily snapshot schedule and missed-date check, 6ea7062 Daily snapshot: three daily slots, skip once captured, queued retries, a2e53aa Dead-man detector: open an issue for a missing snapshot date, 60d802a Docs: three daily snapshot slots and the missed-date check, 0e6219b Test: run the daily-snapshot skip check (DS-4, fix pass 1)
+Rebased onto origin/main: 7626452 at 2026-12-23 22:36 UTC — 2 commits taken in (data repo: capture commits)
+What changed for the product: The daily projection snapshot now runs at 06:47, 11:47 and 16:47 UTC instead of once at 16:29, so a late GitHub start no longer leaves a date empty. A date that still has no snapshot opens a GitHub issue.
+Review: depth light; rounds 2; flags: plan 3 (all fixed in the plan); implementation 4 — skip-step logic untested: fixed (fix pass 1); deadman.mjs wiring untested: accepted; npm test red without the sibling repo: environmental; smoke stops at cfbd without a key: environmental
+Fix-pass re-review: no fidelity or scope flags; it repeated only the two environmental flags
+Checks: npm test 2161 pass, 0 fail, 1 skipped (temporary sibling symlink) · lint none in this repo · build none in this repo; smoke 16 of 17 sub-commands pass, cfbd not run (needs CFBD_API_KEY; this slice touches no CFBD code)
+Tests new/changed:
+  DS-1 three daily slots, first by 08:00 UTC — red shown: yes
+  DS-2 skip check placement and guards — red shown: yes
+  DS-3 queued runs, branch-tip checkout — red shown: yes
+  DS-4 skip check script, file present and absent — red shown: yes
+  MS-1 older gap reported — red shown: yes
+  MS-2 one-hour grace after the day ends — red shown: yes
+  MS-3 seven-day look-back — red shown: yes
+  MS-4 broken manifest throws — red shown: yes (two mutations, one per guard)
+  MS-5 closed issue not reopened — red shown: yes
+  MS-6 no API call without a gap; refused POST rejects — red shown: yes
+  MS-7 detector checks out manifest.json — red shown: yes
+Deviations from the task file: none in behaviour; the docs commit was amended once before any push to rewrap a comment line
+Touches scoring / snapshot / cross-repo index: snapshot: capture timing and monitoring only, no shape change; no index site changed; CR-22 and CR-26 read, unaffected
+Backlog lines added: none
+What to check in the app (visual changes only):
+  - none, no visual change
+Open items: confirm snapshots/2026-12-28.json exists on 2026-12-29; optional recovery of the five Mondays from Anton's browser
+
+Signed off by Anton 2026-12-23
