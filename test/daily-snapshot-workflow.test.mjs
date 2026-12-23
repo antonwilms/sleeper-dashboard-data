@@ -9,6 +9,9 @@
 import { test } from 'node:test';
 import assert   from 'node:assert/strict';
 import fs       from 'node:fs';
+import os       from 'node:os';
+import path     from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 import { extractCrons, cronCadence } from '../scripts/check-crons.mjs';
 
@@ -42,4 +45,40 @@ test('DS-3: runs queue, and the data checkout takes the branch tip', () => {
   assert.match(yaml, /^concurrency:\n {2}group: daily-snapshot\n {2}cancel-in-progress: false$/m);
   const checkout = steps.find((s) => s.includes('name: Checkout data repo'));
   assert.match(checkout, /^ {10}ref: \$\{\{ github\.ref_name \}\}$/m);
+});
+
+/** Runs the skip-check script where `date -u +%F` is 2026-12-28; returns what it wrote to GITHUB_OUTPUT. */
+function runSkipCheck(script, snapshotFile) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'daily-snapshot-skip-'));
+  try {
+    fs.mkdirSync(path.join(dir, 'snapshots'));
+    fs.writeFileSync(path.join(dir, 'snapshots', snapshotFile), '{}');
+    fs.mkdirSync(path.join(dir, 'stub'));
+    fs.writeFileSync(path.join(dir, 'stub', 'date'), [
+      '#!/bin/sh',
+      '[ "$#" -eq 2 ] && [ "$1" = "-u" ] && [ "$2" = "+%F" ] || exit 1',
+      'echo 2026-12-28',
+      '',
+    ].join('\n'), { mode: 0o755 });
+    const output = path.join(dir, 'github_output');
+    fs.writeFileSync(output, '');
+    execFileSync('bash', ['-e', '-c', script], {
+      cwd: dir,
+      env: { ...process.env, PATH: `${path.join(dir, 'stub')}${path.delimiter}${process.env.PATH}`, GITHUB_OUTPUT: output },
+      stdio: 'pipe',
+    });
+    return fs.readFileSync(output, 'utf8');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test('DS-4: the skip check reports captured only when today\'s snapshot file exists', () => {
+  const step = steps.find((s) => /^ {8}id: today$/m.test(s));
+  const block = step.match(/^ {8}run: \|\n((?:(?: {10}.*)?\n)+)/m);
+  assert.ok(block, 'no run: block in the id: today step');
+  const script = block[1].replace(/^ {10}/gm, '');
+
+  assert.equal(runSkipCheck(script, '2026-12-28.json'), 'captured=true\n');
+  assert.equal(runSkipCheck(script, '2026-12-27.json'), 'captured=false\n');
 });
