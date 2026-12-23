@@ -1,12 +1,16 @@
 name: Daily projection snapshot capture
 
-# PHASE 2 (D1b): CR-22 now exists in both registries, so the cron is switched on. 16:29 UTC
-# clears every occupied weekly slot and sits after the latest weekly committer
-# (nflverse-depth.yml, Saturday 14:50) — see the task file's Step 0 correction 1. Adding this
-# line is also what makes scripts/check-crons.mjs / bin/deadman.mjs discover this workflow.
+# Three slots a day, because GitHub can start a scheduled run many hours late and the capture
+# names its file by the UTC date at capture start: a single late evening run that crossed
+# midnight left that date with no snapshot. 06:47 is after Monday Night Football and after the
+# 06:13 / 06:23 captures; 11:47 and 16:47 are retries that stop early once the date exists. The
+# first capture of a UTC day wins. Having a `cron:` line is what makes scripts/check-crons.mjs /
+# bin/deadman.mjs discover this workflow.
 on:
   schedule:
-    - cron: "29 16 * * *"
+    - cron: "47 6 * * *"
+    - cron: "47 11 * * *"
+    - cron: "47 16 * * *"
   workflow_dispatch:
     inputs:
       app_ref:
@@ -20,9 +24,16 @@ on:
 permissions:
   contents: write
 
+# Late slots can start together: both would capture, and the second push would hit an add/add
+# conflict. Queue them instead.
+concurrency:
+  group: daily-snapshot
+  cancel-in-progress: false
+
 jobs:
   capture:
     runs-on: ubuntu-latest
+    timeout-minutes: 30 # a hung run must not block the queued retries (the default is 6 h)
 
     env:
       SNAPSHOT_LEAGUE_ID: ${{ secrets.SNAPSHOT_LEAGUE_ID }}
@@ -32,6 +43,9 @@ jobs:
       - name: Checkout data repo
         uses: actions/checkout@v4
         with:
+          # Without `ref`, checkout uses the commit from when the event fired, so a queued retry
+          # would not see the snapshot the previous run just pushed.
+          ref: ${{ github.ref_name }}
           sparse-checkout: |
             bin
             lib
@@ -43,7 +57,19 @@ jobs:
             snapshots
           sparse-checkout-cone-mode: true
 
+      - name: Skip if today is captured
+        id: today
+        run: |
+          TODAY="snapshots/$(date -u +%F).json"
+          if [[ -f "$TODAY" ]]; then
+            echo "$TODAY already committed: nothing to do."
+            echo "captured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "captured=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Checkout app repo
+        if: steps.today.outputs.captured != 'true'
         uses: actions/checkout@v4
         with:
           repository: antonwilms/sleeper-dashboard
@@ -58,11 +84,13 @@ jobs:
           persist-credentials: false
 
       - uses: actions/setup-node@v4
+        if: steps.today.outputs.captured != 'true'
         with:
           node-version: "20"
           cache: "npm"
 
       - name: Install data-repo dependencies
+        if: steps.today.outputs.captured != 'true'
         run: npm ci
 
       # Playwright is a real dependency decision (D1b task file, Step 0 correction 3): this
@@ -70,11 +98,13 @@ jobs:
       # never touching package.json/package-lock.json — every other Action and smoke-test.yml
       # stay on the fast, small `npm ci` they have today.
       - name: Install Playwright (workflow-only, not persisted to package.json)
+        if: steps.today.outputs.captured != 'true'
         run: |
           npm install --no-save --no-package-lock playwright@1.63.0
           npx playwright install --with-deps chromium
 
       - name: Build the app
+        if: steps.today.outputs.captured != 'true'
         working-directory: app
         env:
           # Raw GitHub, not jsDelivr: the CDN can serve a stale manifest for minutes after a
@@ -87,6 +117,7 @@ jobs:
           npm run build
 
       - name: Start the app preview server
+        if: steps.today.outputs.captured != 'true'
         working-directory: app
         run: |
           npm run preview -- --port 4173 --strictPort &
@@ -101,10 +132,12 @@ jobs:
           exit 1
 
       - name: Capture snapshot
+        if: steps.today.outputs.captured != 'true'
         id: capture
         run: node scripts/capture-snapshot.mjs
 
       - name: Register and commit
+        if: steps.today.outputs.captured != 'true'
         env:
           # The path the capture actually wrote (it fixes its date key at capture start), not a
           # date recomputed here after Playwright — wrong for a run that crosses 00:00 UTC.
