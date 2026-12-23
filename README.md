@@ -250,11 +250,11 @@ Values are KTC's proprietary 0–9999 scale. Matched to Sleeper player IDs at ru
 
 Daily projection snapshot produced by the app's pipeline, capturing the contemporaneous inputs and outputs used for season projections. One file per UTC date. Used for future backtesting — no consumer UI in v1.
 
-**Two capture paths as of D1b.** The primary path is `.github/workflows/daily-snapshot.yml` — a
-headless build+run of the app, gated on `lib/snapshot-capture.mjs` before it commits (phase 1:
-`workflow_dispatch` only, see the [GitHub Actions](#github-actions) table and CR-22 below). The
-manual browser+export path (below) remains the documented fallback and is **not** gated the same
-way — see [snapshot-workflow.md](snapshot-workflow.md).
+**Two capture paths.** The primary path is `.github/workflows/daily-snapshot.yml` — a headless
+build+run of the app, gated on `lib/snapshot-capture.mjs` before it commits, scheduled three times a
+day (see the [GitHub Actions](#github-actions) table). The manual browser+export path (below) is the
+documented fallback and is **not** gated the same way — see
+[snapshot-workflow.md](snapshot-workflow.md).
 
 **First-league-of-the-day-wins:** if multiple leagues are opened in the same UTC day, the first one to complete the projection pipeline is captured; subsequent leagues are silently skipped. The `leagueId` field makes this detectable after the fact.
 
@@ -1742,9 +1742,9 @@ Runs dry-run checks for nfl/cfbd/ktc/roster/draft/playerids/advstats/schedule/ga
 | `nflverse-snaps.yml` | Feb 15 14:05 UTC + `workflow_dispatch` | Runs `node bin/update.mjs snaps` (current season) — yearly, post-season; no in-season weekly refresh for this family. Commits if content hash changed, purges jsDelivr CDN cache; delegates to `_ingest.yml` |
 | `nflverse-depth.yml` | Saturday 14:50 UTC + `workflow_dispatch` | Runs `node bin/update.mjs depth` (current season) — weekly, in-season (unlike `nflverse-snaps.yml`'s yearly cadence: current-season QB1-change capture is the point). After the Wednesday playerids job (crosswalk) and the Friday schedule job (upstream week derivation, ESPN-era). Commits if content hash changed, purges jsDelivr CDN cache; delegates to `_ingest.yml` |
 | `nflverse-rosterweekly.yml` | Daily 06:23 UTC + `workflow_dispatch` | Runs `node bin/update.mjs rosterweekly` (current season) — daily, after upstream's observed ~06:02 UTC refresh of `roster_weekly_<year>.csv`. Internal-only family (never read by the app); `scripts/update-nfl.mjs` classifies absences against it from absence-classification-c (CR-28), so the 06:13 Mon/Tue/Fri season-totals run reads the previous morning's file. Commits if content hash changed, purges jsDelivr CDN cache; delegates to `_ingest.yml` |
-| `cron-deadman.yml` | Daily 05:19 UTC + push to `main` + `workflow_dispatch` | Runs `node bin/deadman.mjs`; monitoring only — no writes, no manifest touch |
+| `cron-deadman.yml` | Daily 05:19 UTC + push to `main` + `workflow_dispatch` | Runs `node bin/deadman.mjs`: checks the scheduled workflows and that the last 7 snapshot dates are in `manifest.json`. Monitoring only — writes no data file; its side effect is opening GitHub issues |
 | `smoke-test.yml` | PR touching `bin/`, `lib/`, `scripts/`, `package.json`, `enrichment/`, or `.github/workflows/` | Runs the nfl/cfbd/ktc/playerids/advstats/gamelogs dry-runs, validates enrichment, and npm test (unit validators) |
-| `daily-snapshot.yml` (D1b, phase 1) | `workflow_dispatch` only — **no `cron:` line yet**, see CR-22 below | Checks out this repo plus a pinned ref of `antonwilms/sleeper-dashboard` into `app/`, builds and `vite preview`s the app headlessly, drives it with Playwright (localStorage-seeded, no UI interaction), reads the projection snapshot it wrote to IndexedDB, runs it through the commit gate (`lib/snapshot-capture.mjs`) and writes+registers+commits `snapshots/<date>.json` only on acceptance; purges and verifies the new snapshot path on jsDelivr (the capture's `snapshotPath` step output; `manifest.json` is not purged, CR-29). Rejects loudly (non-zero exit, no commit) rather than writing a neutral snapshot — see Cross-repo impact CR-01 below and `.claude/tasks/daily-snapshot-capture.md`. The app checkout uses secret `APP_REPO_TOKEN` (fine-grained PAT, Contents read-only on sleeper-dashboard only), needed once the app repo is private and falling back to `github.token` while unset; when it expires the capture fails at checkout, so renew it before expiry |
+| `daily-snapshot.yml` (D1b) | Daily 06:47, 11:47 and 16:47 UTC + `workflow_dispatch` | The later slots are retries for late or failed starts: a run stops early when today's `snapshots/<date>.json` is already committed, and runs queue rather than overlap. The first capture of a UTC day wins. Checks out this repo plus a pinned ref of `antonwilms/sleeper-dashboard` into `app/`, builds and `vite preview`s the app headlessly, drives it with Playwright (localStorage-seeded, no UI interaction), reads the projection snapshot it wrote to IndexedDB, runs it through the commit gate (`lib/snapshot-capture.mjs`) and writes+registers+commits `snapshots/<date>.json` only on acceptance; purges and verifies the new snapshot path on jsDelivr (the capture's `snapshotPath` step output; `manifest.json` is not purged, CR-29). Rejects loudly (non-zero exit, no commit) rather than writing a neutral snapshot — see Cross-repo impact CR-01 below and `.claude/tasks/daily-snapshot-capture.md`. The app checkout uses secret `APP_REPO_TOKEN` (fine-grained PAT, Contents read-only on sleeper-dashboard only), needed once the app repo is private and falling back to `github.token` while unset; when it expires the capture fails at checkout, so renew it before expiry |
 | `_ingest.yml` | `workflow_call` (reusable — no schedule of its own) | Shared body for the eleven uniform ingest jobs: sparse checkout (per-caller cone input), `npm ci`, `node bin/update.mjs <subcommand>`, commit + CDN purge. Callers: `weekly-nflverse-roster.yml`, `nfl-season-totals.yml`, `nflverse-draft.yml`, `nflverse-playerids.yml`, `nflverse-schedule.yml`, `nflverse-teamcontext.yml`, `nflverse-oline.yml`, `nflverse-snaps.yml`, `nflverse-depth.yml`, `nflverse-rosterweekly.yml`, `weekly-playerstate.yml`. Not used by `nflverse-playerstats.yml`, `weekly-ktc.yml`, or `daily-snapshot.yml` — see the file's own header for why |
 
 The weekly KTC workflow commits only when content changes (SHA256 hash dedup). If values are identical to the last snapshot, it writes `ktc/last-checked.json` only and produces no commit. If the ordering guard or the QB-count landscape check trips, the scrape is written to `ktc/quarantine/` with a `.reason.json` sidecar instead of `ktc/`, and the run fails so it can be reviewed and promoted manually.
@@ -1802,10 +1802,18 @@ workflow already keeps it red (2026-10-05's KTC failure sat in seven consecutive
 One issue per workflow, titled `Capture missed: <file>`; none is opened while one is open, and none
 is closed automatically. The workflow carries `issues: write` for this.
 
+**Missed snapshot dates.** A capture run can be recent and green and still leave a date empty (it
+started after midnight UTC and stamped the next day), so the detector also reads `manifest.json` and
+looks for `snapshots/<date>.json` on each of the last 7 dates (`missingSnapshotDates`,
+`SNAPSHOT_GAP_LOOKBACK_DAYS`). A day is judged once it has been over for an hour. Each missing date
+gets one issue ever, titled `Snapshot missed: <date>`; a closed one is not reopened
+(`fileSnapshotGapIssues`). The run is red when it opens such an issue; an already-filed gap does not
+keep it red.
+
 **Limitations:**
 - **Self-monitoring.** The detector runs inside the same system it monitors (GitHub Actions). Mitigated by: daily cadence (a missed scheduler tick self-heals the next day); the `push` trigger on `main`, so any human push re-arms the check even if every cron is dead (note: pushes made with `GITHUB_TOKEN`, like the capture workflows' own commits, do not trigger `push` workflows — this is documented GitHub behavior and desirable here, it avoids recursion); and check 2 catching the auto-disable state directly. A total, silent, multi-day Actions-scheduler outage with no human push in between is the residual, accepted risk.
 - **Self-exemption from check 4.** The detector's own workflow (`cron-deadman.yml`) is excluded from the healthy/conclusion check only — checks 1–3 (registered, enabled, recent) still apply to it. This is deliberate: the detector exits non-zero by design whenever it surfaces a real finding, so its own latest-run `conclusion` is `failure` exactly when it is working correctly; without the exemption every genuine miss would also self-report as a redundant "detector failed" finding, and a by-design exit couldn't be told apart from a real detector breakage.
-- **Out of scope.** Staleness of the manual projection-snapshot import (`snapshots/` — `bin/import-snapshot.mjs` is user-run, not a cron) is not covered; that is a separate concern from monitoring scheduled Actions.
+- **Out of scope.** The date check sees only whether a snapshot exists for a date, not what is in it, and it cannot recover a missing one. The manual import (`bin/import-snapshot.mjs`) is user-run and not monitored.
 
 ### Yearly maintenance
 

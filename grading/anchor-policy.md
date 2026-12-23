@@ -75,7 +75,8 @@ Twelve changes on nine tracked axes (row 11 is filled at release), verified agai
 | 10 | data `76b5ddf` + app `c39f8b4` (a served-data correction with its model pin: `PRIOR_MODEL_FROM` in the app commit) | 2026-10-23 12:38:58 UTC (the **data push**, `6971064..3041353`) · app push 2026-10-23 12:43:20 UTC (`11c2b53..3ec9298`) · CDN purge of the nine rewritten/regenerated paths verified 9/9 (exit 0, 12:41 UTC, before the app push) | veteran (QB/RB/WR/TE) | absence role — role weeks 'D' → 'X' in served `weeklyStatus` (D-76, CR-28) |
 | 11 | app `91fae73` (the model is live once the push lands; captures check out app `main`) | 2026-10-28 12:08:16 UTC (the **app push**, `01120b1..91fae73`) | rookie (QB/RB/WR/TE) | ID-first joins (KTC alias, draft id, college id) — CR-31 |
 
-Scheduled captures (`daily-snapshot.yml`) trigger at 16:29 UTC against app `main` but can
+Scheduled captures (`daily-snapshot.yml`) triggered at 16:29 UTC until the three daily slots
+(06:47, 11:47, 16:47 UTC) replaced it; they run against app `main` and can
 start hours late — `snapshots/2026-09-12.json` has `capturedAt` 18:34:49 UTC. Cross-check a
 commit against a capture's `capturedAt`, never against the cron time: a capture can reflect
 a commit only if its `capturedAt` is after the commit time. Boundary 4 was committed after

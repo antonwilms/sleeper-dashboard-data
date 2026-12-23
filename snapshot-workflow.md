@@ -5,11 +5,14 @@ headlessly (Playwright, `localStorage`-seeded — no manual browser step), reads
 wrote to IndexedDB, and — only if the snapshot passes the commit gate (`lib/snapshot-capture.mjs`)
 — registers, commits and pushes `snapshots/<date>.json`.
 
-**Phase 2 status: scheduled, `cron: "29 16 * * *"`.** CR-22 (see the [cross-repo
-index](../sleeper-dashboard/docs/cross-repo-registry.md)) landed in both repos'
-registries, clearing the gate on the cron switch-on. The job also still takes
-`workflow_dispatch` for a manual re-run (Actions tab → "Daily projection snapshot capture" → Run
-workflow). The manual capture below is now the fallback for when the Action itself is broken.
+**Schedule: 06:47, 11:47 and 16:47 UTC.** GitHub can start a scheduled run many hours late, and the
+capture names its file by the UTC date at capture start, so one evening run could leave a date empty.
+06:47 is after Monday Night Football and the early ingest runs; the later two are retries that stop
+at once when today's snapshot is already committed, and the first capture of a UTC day wins. The job
+also takes `workflow_dispatch` for a manual re-run (Actions tab → "Daily projection snapshot
+capture" → Run workflow). CR-22 (see the [cross-repo
+index](../sleeper-dashboard/docs/cross-repo-registry.md)) covers this job.
+The manual capture below is now the fallback for when the Action itself is broken.
 
 **When the job fails its gate, read the rejection reason — do not just re-run it.** The job's
 `Capture snapshot` step logs `::error::Snapshot rejected — <reason>` and exits non-zero; no
