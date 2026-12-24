@@ -1,0 +1,108 @@
+# Task: snapshots, KTC and snap counts survive Sleeper's move to 2027 (data)
+
+Review depth: full — changes the snapshot commit gate and a validator threshold; CR-01, CR-17, CR-22.
+Source: codebase review 2026-12, findings 1, 5, 7. Sibling slice: app `.claude/tasks/college-partial-years.md` (finding 2).
+Branch / worktree: `rollover-guard` at `../worktrees/rollover-guard-data`, off `origin/main`.
+**Never run an ingest or capture that writes. No workflow dispatch. No `cfbd` run for 2026.** No served file or manifest changes here.
+
+## Problem
+1. After rollover the app's `targetSeason` is 2027. Its builder sets `nflDraft.loaded` = "targetSeason has picks", so it is
+   `false` until the 1 May ingest, and `evaluateSnapshotRecord` rejects with `nfldraft-not-loaded` before the Jan–Apr
+   exception is reached. The existing test passes because its fixture (`loaded: true` with the target year missing) cannot
+   occur. Independently, `college.loaded` is false because college/2026 has no automatic load.
+2. `fetchKtcSnapshot` stops at the first failed page; `validateKtc` accepts ≥ 250 rows, and an accepted run cancels the
+   Tue/Wed retries. All 29 committed lists hold 499–500 rows.
+3. `updateSnaps` with no `--year` uses Sleeper's current season. On 15 February that may already be 2027: 404, nothing
+   written, green run.
+
+## Design (settled)
+**Draft gate.** Judge on `detail.years` (years with ≥ 1 pick), in this order:
+- `years` empty or not an array → `nfldraft-not-loaded`.
+- `years` lacks `targetSeason` → accepted only when `now` is Jan–Apr UTC AND `years` includes `targetSeason − 1` (the store
+  file loaded and is current up to last year's class); else `nfldraft-target-year-missing`.
+- `years` has `targetSeason` but `loaded !== true` → `nfldraft-not-loaded` (contradiction; fail closed).
+The 1 May boundary stays.
+
+**College gate.** `loaded === true` passes. Otherwise accept only when ALL hold; else `college-not-loaded`:
+- `detail.years` is exactly `[targetSeason − 1]` (every older year loaded; the pre-slice app's total failure reads `[]`
+  and still rejects);
+- this repo's manifest has NO entry for any of `college/{receiving,rushing,passing}/<targetSeason−1>.json`.
+The manifest check separates "nobody has loaded that season yet" (excused, retrying cannot help) from a failed fetch of a
+stored file (rejected, so a later slot retries). It has no month window: a missing-by-operator year must not cost
+days. If the file set is half there (any category present), it is an operator defect → reject.
+Default when the caller supplies no check: strict (treated as stored).
+
+**Visibility.** An accepted snapshot with that gap logs one `::warning title=college data::…` line. Non-fatal, same pattern
+as `provenanceWarningLine`. The snapshot itself carries `college.loaded:false` + `detail.years`, so grading can exclude rookies.
+
+**KTC count.** 250 stays the hard throw (broken selector). 250–449 rows → **quarantine**, the existing path for a doubtful
+scrape: list kept in `ktc/quarantine/`, not registered, not served, week not marked captured (Tue/Wed retries run), job red.
+A throw instead would discard a list that proves legitimate if KTC ever shortens its board. Floor `KTC_MIN_COUNT = 450` in `lib/validate.mjs`.
+
+**Snaps season.** Default (no `--year`, no `--all`) = `Math.min(currentSeason, now.getUTCFullYear() − 1)`, the last completed season.
+15 Feb 2027 gives 2026 whether or not Sleeper has moved. `--year` and `--all` unchanged; `currentSeason` still feeds `isPast`.
+Default mode, not dry-run, and upstream returns null or zero skill rows → throw (red run) instead of a green no-op.
+
+## Changes
+### `lib/snapshot-capture.mjs`
+- `evaluateSnapshotRecord(record, { now = new Date(), isCollegeYearStored = () => true } = {})` per the rules above. Order of
+  checks otherwise unchanged (college, draft, ktc, depth chart, players). Return shape unchanged.
+- New exports: `collegeYearStored(manifest, year)` → boolean (pure; any of the three paths in `manifest?.files`);
+  `collegeGapWarningLine(snapshot, dateKey)` → string|null, never throws: when `college.loaded !== true` and `detail.years`
+  is non-empty, `::warning title=college data::<dateKey>: college season(s) <years> not loaded — rookies are projected without them`, through `escapeData`.
+- Update the `PRE_DRAFT_LAST_UTC_MONTH` doc comment and the function's doc: `loaded` is false in that window.
+### `scripts/capture-snapshot.mjs`
+- `import { readManifest } from '../lib/manifest.mjs'`; read once before evaluating;
+  `evaluateSnapshotRecord(record, { isCollegeYearStored: y => collegeYearStored(manifest, y) })`. The workflow's sparse checkout already has
+  `manifest.json`. If `readManifest` throws or returns a value without `files` holding any `college/` key, use the strict default.
+- Log `collegeGapWarningLine` beside the provenance warning, in the same try/catch style. Exit codes, step outputs, file bytes unchanged.
+### `lib/validate.mjs` / `scripts/update-ktc.mjs`
+- `KTC_MIN_COUNT = 450` with rationale; `checkKtcCount(players)` → `{ ok, count, reason? }`, never throws.
+- `updateKtc`: push `count: <reason>` first into `reasons`. Quarantine path otherwise unchanged; update the header comment
+  (three → four checks) and dry-run message flows through the existing branch.
+### `scripts/update-snaps.mjs`
+- Export pure `lastCompletedSnapsSeason(currentSeason, now)`; `updateSnaps` takes `now = new Date()`. The throw lives in `derive`
+  (`runSeasonKeyedIngest` stays untouched). Header `opts.year` doc and the workflow comment in `nflverse-snaps.yml` updated (comment only).
+### Docs (same change)
+`snapshot-workflow.md` reason table (`college-not-loaded`, `nfldraft-*`) + a "college gap warning" paragraph; `data-catalog.md`
+KTC, snapshots and snaps rows; README lines on the KTC count (≈245), the commit gate (≈326), the snaps job (≈1020, ≈1742); `bin/update.mjs`
+help for `snaps`. CLAUDE.md is 24,715 of 25,000 bytes: change only if a statement there becomes false.
+CR-01 index text is edited by the app slice.
+
+## Tests (each shown red)
+`test/snapshot-capture.test.mjs` — first replace the impossible fixture `recordMissingTargetYear` with the builder's real shape
+(`loaded:false`, years 2017–2025 for target 2026) and keep the four boundary tests on it. New, using the rollover literals the app's T6 pins
+(target 2027; college `{ loaded:false, count:0, detail:{ years:[2026] } }`; draft `loaded:false`, years 2017–2026):
+- **G1** rollover record, 2027-02-20, 2026 not stored → accepted. Fails if either half still blocks. Red: today's gate.
+- **G2** same, 2026 IS stored → `college-not-loaded`. Fails if a failed fetch of a stored file is excused. Red: ignore the check.
+- **G3** `detail.years` `[2025, 2026]`, `[2025]` and `[]` → each `college-not-loaded`. Red: excuse any gap that includes the newest year; separately any non-empty gap.
+- **G4** same as G1 with draft years `[]` → `nfldraft-not-loaded`; with years 2017–2025 only (target−1 missing) in February →
+  `nfldraft-target-year-missing`. Fails if the window excuses a failed or stale draft load. Red: skip the draft check Jan–Apr.
+- **G5** G1 with college loaded, on 2027-05-01 → `nfldraft-target-year-missing`; with 2027 in years and draft loaded, college gap still
+  excused on 2027-06-01 → accepted. Red: month-limit the college excuse; separately drop the May boundary.
+- **G6** no `isCollegeYearStored` passed → G1's record rejected. Red: default `() => false`.
+- **G7** `collegeYearStored`: none → false; one category → true; null / no files → false. Red: `every` instead of `some`.
+- **G8** `collegeGapWarningLine`: exact line for `[2026]`; null when loaded; null on garbage input. Red: drop the loaded check.
+`test/update-ktc.test.mjs` — grow `validBase` to 500 rows (464 players + 36 picks; this is the real board's size) and fix comments.
+- **K1** `checkKtcCount`: 449 → not ok, 450 → ok. Red: floor 449.
+- **K2** `updateKtc` on a 300-row otherwise valid board (picks included, prior snapshot present) → nothing in `ktc/snapshot-*`, quarantine
+  written, `last-checked` `quarantined:true`, no manifest update, `quarantined` output `true`; then `ktcCapturedThisWeek(last-checked)` is false.
+  Fails if a cut-off list is accepted or cancels retries. Red: remove the reason push.
+- **K3** every committed `ktc/snapshot-*.json` dated ≤ 2026-12-21 has ≥ `KTC_MIN_COUNT` rows. Invariant 10 forbids reading `ktc/` live, so pin the
+  29 observed counts as a literal array in the test with their date range. Red: floor 500.
+`test/update-snaps.test.mjs`:
+- **S1** `lastCompletedSnapsSeason`: (2027, 15 Feb 2027) 2026; (2026, 15 Feb 2027) 2026; (2026, 1 Oct 2026) 2025. Red: return currentSeason.
+- **S2** default run, Sleeper 2027, `now` 2027-02-15 → fetches 2026 only, writes `nflverse/snaps/2026.json`, `season` output 2026. Red: today's code.
+- **S3** default run, fetch null → rejects; `dryRun:true` → does not; `--year 2016` null → still a quiet skip. Red: remove the throw.
+
+## Proof
+The rollover rehearsal and today-parity runs are specified in the app task file (P1, P2). Also: feed the newest 3 committed snapshots
+through the old and the new gate with the live manifest → same verdict (accepted) for all.
+`npm test` in full; `npm run smoke` is dry-run only and is allowed.
+
+## Out of scope
+Loading college/2026 or automating it; `SNAPSHOT_LEAGUE_ID` (D-93); KTC page retries; the 1 May boundary; other nflverse jobs.
+## Follow-ups Session 1 records at sign-off (parent `planning/calendar.md`)
+Load college/2026 before 1 May 2027 (first day the 2027 class is projected); the January CFBD clean-up must keep the manifest check meaningful.
+## Done
+Data CLAUDE.md done-definition. Commit on the branch; do not push. No `## Verification` section (Session 1 writes it).
