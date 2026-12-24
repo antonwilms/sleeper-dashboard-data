@@ -106,3 +106,13 @@ Loading college/2026 or automating it; `SNAPSHOT_LEAGUE_ID` (D-93); KTC page ret
 Load college/2026 before 1 May 2027 (first day the 2027 class is projected); the January CFBD clean-up must keep the manifest check meaningful.
 ## Done
 Data CLAUDE.md done-definition. Commit on the branch; do not push. No `## Verification` section (Session 1 writes it).
+
+## Revision 1 (plan review)
+Overrides the body above where they differ. Decision (Anton 2026-12-24): a missing 2026 college season keeps snapshots saving, with a warning, also from May on.
+- `KTC_MIN_COUNT = 475`, not 450. A failure on the last of ten pages returns 450 rows, which must not pass; all 29 lists hold 499-500. K1 becomes 474 not ok / 475 ok. K2 runs with BOTH a 300-row and a 450-row board (picks included in each). K3: literal counts >= 475. Lists of roughly 250-300 rows may still hard-throw in `validateKtc` for missing pick rounds (red run, retries still run); say so in the docs and do not reorder the checks.
+- Capture wiring: new pure export `collegeStoredCheck(readManifestFn)` in `lib/snapshot-capture.mjs` returns the `year => boolean` function: strict `() => true` if `readManifestFn` throws or its `files` has no key starting `college/`, else `year => collegeYearStored(manifest, year)`. `capture-snapshot.mjs` passes `isCollegeYearStored: collegeStoredCheck(readManifest)`. Test G9: the three cases (throws, no college key, normal). Test G10: source-reading assertion like PW-5 that `capture-snapshot.mjs` passes `isCollegeYearStored` into `evaluateSnapshotRecord` and calls `collegeGapWarningLine` after the write. Red: remove each.
+- Test #17 in `update-ktc.test.mjs`: with 500 rows the mutated-position count must become >= 251 so it still exceeds 50%. A setup change forced by the larger fixture, not a weakened assertion.
+- Add G11: draft years include `targetSeason` but `loaded` is false -> `nfldraft-not-loaded` (red: drop that branch). Add S4: default snaps run with a header-only CSV (zero skill rows) -> rejects (red: check only null).
+- Docs also: README lines 1026, 1287, 1732, 1750 (check each), data-catalog.md:313, CLAUDE.md:77 and :99 (name the count check; stay under 25,000 bytes).
+- `test/registry.test.mjs` is red in this worktree before any change (2 tests, sibling path missing). Do not edit that test. Run it for real through a temporary, untracked symlink `worktrees/sleeper-dashboard` -> `worktrees/rollover-guard-app`, removed afterwards.
+- Add a backlog line (this repo's usual backlog file): grading does not read `inputStatus.college`; before 2027 rookies are graded, exclude or label rookies from snapshots whose `college.detail.years` is non-empty.
