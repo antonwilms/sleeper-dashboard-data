@@ -121,3 +121,44 @@ Overrides the body above where they differ. Decision (Anton 2026-12-24): a missi
 From the app implementation review's cross-repo flag. Change only what is named here.
 - **d. `snapshot-workflow.md`, about line 45** (the sentence on the season the provenance warning does not cover): the citation "(CR-01)" for that rollover limit points at `nonDataStoreSeasons` in `lib/snapshot-capture.mjs` instead, whose doc comment states the limit.
 - Leave alone: everything else. No test change.
+
+## Verification
+
+Verification — rollover-guard: snapshots, KTC and snap counts survive the move to 2027 (data)
+Task file: .claude/tasks/rollover-guard.md
+Unpushed commits: 864758f Task file: rollover-guard, 176c1d1 Task file: plan review revision 1, ee5856d rollover-guard: snapshots, KTC and snap counts survive the move to 2027, cea1627 rollover-guard: fix pass 1
+Rebased onto origin/main: 62293a1 at 2026-12-24 10:50 CET — 0 commits taken in (no new captures); origin/main unchanged at 11:10 CET
+What changed for the product: Daily snapshots keep saving after Sleeper moves to 2027, with a warning while the 2026 college season is not stored. A cut-off KTC list is quarantined and retried. The snap-count job targets the last completed season and goes red if it finds nothing.
+Review: depth full; rounds 2 (plan review, implementation review), plus the fix re-review; flags 9 — plan 1 floor 450 accepted a lost page: fixed (475); 2 very short lists still hard-throw: fixed (documented); 3 capture wiring untested: fixed (G9, G10); 4 test #17 broken by larger fixture: fixed; 5 two branches untested: fixed (G11, S4); 6 missed doc lines: fixed; 7 registry test red in worktrees: fixed (temporary symlink); 8 grading ignores the college gap: deferred (backlog line); implementation 9 npm test red without the symlink: accepted (environment only). The app review's CR-01 flag also had a data half (snapshot-workflow.md citation): fixed
+Fix-pass re-review: light depth on ee5856d..cea1627 — no flag on the fix; one environment flag (registry tests red without the symlink)
+Checks: npm test 2179 pass, 0 fail, 1 skipped, of 2180 (with the temporary symlink, removed) · lint none in this repo · build none in this repo · smoke dry-runs pass except cfbd (not run: no key, and cfbd commands were excluded)
+Tests new/changed:
+- snapshot-capture.test.mjs four pre-draft boundary tests (new fixture) — red shown: yes
+- snapshot-capture.test.mjs G1 — red shown: yes
+- snapshot-capture.test.mjs G2 — red shown: yes
+- snapshot-capture.test.mjs G3 — red shown: yes (two mutations)
+- snapshot-capture.test.mjs G4 — red shown: yes
+- snapshot-capture.test.mjs G5 — red shown: yes (two mutations)
+- snapshot-capture.test.mjs G6 — red shown: yes
+- snapshot-capture.test.mjs G7 — red shown: yes
+- snapshot-capture.test.mjs G8 — red shown: yes
+- snapshot-capture.test.mjs G9 — red shown: yes (three mutations)
+- snapshot-capture.test.mjs G10 — red shown: yes (two mutations)
+- snapshot-capture.test.mjs G11 — red shown: yes
+- update-ktc.test.mjs #6, #9, #12 (500-row fixture, comments only) — red shown: yes
+- update-ktc.test.mjs #17 (500-row fixture) — red shown: yes
+- update-ktc.test.mjs K1 — red shown: yes
+- update-ktc.test.mjs K2 — red shown: yes
+- update-ktc.test.mjs K3 — red shown: yes
+- update-snaps.test.mjs S1 — red shown: yes
+- update-snaps.test.mjs S2 — red shown: yes
+- update-snaps.test.mjs S3 — red shown: yes
+- update-snaps.test.mjs S4 — red shown: yes
+Deviations from the task file: built in the planning thread rather than a separate Session 2; the grading backlog line went into app-repo-backlog.md though the work is data-side; `npm run smoke` was run once in full and stopped at the cfbd dry-run for lack of a key (no request made), then the other steps were run one by one. Proofs: newest 3 committed snapshots (2026-12-21, 22, 23) accepted by the old and new gate; P1 and P2 numbers are in the app task file's record.
+Touches scoring / snapshot / cross-repo index: yes — entry ids: CR-01 (snapshot gate; index text edited by the app slice), CR-17, CR-22 (named by the task file; text unchanged). No scoring change
+Backlog lines added: app-repo-backlog.md "Grading does not read `inputStatus.college`"
+What to check in the app (visual changes only):
+  - none (data repo)
+Open items: push data first, then app, in one session. Record in planning/calendar.md at sign-off: load college/2026 before 1 May 2027; the January CFBD clean-up must keep the manifest check meaningful; handle the college gap before grading 2027 rookies.
+
+Signed off by Anton 2026-12-24
