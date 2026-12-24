@@ -100,7 +100,7 @@ SUBCOMMANDS
   oline --year YYYY           OL composition for a specific season (≥ 2025)
   oline --all                 Backfill ESPN-era seasons (≥ 2025)
   snaps                       nflverse PFR-sourced offensive snap shares (QB/RB/WR/TE/FB), sleeper_id-keyed
-  snaps --year YYYY           Snap shares for a specific season
+  snaps --year YYYY           Snap shares for a specific season (default: last completed season)
   snaps --all                 Backfill every season (≥ 2013)
   depth                       nflverse historical depth charts (QB/RB/WR/TE), sleeper_id-keyed, capture-only
   depth --year YYYY           Depth chart for a specific season

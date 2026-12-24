@@ -14,7 +14,7 @@
 import { test } from 'node:test';
 import assert   from 'node:assert/strict';
 
-import { updateSnaps } from '../scripts/update-snaps.mjs';
+import { updateSnaps, lastCompletedSnapsSeason } from '../scripts/update-snaps.mjs';
 import { MIN_SNAPS_SEASON } from '../lib/nflverse.mjs';
 import { spyDeps as sharedSpyDeps } from '../test-support/spy-deps.mjs';
 
@@ -237,3 +237,41 @@ test('updateSnaps: missing crosswalk bySleeper is non-fatal under --dry-run', as
   await assert.doesNotReject(() => updateSnaps({ year: 2016, dryRun: true, deps }));
   assert.equal(calls.writeJsonStable.length, 0);
 });
+
+// ═══════════════════════════════════════════════════════════════════
+// default season = the last completed one, and a default run with no data goes red
+// ═══════════════════════════════════════════════════════════════════
+
+const FEB_2027 = new Date('2027-02-15T14:05:00Z');
+
+test('S1 lastCompletedSnapsSeason: calendar-bounded, never past Sleeper\'s season', () => {
+  assert.equal(lastCompletedSnapsSeason(2027, FEB_2027), 2026);
+  assert.equal(lastCompletedSnapsSeason(2026, FEB_2027), 2026);
+  assert.equal(lastCompletedSnapsSeason(2026, new Date('2026-10-01T00:00:00Z')), 2025);
+});
+
+test('S2 default run after Sleeper rolled to 2027 still captures 2026', async (t) => {
+  const seen = [];
+  const { deps, calls } = spyDeps({
+    fetchCurrentNflSeason: async () => 2027,
+    fetchSnapCountsCsv: async (season) => { seen.push(season); return season === 2026 ? makeSnapsCsv(PLAYERS, WEEKS, 2026) : null; },
+  }, t);
+  await updateSnaps({ now: FEB_2027, deps });
+  assert.deepEqual(seen, [2026]);
+  assert.equal(calls.writeJsonStable[0]?.[0], 'nflverse/snaps/2026.json');
+  assert.deepEqual(calls.setStepOutput, [['season', 2026]]);
+});
+
+test('S3 a missing file fails a real default run, not a dry run or --year', async (t) => {
+  const { deps } = spyDeps({ fetchSnapCountsCsv: async () => null }, t);
+  await assert.rejects(() => updateSnaps({ now: FEB_2027, deps }), /is not available/);
+  await assert.doesNotReject(() => updateSnaps({ now: FEB_2027, dryRun: true, deps }));
+  await assert.doesNotReject(() => updateSnaps({ now: FEB_2027, year: 2016, deps }));
+});
+
+test('S4 a header-only file fails a real default run', async (t) => {
+  const { deps, calls } = spyDeps({ fetchSnapCountsCsv: async () => SNAPS_HEADER }, t);
+  await assert.rejects(() => updateSnaps({ now: FEB_2027, deps }), /no skill-position rows/);
+  assert.equal(calls.writeJsonStable.length, 0);
+});
+

@@ -4,6 +4,10 @@ Work that belongs in `sleeper-dashboard`, found by a session scoped to this repo
 
 ## Open
 
+### Grading does not read `inputStatus.college`
+**Found:** rollover-guard (data task file `.claude/tasks/rollover-guard.md`) · **Blocking:** yes, before 2027 rookies are graded · **Size:** small
+Snapshots with a missing college season are now accepted (`college.loaded: false`, `detail.years` non-empty). `scripts/grade-snapshot.mjs` and `scripts/season-grade-run.mjs` read only `careerStats`. Before 2027 rookies are graded, exclude or label rookies from snapshots whose `college.detail.years` is non-empty. The work is data-side; recorded here as this repo's open-asks file.
+
 ### ~~Mark D-88 resolved in `data-repo-backlog.md`~~
 **✅ Done 2026-12-13** — app `9f579fe`.
 **Found:** d88-dynasty-backtest-shared-helpers (data task file `.claude/tasks/d88-dynasty-backtest-shared-helpers.md`, planned 2026-11-02) · **Blocking:** no · **Size:** trivial — docs only

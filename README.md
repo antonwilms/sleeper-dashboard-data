@@ -242,7 +242,7 @@ Array of dynasty market values scraped from KeepTradeCut at the snapshot date.
 
 Values are KTC's proprietary 0–9999 scale. Matched to Sleeper player IDs at runtime using `src/utils/ktcMatch.js`. Snapshots are append-only — old snapshots are never deleted, enabling trend analysis.
 
-**Integrity guards.** Each scrape is validated per-row (finite integer value in 0–9999, non-empty name, known position or null for rookie picks, count 250–600) and checked for aggregate breakage via a Spearman rank correlation against the last good snapshot (joined on player name). Legitimate market recalibration preserves ordering (ρ ≈ 0.998); a selector/parse break collapses it. A separate landscape check (≥ `KTC_MIN_TOP_QBS` = 8 QBs, by scraped position, in the top `KTC_LANDSCAPE_TOP_N` = 50 — `checkKtcLandscape`, `lib/validate.mjs`) catches a wrong-format scrape: the superflex board holds 13–16 QBs in its top 50, the 1QB board 3. It reads no name list, so normal QB movement cannot trip it, and it never throws. Below ρ = 0.90, or on a landscape miss, the snapshot is **quarantined** to `ktc/quarantine/` (committed for review but not registered in the manifest, so the app never reads it) and the weekly workflow fails for manual review — a false trip never permanently loses a day.
+**Integrity guards.** Each scrape is validated per-row (finite integer value in 0–9999, non-empty name, known position or null for rookie picks, count 250–600) and checked for aggregate breakage via a Spearman rank correlation against the last good snapshot (joined on player name). Legitimate market recalibration preserves ordering (ρ ≈ 0.998); a selector/parse break collapses it. A separate landscape check (≥ `KTC_MIN_TOP_QBS` = 8 QBs, by scraped position, in the top `KTC_LANDSCAPE_TOP_N` = 50 — `checkKtcLandscape`, `lib/validate.mjs`) catches a wrong-format scrape: the superflex board holds 13–16 QBs in its top 50, the 1QB board 3. It reads no name list, so normal QB movement cannot trip it, and it never throws. A row-count check (`checkKtcCount`, ≥ `KTC_MIN_COUNT` = 475) catches a scrape that lost a page: the board holds about 500 rows in ten pages, and every committed list has 499–500. A list of roughly 250–300 rows can still hard-throw first, on a missing draft-pick round (red run, nothing quarantined; the Tue/Wed retries still run). Below ρ = 0.90, on a landscape miss or below the row count, the snapshot is **quarantined** to `ktc/quarantine/` (committed for review but not registered in the manifest, so the app never reads it) and the weekly workflow fails for manual review — a false trip never permanently loses a day.
 
 ---
 
@@ -322,7 +322,8 @@ This is a **label only**: the app's own write gate never refuses to write on a `
 input still exists — it is simply detectable. `priorSnapshotTeams.loaded` is legitimately
 `false` on the very first snapshot ever captured (no prior day to compare against); `nflDraft`
 is legitimately `false`/absent-from-`detail.years` in the January–April window before that
-year's draft class exists. v3 is additive — every v2 field keeps its name, type and meaning.
+year's draft class exists; `college` is `false` with `detail.years: [targetSeason − 1]` while the
+store holds no file for that college season. v3 is additive — every v2 field keeps its name, type and meaning.
 **D1b's commit gate reads this block** to decide whether the daily Action's capture is safe to
 register at all (see [GitHub Actions](#github-actions) and `lib/snapshot-capture.mjs`); the
 manual import path does not run that gate.
@@ -1018,12 +1019,14 @@ stays `null` — see [Analysis / Backtesting](#analysis--backtesting) for the cr
 family exists to support and why the fallback is not enabled yet.
 
 **Yearly refresh:** `nflverse-snaps.yml` runs mid-February (post-season; no in-season weekly
-refresh for this family).
+refresh for this family). Without `--year`/`--all` the season is the last completed one
+(`min(Sleeper season, current UTC year − 1)`), and a real run that finds no file or no skill rows
+for it fails instead of skipping.
 
 ```sh
 node bin/update.mjs snaps --year 2016
 node bin/update.mjs snaps --year 2016 --dry-run
-node bin/update.mjs snaps            # current season
+node bin/update.mjs snaps            # last completed season
 node bin/update.mjs snaps --all      # backfill every season ≥ 2013
 ```
 
@@ -1284,7 +1287,7 @@ node bin/update.mjs oline --all         # backfill ESPN-era seasons ≥ 2025
 
 # Fetch nflverse PFR-sourced offensive snap shares (QB/RB/WR/TE/FB), re-keyed to sleeper_id
 node bin/update.mjs snaps --year 2016
-node bin/update.mjs snaps               # current season
+node bin/update.mjs snaps               # last completed season
 node bin/update.mjs snaps --all         # backfill ≥ 2013
 
 # Fetch nflverse weekly roster status (REG), keyed by sleeper_id — internal-only
@@ -1729,7 +1732,7 @@ Runs dry-run checks for nfl/cfbd/ktc/roster/draft/playerids/advstats/schedule/ga
 
 | Workflow | Trigger | What it does |
 |---|---|---|
-| `weekly-ktc.yml` | Monday 13:17 UTC, retries Tue + Wed 13:17 + `workflow_dispatch` | A scheduled run first checks `ktc/last-checked.json` (`ktcWeekStep`) and no-ops if this week (Monday 00:00 UTC on) already has a clean, non-quarantined check, so the retries only capture when Monday did not. Runs `node bin/update.mjs ktc`; per-row + Spearman-ordering + QB-count landscape integrity guards; commits the new snapshot (or a quarantined one under ktc/quarantine/ for review) if changed, purges jsDelivr CDN cache; fails the run if a snapshot was quarantined |
+| `weekly-ktc.yml` | Monday 13:17 UTC, retries Tue + Wed 13:17 + `workflow_dispatch` | A scheduled run first checks `ktc/last-checked.json` (`ktcWeekStep`) and no-ops if this week (Monday 00:00 UTC on) already has a clean, non-quarantined check, so the retries only capture when Monday did not. Runs `node bin/update.mjs ktc`; per-row + row-count + Spearman-ordering + QB-count landscape integrity guards; commits the new snapshot (or a quarantined one under ktc/quarantine/ for review) if changed, purges jsDelivr CDN cache; fails the run if a snapshot was quarantined |
 | `weekly-nflverse-roster.yml` | Tuesday 13:23 UTC + `workflow_dispatch` | Runs `node bin/update.mjs roster`, commits if content hash changed, purges jsDelivr CDN cache for changed files |
 | `nfl-season-totals.yml` | Fri, Mon, Tue 06:13 UTC + `workflow_dispatch` | Runs `node bin/update.mjs nfl` (no `--year` — the live season is resolved inside the script via `fetchCurrentNflSeason()`), commits if content hash changed, purges jsDelivr CDN cache; delegates to `_ingest.yml`. Each run lands a game window hours after it ends; between Friday and Tuesday the file holds a partly played current week (CR-21); its sparse-checkout cone includes `nflverse/schedule` for D-1's in-season bye inference |
 | `nflverse-draft.yml` | May 1 12:00 UTC + `workflow_dispatch` | Runs `node bin/update.mjs draft`, commits if content changed, purges jsDelivr CDN cache |
@@ -1739,7 +1742,7 @@ Runs dry-run checks for nfl/cfbd/ktc/roster/draft/playerids/advstats/schedule/ga
 | `nflverse-teamcontext.yml` | Sunday 13:53 UTC + `workflow_dispatch` | Runs `node bin/update.mjs teamcontext` (current season), commits if content hash changed, purges jsDelivr CDN cache |
 | `weekly-playerstate.yml` | Saturday 14:11 UTC + `workflow_dispatch` | Runs `node bin/update.mjs playerstate`; content-hash dedup (excluding churning `newsUpdated`/`searchRank` fields); commits the new dated snapshot if changed, purges jsDelivr CDN cache |
 | `nflverse-oline.yml` | Saturday 14:37 UTC + `workflow_dispatch` | Runs `node bin/update.mjs oline` (current season), commits if content hash changed, purges jsDelivr CDN cache |
-| `nflverse-snaps.yml` | Feb 15 14:05 UTC + `workflow_dispatch` | Runs `node bin/update.mjs snaps` (current season) — yearly, post-season; no in-season weekly refresh for this family. Commits if content hash changed, purges jsDelivr CDN cache; delegates to `_ingest.yml` |
+| `nflverse-snaps.yml` | Feb 15 14:05 UTC + `workflow_dispatch` | Runs `node bin/update.mjs snaps` (last completed season) — yearly, post-season; no in-season weekly refresh for this family. Commits if content hash changed, purges jsDelivr CDN cache; delegates to `_ingest.yml` |
 | `nflverse-depth.yml` | Saturday 14:50 UTC + `workflow_dispatch` | Runs `node bin/update.mjs depth` (current season) — weekly, in-season (unlike `nflverse-snaps.yml`'s yearly cadence: current-season QB1-change capture is the point). After the Wednesday playerids job (crosswalk) and the Friday schedule job (upstream week derivation, ESPN-era). Commits if content hash changed, purges jsDelivr CDN cache; delegates to `_ingest.yml` |
 | `nflverse-rosterweekly.yml` | Daily 06:23 UTC + `workflow_dispatch` | Runs `node bin/update.mjs rosterweekly` (current season) — daily, after upstream's observed ~06:02 UTC refresh of `roster_weekly_<year>.csv`. Internal-only family (never read by the app); `scripts/update-nfl.mjs` classifies absences against it from absence-classification-c (CR-28), so the 06:13 Mon/Tue/Fri season-totals run reads the previous morning's file. Commits if content hash changed, purges jsDelivr CDN cache; delegates to `_ingest.yml` |
 | `cron-deadman.yml` | Daily 05:19 UTC + push to `main` + `workflow_dispatch` | Runs `node bin/deadman.mjs`: checks the scheduled workflows and that the last 7 snapshot dates are in `manifest.json`. Monitoring only — writes no data file; its side effect is opening GitHub issues |
@@ -1747,7 +1750,7 @@ Runs dry-run checks for nfl/cfbd/ktc/roster/draft/playerids/advstats/schedule/ga
 | `daily-snapshot.yml` (D1b) | Daily 06:47, 11:47 and 16:47 UTC + `workflow_dispatch` | The later slots are retries for late or failed starts: a run stops early when today's `snapshots/<date>.json` is already committed, and runs queue rather than overlap. The first capture of a UTC day wins. Checks out this repo plus a pinned ref of `antonwilms/sleeper-dashboard` into `app/`, builds and `vite preview`s the app headlessly, drives it with Playwright (localStorage-seeded, no UI interaction), reads the projection snapshot it wrote to IndexedDB, runs it through the commit gate (`lib/snapshot-capture.mjs`) and writes+registers+commits `snapshots/<date>.json` only on acceptance; purges and verifies the new snapshot path on jsDelivr (the capture's `snapshotPath` step output; `manifest.json` is not purged, CR-29). Rejects loudly (non-zero exit, no commit) rather than writing a neutral snapshot — see Cross-repo impact CR-01 below and `.claude/tasks/daily-snapshot-capture.md`. The app checkout uses secret `APP_REPO_TOKEN` (fine-grained PAT, Contents read-only on sleeper-dashboard only), needed once the app repo is private and falling back to `github.token` while unset; when it expires the capture fails at checkout, so renew it before expiry |
 | `_ingest.yml` | `workflow_call` (reusable — no schedule of its own) | Shared body for the eleven uniform ingest jobs: sparse checkout (per-caller cone input), `npm ci`, `node bin/update.mjs <subcommand>`, commit + CDN purge. Callers: `weekly-nflverse-roster.yml`, `nfl-season-totals.yml`, `nflverse-draft.yml`, `nflverse-playerids.yml`, `nflverse-schedule.yml`, `nflverse-teamcontext.yml`, `nflverse-oline.yml`, `nflverse-snaps.yml`, `nflverse-depth.yml`, `nflverse-rosterweekly.yml`, `weekly-playerstate.yml`. Not used by `nflverse-playerstats.yml`, `weekly-ktc.yml`, or `daily-snapshot.yml` — see the file's own header for why |
 
-The weekly KTC workflow commits only when content changes (SHA256 hash dedup). If values are identical to the last snapshot, it writes `ktc/last-checked.json` only and produces no commit. If the ordering guard or the QB-count landscape check trips, the scrape is written to `ktc/quarantine/` with a `.reason.json` sidecar instead of `ktc/`, and the run fails so it can be reviewed and promoted manually.
+The weekly KTC workflow commits only when content changes (SHA256 hash dedup). If values are identical to the last snapshot, it writes `ktc/last-checked.json` only and produces no commit. If the row-count check, the ordering guard or the QB-count landscape check trips, the scrape is written to `ktc/quarantine/` with a `.reason.json` sidecar instead of `ktc/`, and the run fails so it can be reviewed and promoted manually.
 
 Every committing workflow purges through `bin/purge-cdn.mjs`, and a CDN that still serves old bytes after ~5 min of retries per phase fails the run (family files only: `manifest.json` is not purged, the app reads it from raw GitHub, CR-29).
 

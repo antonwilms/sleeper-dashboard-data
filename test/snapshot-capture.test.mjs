@@ -10,6 +10,7 @@ import fs from 'fs'
 
 import { evaluateSnapshotRecord, KTC_COUNT_FLOOR, DEPTH_CHART_COUNT_FLOOR, PLAYERS_COUNT_FLOOR } from '../lib/snapshot-capture.mjs'
 import { nonDataStoreSeasons, provenanceWarningLine } from '../lib/snapshot-capture.mjs'
+import { collegeYearStored, collegeStoredCheck, collegeGapWarningLine } from '../lib/snapshot-capture.mjs'
 import { registerSnapshots } from '../scripts/register-snapshots.mjs'
 import { readManifest } from '../lib/manifest.mjs'
 import { repoPath, writeJsonStable } from '../lib/io.mjs'
@@ -157,10 +158,13 @@ test('evaluateSnapshotRecord: does not reject on priorSnapshotTeams.loaded === f
 
 // ─── 5. Pre-draft exception boundary ──────────────────────────────────────────
 
+const yearRange = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => from + i)
+
+// The app builder's real shape before the draft: `loaded` means "targetSeason has picks".
 function recordMissingTargetYear() {
   return makeRecord({
     targetSeason: 2026,
-    nflDraft: { loaded: true, count: 50, detail: { years: [2024, 2025], matched: 10 } },
+    nflDraft: { loaded: false, count: 50, detail: { years: yearRange(2017, 2025), matched: 10 } },
   })
 }
 
@@ -182,6 +186,90 @@ test('pre-draft exception: April is still pre-draft (assertion skipped)', () => 
 test('pre-draft exception: May is on the assert side of the boundary', () => {
   const result = evaluateSnapshotRecord(recordMissingTargetYear(), { now: new Date('2026-05-01T16:29:00Z') })
   assert.deepEqual(result, { ok: false, reason: 'nfldraft-target-year-missing' })
+})
+
+// ─── 5b. After Sleeper's rollover (the literals the app's T6 pins) ────────────
+
+const FEB_2027 = new Date('2027-02-20T16:29:00Z')
+const notStored = () => false
+
+function rolloverRecord({ college, draftYears = yearRange(2017, 2026), draftLoaded = false } = {}) {
+  return makeRecord({
+    targetSeason: 2027,
+    college: college ?? { loaded: false, count: 0, detail: { years: [2026] } },
+    nflDraft: { loaded: draftLoaded, count: 50, detail: { years: draftYears, matched: 10 } },
+  })
+}
+const gate = (record, opts = {}) =>
+  evaluateSnapshotRecord(record, { now: FEB_2027, isCollegeYearStored: notStored, ...opts })
+const reasonOf = result => (result.ok ? 'accepted' : result.reason)
+const gapYears = years => ({ loaded: false, count: 0, detail: { years } })
+
+test('G1 rollover record in February with 2026 college not stored is accepted', () => {
+  const asked = []
+  const result = gate(rolloverRecord(), { isCollegeYearStored: y => { asked.push(y); return false } })
+  assert.equal(reasonOf(result), 'accepted')
+  assert.deepEqual(asked, [2026])
+})
+
+test('G2 the same record rejects when 2026 college IS stored (a failed fetch)', () => {
+  assert.equal(reasonOf(gate(rolloverRecord(), { isCollegeYearStored: () => true })), 'college-not-loaded')
+})
+
+test('G3 only the single newest season is excused', () => {
+  for (const years of [[2025, 2026], [2025], []]) {
+    assert.equal(reasonOf(gate(rolloverRecord({ college: gapYears(years) }))), 'college-not-loaded', JSON.stringify(years))
+  }
+})
+
+test('G4 the pre-draft window does not excuse a failed or stale draft load', () => {
+  assert.equal(reasonOf(gate(rolloverRecord({ draftYears: [] }))), 'nfldraft-not-loaded')
+  assert.equal(reasonOf(gate(rolloverRecord({ draftYears: yearRange(2017, 2025) }))), 'nfldraft-target-year-missing')
+})
+
+test('G5 May ends the draft excuse, not the college one', () => {
+  const loaded = { loaded: true, count: 100 }
+  assert.equal(
+    reasonOf(gate(rolloverRecord({ college: loaded }), { now: new Date('2027-05-01T16:29:00Z') })),
+    'nfldraft-target-year-missing')
+  assert.equal(
+    reasonOf(gate(rolloverRecord({ draftYears: yearRange(2017, 2027), draftLoaded: true }), { now: new Date('2027-06-01T16:29:00Z') })),
+    'accepted')
+})
+
+test('G6 with no stored-year check the gate is strict', () => {
+  assert.deepEqual(evaluateSnapshotRecord(rolloverRecord(), { now: FEB_2027 }), { ok: false, reason: 'college-not-loaded' })
+})
+
+test('G7 collegeYearStored: any one category counts', () => {
+  assert.equal(collegeYearStored({ files: { 'college/receiving/2025.json': {} } }, 2026), false)
+  assert.equal(collegeYearStored({ files: { 'college/rushing/2026.json': {} } }, 2026), true)
+  assert.equal(collegeYearStored(null, 2026), false)
+  assert.equal(collegeYearStored({}, 2026), false)
+})
+
+test('G8 collegeGapWarningLine: exact line, silent when loaded or on garbage', () => {
+  const snapshot = { inputStatus: { college: gapYears([2026]) } }
+  assert.equal(
+    collegeGapWarningLine(snapshot, '2027-02-20'),
+    '::warning title=college data::2027-02-20: college season(s) 2026 not loaded — rookies are projected without them')
+  assert.equal(collegeGapWarningLine({ inputStatus: { college: { loaded: true, detail: { years: [2026] } } } }, '2027-02-20'), null)
+  for (const garbage of [null, undefined, 7, {}, { inputStatus: { college: { loaded: false, detail: { years: 'x' } } } }]) {
+    assert.equal(collegeGapWarningLine(garbage, '2027-02-20'), null)
+  }
+})
+
+test('G9 collegeStoredCheck: strict when the manifest is unreadable or lists no college file', () => {
+  assert.equal(collegeStoredCheck(() => { throw new Error('no manifest') })(2026), true)
+  assert.equal(collegeStoredCheck(() => ({ files: { 'ktc/snapshot-2026-12-21.json': {} } }))(2026), true)
+  const check = collegeStoredCheck(() => ({ files: { 'college/receiving/2025.json': {} } }))
+  assert.equal(check(2025), true)
+  assert.equal(check(2026), false)
+})
+
+test('G11 targetSeason has picks but nflDraft is not loaded: fail closed', () => {
+  const record = rolloverRecord({ draftYears: yearRange(2017, 2027), draftLoaded: false })
+  assert.equal(reasonOf(gate(record)), 'nfldraft-not-loaded')
 })
 
 // ─── 6. Round-trip: the accepted object registers through registerSnapshots ───
@@ -403,4 +491,12 @@ test('PW-5 capture-snapshot.mjs: the warning runs once, after the write, isolate
   for (const banned of ['process.exitCode', 'setStepOutput', 'writeJsonStable', 'writeCapturedSnapshot', 'return', 'throw']) {
     assert.ok(!slice.includes(banned), `the warning block must not contain ${banned}`)
   }
+})
+
+test('G10 capture-snapshot.mjs passes the stored-year check to the gate and logs the college gap after the write', () => {
+  const src = fs.readFileSync('scripts/capture-snapshot.mjs', 'utf8')
+  assert.match(src, /evaluateSnapshotRecord\(record, \{ isCollegeYearStored: collegeStoredCheck\(readManifest\) \}\)/)
+  const callIdx = src.indexOf('collegeGapWarningLine(result.snapshot, dateKey)')
+  assert.ok(callIdx > src.indexOf('writeCapturedSnapshot(target'), 'the college warning must be called, after the write')
+  assert.ok(src.slice(callIdx).includes('console.log(gap)'), 'the college warning must be logged')
 })

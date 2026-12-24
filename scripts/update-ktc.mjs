@@ -12,7 +12,7 @@
  *     or touch the manifest. CI will see no changed data files → no commit.
  *   - If changed: writes the snapshot file and updates the manifest.
  *
- * Integrity guards (three checks):
+ * Integrity guards (four checks):
  *   - Layer 1 (validateKtc, lib/validate.mjs): per-row + count validity. Hard-throws.
  *   - Layer 2 (ktcOrderingGuard, this file): Spearman rank correlation vs the last
  *     good snapshot, keyed on name. Recalibration preserves ordering (ρ≥0.998);
@@ -23,6 +23,8 @@
  *   - Landscape heuristic (checkKtcLandscape, lib/validate.mjs): ≥ 8 QBs in the top 50
  *     of the superflex board. Catches a wrong-format (1QB) or position-broken scrape;
  *     takes the same quarantine path as Layer 2 rather than throwing.
+ *   - Row count (checkKtcCount, lib/validate.mjs): ≥ KTC_MIN_COUNT rows. Catches a scrape
+ *     that lost a page; same quarantine path, so the week is not marked captured.
  *
  * Retries: weekly-ktc.yml also fires Tue/Wed. ktcWeekStep skips those runs once this
  * week (Monday 00:00 UTC onward) has a non-quarantined check in last-checked.json.
@@ -36,7 +38,7 @@
 import { fetchKtcSnapshot } from '../lib/ktc.mjs';
 import { readJson, writeJsonStable, listDir, setStepOutput, stableHash } from '../lib/io.mjs';
 import { updateManifestEntry } from '../lib/manifest.mjs';
-import { validateKtc, checkKtcLandscape, KTC_LANDSCAPE_TOP_N } from '../lib/validate.mjs';
+import { validateKtc, checkKtcCount, checkKtcLandscape, KTC_LANDSCAPE_TOP_N } from '../lib/validate.mjs';
 import { pearson } from '../lib/grade.mjs';   // Spearman = Pearson on ranks; reused per CLAUDE.md nav map
 
 function todayDateString() {
@@ -186,20 +188,22 @@ export async function updateKtc({ dryRun, deps = {} }) {
   validateKtc(players);
   console.log('[ktc] Validation passed');
 
-  // 3. Snapshot-level checks: landscape heuristic + aggregate ordering guard. Either
+  // 3. Snapshot-level checks: row count, landscape heuristic, aggregate ordering guard. Any
   //    tripping quarantines the scrape (one file, all reasons) instead of throwing.
   //    The ordering guard is skipped in dry-run (production write safety net) and on
   //    the first ever run (no last-checked.json → the only existing snapshots came from
   //    IndexedDB export, not this script, so they are not a trustworthy baseline). The
-  //    landscape check needs no baseline, so it always runs.
+  //    count and landscape checks need no baseline, so they always run.
   const lastFile     = findLastSnapshot(list);
   const lastPlayers  = lastFile ? read(`ktc/${lastFile}`) : null;
   const hasRunBefore = read(lastCheckedPath) !== null;
 
+  const size      = checkKtcCount(players);
   const landscape = checkKtcLandscape(players);
   const guard = !dryRun && hasRunBefore ? ktcOrderingGuard(lastPlayers, players) : null;
 
   const reasons = [];
+  if (!size.ok) reasons.push(`count: ${size.reason}`);
   if (!landscape.ok) reasons.push(`landscape: ${landscape.reason}`);
   if (guard && !guard.ok) reasons.push(`ordering: ${guard.reason}`);
 

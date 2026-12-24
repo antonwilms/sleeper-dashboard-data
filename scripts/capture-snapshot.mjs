@@ -22,13 +22,15 @@
  * produced a file" — see .github/workflows/daily-snapshot.yml. An accepted snapshot whose
  * completed seasons were not all read from the data store logs one non-fatal `::warning::`
  * (`provenanceWarningLine`) after the write; it never changes the exit code, step outputs or
- * the file.
+ * the file. An accepted snapshot missing the newest college season (not yet in the store) logs a
+ * second non-fatal line (`collegeGapWarningLine`) on the same terms.
  */
 
 import { chromium } from 'playwright'
 import fs from 'fs'
 
-import { evaluateSnapshotRecord, provenanceWarningLine } from '../lib/snapshot-capture.mjs'
+import { evaluateSnapshotRecord, provenanceWarningLine, collegeStoredCheck, collegeGapWarningLine } from '../lib/snapshot-capture.mjs'
+import { readManifest } from '../lib/manifest.mjs'
 import { writeJsonStable, writeJsonStableAt, repoPath, setStepOutput } from '../lib/io.mjs'
 import { resolveCaptureTarget, writeCapturedSnapshot, emitsStepOutputs, shouldSkipCommitted } from '../lib/capture-target.mjs'
 
@@ -122,7 +124,7 @@ async function main() {
     const cacheKey = `projection-snapshots/${dateKey}`
     const record = await readSnapshotRecord(page, cacheKey)
 
-    const result = evaluateSnapshotRecord(record)
+    const result = evaluateSnapshotRecord(record, { isCollegeYearStored: collegeStoredCheck(readManifest) })
     if (!result.ok) {
       console.error(`::error::Snapshot rejected — ${result.reason}`)
       if (emitsStepOutputs(process.env)) setStepOutput('wrote', 'false')
@@ -140,6 +142,10 @@ async function main() {
     try {
       const warning = provenanceWarningLine(result.snapshot, dateKey)
       if (warning) console.log(warning)
+    } catch {}
+    try {
+      const gap = collegeGapWarningLine(result.snapshot, dateKey)
+      if (gap) console.log(gap)
     } catch {}
   } finally {
     await browser.close()

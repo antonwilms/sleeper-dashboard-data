@@ -23,8 +23,10 @@ and what each means:
 |---|---|
 | `missing-record` | The app never wrote a record for today's UTC date — the console marker didn't fire, or IndexedDB read failed. Check the job's piped console log first. |
 | `schema-version-below-3` | The app build being run predates D1a (schemaVersion < 3, no `inputStatus`). Check the `app_ref` input actually points at a build with D1a. |
-| `college-not-loaded` / `nfldraft-not-loaded` / `ktc-not-loaded` | One of the three gated loaders didn't resolve with data this run — a real degraded capture, not a bug in the gate. |
-| `nfldraft-target-year-missing` | The upcoming draft class's picks aren't in the data store yet — expected before `nflverse-draft.yml`'s May 1 ingest; unexpected afterward. |
+| `college-not-loaded` | A college season failed to load and the gap is not excused: the data store holds that season (a failed fetch; a later slot retries), more than the newest season is missing, or nothing loaded at all. |
+| `nfldraft-not-loaded` | No draft year has picks, or `targetSeason` has picks but is flagged not loaded. |
+| `ktc-not-loaded` | The KTC loader didn't resolve with data this run — a real degraded capture, not a bug in the gate. |
+| `nfldraft-target-year-missing` | `targetSeason`'s picks aren't in the data store. Excused January–April when last year's class is there; rejected from May (`nflverse-draft.yml` ingests on 1 May), or if last year's class is missing too. |
 | `ktc-below-floor` | KTC's live scrape (the one input fetched from a third party inside the run, not the data store) came back thin — a blocked request, a changed page, or a genuine market-data outage. This is the gate most likely to fire on a CI runner. |
 | `depthchart-below-floor` / `players-below-floor` | The roster/depth-chart load or the overall player set came back thin — investigate the app build/data store before re-running. |
 
@@ -42,6 +44,13 @@ error, timeout, parse error or network error. The snapshot is kept as captured;
 whether the frozen prior should refuse such a snapshot is a backlog decision for before the 2027
 kickoff. It does not cover the just-completed season between its last game and Sleeper's season
 rollover (CR-01).
+
+**A college gap warning is not a rejection either.** When the only missing college season is
+`targetSeason − 1` and the store has no file for it (nobody has loaded it yet), the capture is
+accepted and logs
+`::warning title=college data::<date>: college season(s) <year> not loaded — rookies are projected without them`.
+The snapshot carries `inputStatus.college.loaded: false` with the year in `detail.years`. Load that
+college season to clear it.
 
 ---
 

@@ -18,7 +18,7 @@ import {
   KTC_ORDERING_THRESHOLD,
   KTC_MIN_OVERLAP,
 } from '../scripts/update-ktc.mjs';
-import { validateKtc, checkKtcLandscape, KTC_LANDSCAPE_TOP_N, KTC_MIN_TOP_QBS } from '../lib/validate.mjs';
+import { validateKtc, checkKtcCount, KTC_MIN_COUNT, checkKtcLandscape, KTC_LANDSCAPE_TOP_N, KTC_MIN_TOP_QBS } from '../lib/validate.mjs';
 import { readJson, listDir } from '../lib/io.mjs';
 
 // ─── helpers ─────────────────────────────────────────────────────────────────
@@ -49,7 +49,7 @@ function validBase() {
     players.push(mk(`TE${i}`, 9999 - 10 - i, 'TE'));
   // Five more QBs at ranks 16–20: a superflex-shaped top 50 (10 QBs) so the landscape
   // check passes on the base board.
-  for (let i = 15; i < 300; i++)
+  for (let i = 15; i < 464; i++) // 464 + 36 picks = 500, the real board's size
     players.push(i < 20 ? mk(`QB${i}`, 9999 - i, 'QB') : mk(`WR${i}`, 9999 - i));
   players.push(...mkPickRows());
   return players;
@@ -109,7 +109,7 @@ test('#5 spearmanRho: < 2 common names → rho === null, small n', () => {
 
 test('#6 ktcOrderingGuard: legit recalibration passes (all values shifted, order preserved)', () => {
   const base = validBase();
-  // Uniform -100 shift: ALL 300 values change (old count guard would trip) but rank order is identical.
+  // Uniform -100 shift: ALL 500 values change (old count guard would trip) but rank order is identical.
   const recalibrated = base.map(p => ({ ...p, value: p.value - 100 }));
   const result = ktcOrderingGuard(base, recalibrated);
   assert.equal(result.ok, true);
@@ -133,8 +133,8 @@ test('#8 ktcOrderingGuard: constant-value breakage aborts', () => {
 });
 
 test('#9 ktcOrderingGuard: gross block misalignment aborts (ρ → negative)', () => {
-  const base = validBase(); // 300 players
-  // Shift by N/2=150: ρ = 1 − 6·150·150/(300²−1) ≈ −0.5
+  const base = validBase(); // 500 players
+  // Shift by N/2=250: ρ ≈ −0.5
   const grossShift = blockShift(base, Math.floor(base.length / 2));
   const result = ktcOrderingGuard(base, grossShift);
   assert.equal(result.ok, false);
@@ -166,8 +166,8 @@ test('#11 ktcOrderingGuard: low overlap (player churn) → skipped', () => {
   assert.match(result.reason, /common players/);
 });
 
-test('#12 ktcOrderingGuard: threshold boundary — block-shifted ordering (ρ ≈ 0.92) fails at threshold 0.99', () => {
-  // Block-shift by 4 on 300 players: ρ = 1 − 6·4·296/(300²−1) ≈ 0.921
+test('#12 ktcOrderingGuard: threshold boundary — block-shifted ordering (ρ ≈ 0.95) fails at threshold 0.99', () => {
+  // Block-shift by 4 on 500 players: ρ = 1 − 6·4·496/(500²−1) ≈ 0.952
   // Passes the default threshold (0.90) but fails at 0.99 → proves the threshold param is applied.
   const base = validBase();
   const shifted = blockShift(base, 4);
@@ -205,9 +205,9 @@ test('#17 validateKtc: >50% unrecognized positions throws', () => {
   const players = validBase();
   // Change slots 15+ (the five extra QBs, then WRs) so the first 15 rows keep the
   // QB/RB/TE ≥5 minimums intact.
-  // validBase() is now 336 rows (300 skill + 36 picks); need > 168 unrecognized
-  // to cross the 50% threshold — 169/336 ≈ 50.3%.
-  for (let i = 15; i < 15 + 169; i++) players[i].position = 'XYZ';
+  // validBase() is 500 rows (464 skill + 36 picks); need > 250 unrecognized
+  // to cross the 50% threshold — 251/500 = 50.2%.
+  for (let i = 15; i < 15 + 251; i++) players[i].position = 'XYZ';
   assert.throws(() => validateKtc(players), /unrecognized position/i);
 });
 
@@ -467,3 +467,47 @@ test('#38 ktcWeekStep: reads ktc/last-checked.json and sets the captured output'
   ktcWeekStep({ read: () => null, setOutput: (k, v) => { outputs2[k] = v; }, now: at('2026-10-07T13:17:00Z') });
   assert.deepEqual(outputs2, { captured: 'false' });
 });
+
+// ─── row count: a lost page is quarantined ───────────────────────────────────
+
+test('K1 checkKtcCount: 474 rows fail, 475 pass', () => {
+  assert.equal(KTC_MIN_COUNT, 475);
+  assert.equal(checkKtcCount(validBase().slice(0, 474)).ok, false);
+  assert.equal(checkKtcCount(validBase().slice(0, 475)).ok, true);
+});
+
+/** `size` rows off the top of the board, with all 36 pick rows kept. */
+function cutBoard(size) {
+  const base = validBase();
+  return [...base.slice(0, size - 36), ...base.slice(-36)];
+}
+
+test('K2 updateKtc: a cut-off board is quarantined and leaves the week uncaptured', async () => {
+  for (const size of [300, 450]) {
+    const fresh = cutBoard(size);
+    assert.equal(fresh.length, size);
+    const { deps, writes, outputs, manifest } = fakeDeps({ fresh });
+    await updateKtc({ dryRun: false, deps });
+    assert.equal(outputs.quarantined, 'true', `${size} rows`);
+    assert.match(outputs.quarantine_reason, new RegExp(`count: only ${size} rows`));
+    assert.equal(quarantineKeys(writes).length, 2);
+    assert.equal(Object.keys(writes).filter(k => /^ktc\/snapshot-/.test(k)).length, 0, 'must not write to ktc/');
+    assert.equal(manifest.length, 0);
+    const lastChecked = writes['ktc/last-checked.json'];
+    assert.equal(lastChecked.quarantined, true);
+    assert.equal(ktcCapturedThisWeek(lastChecked, new Date()), false);
+  }
+});
+
+// Row counts of the 29 committed ktc/snapshot-*.json, 2026-05-18 … 2026-12-21, pinned as
+// literals (Invariant 10: tests do not read ktc/).
+const COMMITTED_KTC_COUNTS = [
+  499, 500, 500, 500, 500, 499, 500, 500, 499, 500, 500, 499, 500, 500, 500,
+  500, 500, 500, 500, 500, 499, 500, 500, 500, 499, 500, 500, 500, 500,
+];
+
+test('K3 every list committed to date clears the row-count floor', () => {
+  assert.equal(COMMITTED_KTC_COUNTS.length, 29);
+  assert.ok(COMMITTED_KTC_COUNTS.every(n => n >= KTC_MIN_COUNT));
+});
+

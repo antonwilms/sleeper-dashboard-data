@@ -8,6 +8,8 @@ on:
     # full week to land the season's final crosswalk. In-season weekly refresh is out of scope
     # for this family (task snap-counts-backfill.md §A) — one settle-and-capture run per season.
     - cron: "5 14 15 2 *"
+  # The job ingests the last completed season (calendar year - 1, never past Sleeper's season),
+  # and fails if that file is missing or empty.
   workflow_dispatch: {}   # allow manual trigger for backfill / corrections
 
 permissions:

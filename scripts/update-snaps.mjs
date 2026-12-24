@@ -33,7 +33,10 @@
  *   - inProgress: ALWAYS false (no app live fallback — CLAUDE.md invariant 5).
  *
  * @param {object}      opts
- * @param {number|null} opts.year          Season year; null = current season (from Sleeper API)
+ * @param {number|null} opts.year          Season year; null = the last completed season
+ *   (`lastCompletedSnapsSeason`). In that default mode, a real run whose upstream file is
+ *   missing or has no skill rows throws instead of skipping.
+ * @param {Date}        [opts.now]         Override for tests; used by the default season only
  * @param {boolean}     opts.all           Backfill every season ≥ MIN_SNAPS_SEASON
  * @param {boolean}     opts.dryRun        Fetch + validate, print plan, no writes
  * @param {boolean}     opts.force         Overwrite a completed past-season file
@@ -67,8 +70,16 @@ export const DEFAULT_DEPS = {
   setStepOutput,
 };
 
+/**
+ * The newest season whose snap file should exist. Calendar-bounded so it does not move when
+ * Sleeper rolls its season over before the yearly job runs. Pure.
+ */
+export function lastCompletedSnapsSeason(currentSeason, now) {
+  return Math.min(currentSeason, now.getUTCFullYear() - 1);
+}
+
 export async function updateSnaps({
-  year: yearOpt = null, all = false, dryRun = false, force = false,
+  year: yearOpt = null, all = false, dryRun = false, force = false, now = new Date(),
   deps = {},
 } = {}) {
   const d = { ...DEFAULT_DEPS, ...deps };
@@ -94,8 +105,10 @@ export async function updateSnaps({
     }
     seasons = [yearOpt];
   } else {
-    seasons = [currentSeason];
+    seasons = [lastCompletedSnapsSeason(currentSeason, now)];
   }
+  // A scheduled (default) run that finds nothing must go red, not quietly green.
+  const mustHaveData = !all && !yearOpt && !dryRun;
 
   // Read crosswalk once before the loop (mirrors gamelogs; the reverse pfrId index is built
   // once, not per season).
@@ -130,10 +143,16 @@ export async function updateSnaps({
 
       console.log(`[snaps] Fetching snap_counts_${season}.csv…`);
       const csv = await d.fetchSnapCountsCsv(season);
-      if (csv === null) return null;
+      if (csv === null) {
+        if (mustHaveData) throw new Error(`[snaps] snap_counts_${season}.csv is not available — the last completed season should be published`);
+        return null;
+      }
 
       const { byPfrId, season: parsed, rowCount: parsedRowCount } = aggregateSnapCounts(csv, { season });
       console.log(`[snaps] Parsed ${parsedRowCount} skill-position rows for season ${season}`);
+      if (parsedRowCount === 0 && mustHaveData) {
+        throw new Error(`[snaps] snap_counts_${season}.csv holds no skill-position rows — the last completed season should be published`);
+      }
 
       const { players, byPfr, unmapped } = rekeySnapsByPfr(byPfrId, pfrToSleeper);
       const mapped = Object.keys(players).length;
