@@ -116,3 +116,8 @@ Overrides the body above where they differ. Decision (Anton 2026-12-24): a missi
 - Docs also: README lines 1026, 1287, 1732, 1750 (check each), data-catalog.md:313, CLAUDE.md:77 and :99 (name the count check; stay under 25,000 bytes).
 - `test/registry.test.mjs` is red in this worktree before any change (2 tests, sibling path missing). Do not edit that test. Run it for real through a temporary, untracked symlink `worktrees/sleeper-dashboard` -> `worktrees/rollover-guard-app`, removed afterwards.
 - Add a backlog line (this repo's usual backlog file): grading does not read `inputStatus.college`; before 2027 rookies are graded, exclude or label rookies from snapshots whose `college.detail.years` is non-empty.
+
+## Fix pass 1
+From the app implementation review's cross-repo flag. Change only what is named here.
+- **d. `snapshot-workflow.md`, about line 45** (the sentence on the season the provenance warning does not cover): the citation "(CR-01)" for that rollover limit points at `nonDataStoreSeasons` in `lib/snapshot-capture.mjs` instead, whose doc comment states the limit.
+- Leave alone: everything else. No test change.

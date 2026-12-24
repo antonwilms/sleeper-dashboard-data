@@ -43,7 +43,7 @@ fallback (CR-29, Guard 1). So the cause is raw GitHub failing for those files on
 error, timeout, parse error or network error. The snapshot is kept as captured;
 whether the frozen prior should refuse such a snapshot is a backlog decision for before the 2027
 kickoff. It does not cover the just-completed season between its last game and Sleeper's season
-rollover (CR-01).
+rollover (see `nonDataStoreSeasons` in `lib/snapshot-capture.mjs`).
 
 **A college gap warning is not a rejection either.** When the only missing college season is
 `targetSeason − 1` and the store has no file for it (nobody has loaded it yet), the capture is
