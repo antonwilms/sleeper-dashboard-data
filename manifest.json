@@ -723,7 +723,7 @@
       "schemaVersion": 1,
       "recordCount": 272,
       "inProgress": false,
-      "lastModified": "2026-12-18T18:20:32.151Z"
+      "lastModified": "2026-12-25T19:26:22.592Z"
     },
     "ktc/snapshot-2026-06-23.json": {
       "schemaVersion": 1,
@@ -2403,5 +2403,5 @@
   "schemaVersion": 1,
   "repo": "sleeper-dashboard-data",
   "description": "Longitudinal data store for Sleeper Dashboard",
-  "generatedAt": "2026-12-25T14:22:24.795Z"
+  "generatedAt": "2026-12-25T19:26:22.592Z"
 }
